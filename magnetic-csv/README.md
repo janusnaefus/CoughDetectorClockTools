@@ -38,9 +38,13 @@ Import each CSV into Excel or LibreOffice Calc with **Comma** as delimiter and
 all columns initially set to **Text**. This preserves64-bit counters and raw hex
 exactly. Convert selected raw magnetic columns to numbers in your analysis copy.
 An empty field means no observation was present; zero is an observed zero.
-`x_raw`, `y_raw` and `z_raw` are signed sensor-native counts. The current LIS2MDL
-configuration uses nominal0.15µT/count; configuration remains in the JSON. The
-converter applies no calibration, axis transform, interpolation or smoothing.
+`x_raw`, `y_raw` and `z_raw` are signed sensor-native counts. Read the sensor name
+and nominal scale from `gmeta00.json`. Current v1.1 recordings identify IIS2MDC
+with nominal0.15µT/count; earlier LIS2MDL recordings use that nominal scale too.
+The v0.1.0 export's field guide retains the earlier LIS2MDL name. Use the exact
+preserved JSON for your recording's sensor configuration; CSV raw values are
+unchanged. The converter applies no calibration, axis transform, interpolation
+or smoothing.
 
 Timing, epoch, sequence, status and quality fields retain the recorder's values.
 TIM5 ticks are not UTC and do not establish simultaneous magnetic/IMU/microphone
