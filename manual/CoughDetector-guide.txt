@@ -56,7 +56,7 @@ current or no fresh reading; it is not a measured rate. Small current can
 be normal near full charge or with limited input; zero can mean full or
 inhibited. Monitor/charger failures use red error indication and logs.
 If a low battery persistently fails to charge, check source/cable; retain
-events.log and faults/ for support. Standalone status stays dark.
+events.log and faults/ for support.
 
 RECORDINGS
 Copy each complete recording folder. Its name uses UTC session-setup time
