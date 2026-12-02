@@ -10,8 +10,10 @@ Status LED: the single LED to the left of the main button.
   - Blue: ready to record.
   - Pink: recording.
   - USB: pulsing yellow during access; steady green when storage is quiet.
-    Finish the copy and eject/unmount before unplugging. The status LED
-    still follows its one-minute timeout; darkness alone is not an eject cue.
+    Finish the copy and eject/unmount before unplugging. The display stays
+    visible while USB power is connected, from a computer or a charger.
+    With a qualified charger, green also means storage is quiet; the battery
+    LEDs separately show charging or charge-ready state.
   - Red while the button is held: USB power disables button operation.
   - Repeated red pulses: error; retain logs for support.
 
@@ -20,6 +22,7 @@ Battery LEDs: the five LEDs to the right of the main button.
   - Charging: completed steps stay white; next step pulses white.
   - All five green: charge target reached; ready for use.
   - All five yellow: remaining charge is unknown; pulsing means charging.
+  - With USB power but no active charging, the available gauge stays visible.
 
 BUTTONS
 Main button: between status and battery LEDs.
@@ -27,7 +30,8 @@ Main button: between status and battery LEDs.
   - Hold/release to turn off; active recording closes first.
   - Short press: show battery level for 2.4 s. A second short press within
     that window starts/stops recording.
-  - Display darkens after about 1 min; recording continues. Short press wakes it.
+  - On battery, display darkens after about 1 min; recording continues.
+    Short press wakes it. USB power keeps the display visible.
   - Normal button operation is disabled while USB power is connected.
 BOOT: between the USB-C plug and SD card slot, accessible with a pin through
 the small hole. Press it only for firmware updates; see FIRMWARE UPDATES.
