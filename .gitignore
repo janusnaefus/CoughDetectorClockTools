@@ -1,3 +1,4 @@
 detector-clock.exe
 detector-clock-linux-x86_64
 manifest.json
+__pycache__/

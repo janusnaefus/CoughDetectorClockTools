@@ -30,7 +30,7 @@ static int detector_current_group(gid_t group)
 }
 static void detector_serial_open_error(FILE *out,const char *path,int error)
 {
-    fprintf(out,"Cannot open %s: %s. No request sent.\n",path,strerror(error));
+    fprintf(out,"Cannot open %s: %s.\n",path,strerror(error));
     if(error!=EACCES&&error!=EPERM){
         fputs("If busy, close other serial applications; reconnect if the device disappeared.\n",out);return;
     }

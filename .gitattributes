@@ -1,1 +1,12 @@
 *.pdf binary
+manual/*.md text eol=lf
+manual/*.txt text eol=lf
+manual/*.py text eol=lf
+source/*.c text eol=lf
+source/*.h text eol=lf
+*.sh text eol=lf
+firmware-updater/**/*.c text eol=lf
+firmware-updater/**/*.h text eol=lf
+firmware-updater/**/*.txt text eol=lf
+firmware-updater/*.txt text eol=lf
+*.gz binary
