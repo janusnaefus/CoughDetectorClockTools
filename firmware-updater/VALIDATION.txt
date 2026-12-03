@@ -1,0 +1,34 @@
+H7-20261204 review firmware: validation, 3 December 2026
+
+Board: CoughDetector v1.1, UID 0023001E4731500120353351.
+Build: ea49f1787359c2571ca45e8351049dabd313cfb9.
+Firmware SHA256:
+de162b9712a89aadb55f24875b3ad0346335f8a9b1a90c40458fc4f09720c3ec
+
+Windows: the packaged updater completed in one invocation, including full MCU
+identity, preservation read, bounded page programming, full readback, restart
+and running firmware identity. The unchanged installed image is selected here.
+
+Ubuntu under WSL: ordinary-user ROM identity, programming and full readback
+passed. The Windows test harness hit a receipt-publication race during its
+separate USBIP transition to the returning application. The updater therefore
+reported failed final identity. A subsequent ordinary-user identity check with
+the same packaged checker passed, including FINISH and serial release, without
+reflashing or setting UTC. This is not a single-invocation Linux PASS. A native
+Linux connection does not use that Windows USBIP transition; direct native Linux
+hardware testing remains pending.
+
+Both 393216-byte flash readbacks match the selected image and preserved suffix.
+Full readback SHA256:
+921675c766deff982813dd0a0c1019d431ae99f6613dc8f3b4cf12474c60d873
+
+Two physical BOOT entries reached the independent MCU ROM. Intentional loss of
+power or USB during programming remains untested physically. Host fixtures cover
+interrupted programming and refusal to start an unverified image. They also cover
+invalid images, helper hashes, target selection, UID, geometry, preserved suffix,
+readback and application identity failures. No option-byte change or mass erase
+is implemented. Keep this package available for BOOT recovery.
+
+The firmware includes solid status colours and the H7 clock/file-access repair.
+The existing recording and charging baseline remains selected. Final detached
+hands-on review is scheduled for 4 December; this is a review prerelease.

@@ -1,6 +1,8 @@
 /* Explicit one-shot UTC setting; no firmware/debug/disk/admin operations.
  * Build with src/carrier/sha256.c; Windows: -lsetupapi -lcfgmgr32.
- * Protocol matches sync_detector_clock.py. Never retry a write or serial open.
+ * SET is sent at most once. Wait for exact-device permission readiness before
+ * opening; only failed opens with no handle may be retried. FINISH releases
+ * serial while retaining file access on H7 firmware.
  */
 #define _DEFAULT_SOURCE
 #include <stdio.h>
@@ -37,7 +39,9 @@ static double utc_now(void){return now(CLOCK_REALTIME);}
 static void pause_ms(unsigned n){struct timespec t={n/1000,(long)(n%1000)*1000000};while(nanosleep(&t,&t)&&errno==EINTR){}}
 #endif
 static char uid[25],selected_uid[25],port_name[256];
-static int uid_valid(const char *s){if(strlen(s)!=24)return 0;for(unsigned n=0;n<24;n++)if(!isxdigit((unsigned char)s[n]))return 0;return 1;}
+static int verbose,open_retryable,open_error;
+static int hex_valid(const char *s,unsigned bytes){if(strlen(s)!=bytes)return 0;for(unsigned n=0;n<bytes;n++)if(!isxdigit((unsigned char)s[n]))return 0;return 1;}
+static int uid_valid(const char *s){return hex_valid(s,24);}
 static void upper(char *s){for(;*s;s++)*s=(char)toupper((unsigned char)*s);}
 static int candidate(const char *id,const char *name){
     char tmp[25];if(!uid_valid(id))return 0;memcpy(tmp,id,25);upper(tmp);
@@ -82,9 +86,10 @@ static int discover(void){
     SetupDiDestroyDeviceInfoList(set);return count;
 }
 static int open_port(void){
+    open_retryable=0;
     char path[280];snprintf(path,sizeof path,"\\\\.\\%s",port_name);
     port=CreateFileA(path,GENERIC_READ|GENERIC_WRITE,0,0,OPEN_EXISTING,0,0);
-    if(port==INVALID_HANDLE_VALUE){fprintf(stderr,"Serial CreateFile error %lu.\n",GetLastError());return 0;}
+    if(port==INVALID_HANDLE_VALUE){open_error=(int)GetLastError();open_retryable=open_error==ERROR_ACCESS_DENIED||open_error==ERROR_FILE_NOT_FOUND;return 0;}
     DCB dcb={.DCBlength=sizeof dcb};if(!GetCommState(port,&dcb))return 0;
     dcb.BaudRate=115200;dcb.ByteSize=8;dcb.Parity=NOPARITY;dcb.StopBits=ONESTOPBIT;
     dcb.fBinary=1;dcb.fOutxCtsFlow=0;dcb.fOutxDsrFlow=0;dcb.fDsrSensitivity=0;
@@ -92,7 +97,10 @@ static int open_port(void){
     COMMTIMEOUTS t={.ReadIntervalTimeout=MAXDWORD,.ReadTotalTimeoutConstant=100,.WriteTotalTimeoutConstant=1000};
     return SetCommState(port,&dcb)&&SetCommTimeouts(port,&t)&&EscapeCommFunction(port,SETDTR);
 }
-static void close_port(void){if(port!=INVALID_HANDLE_VALUE){EscapeCommFunction(port,CLRDTR);CloseHandle(port);port=INVALID_HANDLE_VALUE;}}
+static int close_port(void){int ok=1;if(port!=INVALID_HANDLE_VALUE){ok=EscapeCommFunction(port,CLRDTR)!=0;if(!CloseHandle(port))ok=0;port=INVALID_HANDLE_VALUE;}return ok;}
+static int port_open(void){return port!=INVALID_HANDLE_VALUE;}
+static int permission_ready(void){return 1;}
+static void access_error(void){fprintf(stderr,"Serial access did not become ready (Windows error %d). Close other serial applications.\n",open_error);}
 static int send_bytes(const unsigned char *p,unsigned size){DWORD n=0;return WriteFile(port,p,size,&n,0)&&n==size;}
 static int receive_bytes(unsigned char *p,unsigned size){DWORD n=0;return ReadFile(port,p,size,&n,0)?(int)n:-1;}
 #else
@@ -115,8 +123,9 @@ static int discover(void){
     closedir(dir);return count;
 }
 static int open_port(void){
+    open_retryable=0;
     port=open(port_name,O_RDWR|O_NOCTTY|O_NONBLOCK|O_CLOEXEC);
-    if(port<0){detector_serial_open_error(stderr,port_name,errno);return 0;}
+    if(port<0){open_error=errno;open_retryable=errno==EACCES||errno==EPERM||errno==ENOENT;return 0;}
     if(flock(port,LOCK_EX|LOCK_NB)||ioctl(port,TIOCEXCL)){
         fprintf(stderr,"Serial exclusive access failed: %s. Close other serial users.\n",strerror(errno));return 0;
     }
@@ -124,7 +133,10 @@ static int open_port(void){
     t.c_cflag|=CLOCAL|CREAD;t.c_cflag&=~CRTSCTS;t.c_cc[VMIN]=0;t.c_cc[VTIME]=0;
     if(tcsetattr(port,TCSANOW,&t))return 0;int bits=TIOCM_DTR;return ioctl(port,TIOCMBIS,&bits)==0;
 }
-static void close_port(void){if(port>=0){int bits=TIOCM_DTR;ioctl(port,TIOCMBIC,&bits);close(port);port=-1;}}
+static int close_port(void){int ok=1;if(port>=0){int bits=TIOCM_DTR;ok=ioctl(port,TIOCMBIC,&bits)==0;if(close(port))ok=0;port=-1;}return ok;}
+static int port_open(void){return port>=0;}
+static int permission_ready(void){struct stat node;if(stat(port_name,&node)){open_error=errno;return 0;}if(!S_ISCHR(node.st_mode)){open_error=ENODEV;return 0;}if(access(port_name,R_OK|W_OK)){open_error=errno;return 0;}return 1;}
+static void access_error(void){detector_serial_open_error(stderr,port_name,open_error);}
 static int send_bytes(const unsigned char *p,unsigned size){return write(port,p,size)==(ssize_t)size;}
 static int receive_bytes(unsigned char *p,unsigned size){ssize_t n=read(port,p,size);if(n<0&&(errno==EAGAIN||errno==EINTR))return 0;return (int)n;}
 #endif
@@ -150,8 +162,10 @@ static int decode_reply(const unsigned char reply[192],uint32_t sequence,uint32_
     if(memcmp(digest,reply+32,32))return 0;
     for(unsigned n=0;n<32;n++)words[n]=u32(reply+64+4*n);
     char actual[25];snprintf(actual,sizeof actual,"%08X%08X%08X",words[16],words[17],words[18]);
-    if(words[0]!=0x32544443||words[1]!=1||words[2]!=128||strcmp(actual,uid)||words[4]>6||words[5]>5||words[14]>1||words[19]>3)return 0;
-    for(unsigned n=25;n<32;n++)if(words[n])return 0;return 1;
+    if(words[0]!=0x32544443||words[1]<1||words[1]>3||words[2]!=128||strcmp(actual,uid)||words[4]>6||words[5]>5||words[14]>1||words[19]>3)return 0;
+    if(words[1]==2&&(words[25]!=sequence||!sequence||words[26]!=1))return 0;
+    if(words[1]==3)return (words[25]==10||words[25]==11)&&words[31]==1;
+    for(unsigned n=words[1]==1?25:27;n<32;n++)if(words[n])return 0;return 1;
 }
 static int exchange(unsigned op,uint32_t sequence,uint32_t utc,uint32_t words[32]){
     unsigned char request[24]={0},reply[192];memcpy(request,"CDT1",4);
@@ -159,14 +173,49 @@ static int exchange(unsigned op,uint32_t sequence,uint32_t utc,uint32_t words[32
     if(!send_bytes(request,sizeof request))return 0;
     double deadline=monotonic()+3;unsigned used=0;
     while(used<sizeof reply&&monotonic()<deadline){int n=receive_bytes(reply+used,sizeof reply-used);if(n<0)return 0;used+=(unsigned)n;if(!n)pause_ms(5);}
-    return used==sizeof reply&&monotonic()<deadline&&decode_reply(reply,sequence,words);
+    return used==sizeof reply&&monotonic()<deadline&&decode_reply(reply,sequence,words)&&words[1]==(op==4?3U:op==3?2U:1U);
 }
+#ifdef DETECTOR_CLOCK_WORKFLOW_TEST
+#include "detector_clock_workflow_io.h"
+#endif
 static int wait_device(int present){double end=monotonic()+30;while(monotonic()<end){int n=discover();if(n<0||n>1)return 0;if((n==1)==present)return 1;pause_ms(100);}return 0;}
+static int wait_port(void){
+    double end=monotonic()+20;int seen_now=0;
+    while(monotonic()<end){
+        int n=discover();if(n<0||n>1){fputs("Device selection failed; with multiple detectors use --serial.\n",stderr);return 0;}
+        seen_now=n==1;
+        if(seen_now){
+            if(!selected_uid[0])strcpy(selected_uid,uid);
+            if(permission_ready()){
+                if(open_port())return 1;
+                if(!open_retryable)return 0;
+            }
+        }
+        pause_ms(100);
+    }
+    if(seen_now)access_error();else fputs("The selected detector did not appear. Check its USB connection.\n",stderr);
+    return 0;
+}
+static int remains_present(void){double end=monotonic()+1;while(monotonic()<end){if(discover()!=1)return 0;pause_ms(100);}return 1;}
+static int set_answer(char *answer){answer[strcspn(answer,"\r\n")]=0;upper(answer);return !strcmp(answer,"SET");}
+static void verdict(int ok,const char *message){
+    int colour=0;
+    if(!getenv("NO_COLOR")){
+#ifdef _WIN32
+        DWORD mode;HANDLE out=GetStdHandle(STD_OUTPUT_HANDLE);
+        if(GetConsoleMode(out,&mode))colour=SetConsoleMode(out,mode|ENABLE_VIRTUAL_TERMINAL_PROCESSING)!=0;
+#else
+        const char *term=getenv("TERM");colour=isatty(STDOUT_FILENO)&&term&&strcmp(term,"dumb");
+#endif
+    }
+    printf("\n%s%s%s: %s\n",colour?(ok?"\033[32m":"\033[31m"):"",ok?"PASS":"FAIL",colour?"\033[0m":"",message);
+    fflush(stdout);
+}
 static int offset(const uint32_t *w,double first,double last){
     double rtc=calendar(w[11],w[12],w[13]);if(!w[14]||rtc<0||last<first||last-first>3)return 0;
     double lo=rtc-last,hi=rtc+1.0/1024-first;
-    printf("RTC minus computer UTC: [%+.6f, %+.6f] seconds; read exchange %.3f ms.\n",lo,hi,(last-first)*1000);
-    puts("Computer clock is the reference. RTC drift and camera-clock error are additional; no calibration claim.");
+    printf("Clock difference: %+.3f to %+.3f seconds.\n",lo,hi);
+    if(verbose)printf("Read exchange: %.3f ms.\n",(last-first)*1000);
     return lo>=-3&&hi<=3;
 }
 static int self_test(void){
@@ -178,43 +227,78 @@ static int self_test(void){
     return calendar(0x235959,0x248229,0)==1709251199.0&&calendar(0x99,0xc101,0)<0;
 }
 int main(int argc,char **argv){
-    int status=0,set=0,test=0,explicit_action=0,ok=0,uncertain_queue=0;uint32_t before[32],queued[32],actual[32];
+    int status=0,set=0,test=0,identify=0,explicit_action=0,ok=0,uncertain_queue=0;
+    char expected_build[41]={0};unsigned expected_board=0;
+    int attempted=0,verified=0,have_receipt=0,files=0,closed=0;const char *failure="Clock check failed.";
+    uint32_t before[32],queued[32],actual[32],finish[32],sequence=0;const uint32_t *receipt=0;
     for(int n=1;n<argc;n++){
         if(!strcmp(argv[n],"--status")){status=1;explicit_action++;}
         else if(!strcmp(argv[n],"--set")){set=1;explicit_action++;}
         else if(!strcmp(argv[n],"--self-test")){test=1;explicit_action++;}
+        else if(!strcmp(argv[n],"--identify")){identify=1;explicit_action++;}
+        else if(!strcmp(argv[n],"--expect-build")&&n+1<argc&&hex_valid(argv[n+1],40)){strcpy(expected_build,argv[++n]);upper(expected_build);}
+        else if(!strcmp(argv[n],"--expect-board")&&n+1<argc&&(!strcmp(argv[n+1],"10")||!strcmp(argv[n+1],"11"))){expected_board=(unsigned)atoi(argv[++n]);}
+        else if(!strcmp(argv[n],"--verbose")){verbose=1;}
         else if(!strcmp(argv[n],"--serial")&&n+1<argc&&uid_valid(argv[n+1])){strcpy(selected_uid,argv[++n]);upper(selected_uid);}
-        else{puts("Usage: detector-clock [--set | --status | --self-test] [--serial 24_HEX_UID]");return 2;}
+        else{puts("Usage: detector-clock [--set | --status | --self-test | --identify] [--serial 24_HEX_UID] [--verbose]\nIdentity checks: --identify --expect-build 40_HEX_BUILD --expect-board 11");return 2;}
     }
     if(explicit_action>1){fputs("Choose one action.\n",stderr);return 2;}
+    if(!identify&&(expected_build[0]||expected_board)){fputs("Expected build/board requires --identify.\n",stderr);return 2;}
     if(test){ok=self_test();puts(ok?"Protocol CRC/SHA/calendar/1024-phase self-test PASS":"Self-test FAILED");return !ok;}
-    puts("CoughDetector clock 2026-11-26. Finish recording and all file transfers first.");
-    puts("Copy this tool to a local directory before running. Close the device in the file manager.");
-    if(!set&&!status){char answer[32];printf("Type SET to set UTC once from this computer: ");fflush(stdout);if(!fgets(answer,sizeof answer,stdin)||strcmp(answer,"SET\n"))return 2;set=1;}
-    int count=discover();if(count!=1){fprintf(stderr,"Expected one detector; found %d. Connect USB; with multiple detectors use --serial.\n",count);goto done;}
-    strcpy(selected_uid,uid);printf("Detector %s on %s\n",uid,port_name);
-    if(!open_port()){fputs("Serial access/setup failed. No request sent.\n",stderr);goto done;}
-    uint32_t sequence=(uint32_t)(utc_now()*1000)^(uint32_t)(monotonic()*1000000);if(!sequence)sequence=1;
-    double first=utc_now();if(!exchange(0,sequence,0,before)){fputs("Status receipt failed. No set request sent.\n",stderr);goto done;}double last=utc_now();
-    if(status){ok=offset(before,first,last);goto done;}
-    if((before[4]!=0&&before[4]!=5&&before[4]!=6)||before[19]||before[20]||before[21]||before[3]==sequence){fputs("Clock busy or retained failure; no set request sent.\n",stderr);goto done;}
-    double requested_at=utc_now();if(requested_at<946684800||requested_at>=4102444800.0){fputs("Computer UTC outside supported range.\n",stderr);goto done;}
+    puts("CoughDetector clock\nFinish recording and close file transfers before continuing.");
+    if(!set&&!status&&!identify){char answer[32];printf("Type SET to use this computer's UTC: ");fflush(stdout);if(!fgets(answer,sizeof answer,stdin)||!set_answer(answer))return 2;set=1;}
+    puts("Connecting...");
+    if(!wait_port()){failure="Initial serial access failed. No SET request was sent.";goto done;}
+    if(verbose)printf("Detector %s on %s\n",uid,port_name);
+    sequence=(uint32_t)(uint64_t)(utc_now()*1000)^(uint32_t)(uint64_t)(monotonic()*1000000);if(!sequence)sequence=1;
+    double first=utc_now();if(!exchange(identify?4U:0U,sequence,0,before)){failure="Initial status failed. No SET request was sent.";goto done;}double last=utc_now();
+    have_receipt=1;receipt=before;
+    if(identify){
+        char actual_build[41];uint32_t any=0;
+        for(unsigned n=0;n<5;n++){snprintf(actual_build+8*n,9,"%08X",before[26+n]);any|=before[26+n];}
+        ok=any&&!before[19]&&!before[20]&&!before[21]&&
+            (!expected_build[0]||!strcmp(actual_build,expected_build))&&(!expected_board||before[25]==expected_board);
+        verified=ok;printf("Firmware build: %s; board v%u.%u.\n",actual_build,before[25]/10,before[25]%10);
+        failure="Running firmware does not match this package or is faulted.";goto done;
+    }
+    if(status){ok=offset(before,first,last);verified=ok;failure="Clock is untrusted or outside the +/-3 second bound.";goto done;}
+    if((before[4]!=0&&before[4]!=5&&before[4]!=6)||before[19]||before[20]||before[21]||before[3]==sequence){failure="Clock is busy or faulted. No SET request was sent.";goto done;}
+    double requested_at=utc_now();if(requested_at<946684800||requested_at>=4102444800.0){failure="Computer UTC is outside the supported range. No SET request was sent.";goto done;}
     /* Whole-second protocol: send near the NEXT host second instead of
      * systematically losing up to999ms by truncating an arbitrary instant.
      * The fresh readback still bounds USB/set latency; this is no accuracy promise. */
     double next_second=(uint32_t)requested_at+1.0,until=monotonic()+1.2;
     while((requested_at=utc_now())<next_second&&monotonic()<until)pause_ms(1);
-    if(requested_at<next_second||requested_at-next_second>.050){fputs("Host second boundary missed; no set request sent.\n",stderr);goto done;}
-    printf("Request sampled %.3f ms after host second boundary.\n",(requested_at-next_second)*1000);
-    uint32_t requested=(uint32_t)requested_at;uncertain_queue=1;
-    if(!exchange(1,sequence,requested,queued)||queued[3]!=sequence||queued[4]!=1||queued[5]||queued[6]!=requested||queued[15]!=before[15]||queued[22]!=before[22]+1||queued[19]!=3){fputs("Set queue unconfirmed; no retry. Holding serial until pending request expires.\n",stderr);goto done;}
-    uncertain_queue=0;close_port();puts("One request accepted; waiting for clock application and USB return...");
-    if(!wait_device(0)||!wait_device(1)||!open_port()){fputs("USB return/open not verified; no retry.\n",stderr);goto done;}
-    first=utc_now();if(!exchange(0,sequence,0,actual)){fputs("Readback receipt failed; setting unconfirmed.\n",stderr);goto done;}last=utc_now();
-    if(actual[3]!=sequence||actual[4]!=4||actual[5]||actual[19]||actual[20]||actual[21]||!actual[14]||actual[15]!=before[15]+1||actual[22]!=before[22]+1||actual[6]!=requested||actual[7]<requested||actual[7]>requested+9||actual[8]!=queued[24]||actual[24]!=queued[24]+1||actual[9]!=1){fputs("Distinct one-shot set and USB return were not verified.\n",stderr);goto done;}
-    ok=offset(actual,first,last);if(ok)puts("PASS: one clock setting and fresh readback verified. Serial released; reconnect USB to resume file access if needed.");
+    if(requested_at<next_second||requested_at-next_second>.050){failure="Computer timing was interrupted. No SET request was sent.";goto done;}
+    if(verbose)printf("Request sampled %.3f ms after the second boundary.\n",(requested_at-next_second)*1000);
+    uint32_t requested=(uint32_t)requested_at;uncertain_queue=1;attempted=1;have_receipt=0;
+    if(!exchange(1,sequence,requested,queued)||queued[3]!=sequence||queued[4]!=1||queued[5]||queued[6]!=requested||queued[15]!=before[15]||queued[22]!=before[22]+1||queued[19]!=3){failure="SET receipt is unconfirmed; the request was not repeated.";puts("Waiting for the pending request to expire...");goto done;}
+    uncertain_queue=0;
+    if(!close_port()){failure="Serial release failed after SET acceptance; setting is unconfirmed.";goto done;}
+    puts("Setting accepted. Waiting for readback...");
+    if(!wait_device(0)||!wait_port()){failure="SET was accepted, but readback access failed. The request was not repeated.";goto done;}
+    if(verbose)printf("Readback port: %s\n",port_name);
+    first=utc_now();if(!exchange(0,sequence,0,actual)){failure="Readback failed after SET acceptance; setting is unconfirmed.";goto done;}last=utc_now();
+    have_receipt=1;receipt=actual;
+    if(actual[3]!=sequence||actual[4]!=4||actual[5]||actual[19]||actual[20]||actual[21]||!actual[14]||actual[15]!=before[15]+1||actual[22]!=before[22]+1||actual[6]!=requested||actual[7]<requested||actual[7]>requested+9||actual[8]!=queued[24]||actual[24]!=queued[24]+1||actual[9]!=1){failure="Readback did not verify exactly one completed setting.";goto done;}
+    ok=offset(actual,first,last);verified=ok;failure="Clock readback is outside the +/-3 second bound.";
 done:
-    if(uncertain_queue)pause_ms(11000);close_port();if(!ok)fputs("FAILED or outside +/-3 s bound. Do not infer successful synchronization.\n",stderr);
-    if(!explicit_action){puts("Press Enter to close.");char line[8];if(!fgets(line,sizeof line,stdin))fflush(stdout);}
+    if(uncertain_queue)pause_ms(11000);
+    if(port_open()&&have_receipt&&!uncertain_queue&&!receipt[19]&&!receipt[20]&&!receipt[21]){
+        files=exchange(3,sequence,0,finish)&&finish[25]==sequence&&finish[26]==1&&
+            finish[24]==receipt[24]&&finish[15]==receipt[15]&&finish[22]==receipt[22]&&
+            finish[3]==receipt[3]&&finish[4]==receipt[4]&&!finish[19]&&!finish[20]&&!finish[21];
+        if(!files&&ok){ok=0;failure="Clock verified, but file-session cleanup was not accepted.";}
+    }
+    closed=close_port();
+    if(!closed&&ok){ok=0;failure="Clock verified, but serial release failed.";}
+    if(files&&closed&&!remains_present()){files=0;if(ok){ok=0;failure="Clock verified, but USB disappeared during cleanup.";}}
+    if(ok&&(!verified||!files||!closed)){ok=0;failure="Clock verification or cleanup is incomplete.";}
+    if(verbose)printf("SET sent: %d; UTC verified: %d; FINISH accepted: %d; serial released: %d.\n",attempted,verified,files,closed);
+    verdict(ok,ok?(identify?"Firmware identity verified; serial released and file access enabled.":status?"UTC checked; serial released and file access enabled.":"UTC set and verified; serial released and file access enabled."):failure);
+    if(!files&&(have_receipt||attempted))puts("Reconnect the detector's USB cable to restore file access.");
+    /* Keep a double-clicked Windows console visible without printing another
+     * message after the final verdict. Command-line actions return immediately. */
+    if(!explicit_action){char line[8];if(!fgets(line,sizeof line,stdin))fflush(stdout);}
     return !ok;
 }

@@ -1,15 +1,15 @@
 # CoughDetector computer tools
 
-This branch prepares the H7 tools and guide for the 4 December review. The new clock setter and firmware updater have passed host checks; hardware acceptance and publication of their linked downloads are pending. The guide is a candidate. The [previous clock release](https://github.com/janusnaefus/CoughDetectorClockTools/releases/tag/v0.1.1) remains available for the installed H6 firmware.
+Download the clock setter, firmware updater and guide for the H7 review. The clock tool has passed Windows and ordinary-user Ubuntu checks. The updater installs the selected H7 firmware on the specified CoughDetector v1.1; its [validation notes](firmware-updater/VALIDATION.txt) describe the Windows pass, Linux flash/readback and separate identity check, and untested interruption recovery. The [previous clock release](https://github.com/janusnaefus/CoughDetectorClockTools/releases/tag/v0.1.1) remains available.
 
 Choose the tool for your task. Tool packages include Windows and Linux executables and source.
 
 | Task | Download | Instructions |
 |---|---|---|
-| Set the detector's UTC clock over USB | [H7 clock setter (publication pending)](https://github.com/janusnaefus/CoughDetectorClockTools/releases/download/v0.2.0/detector-clock-20261203.zip) | Steps below |
+| Set the detector's UTC clock over USB | [Clock setter 0.2.0](https://github.com/janusnaefus/CoughDetectorClockTools/releases/download/v0.2.0/detector-clock-20261203.zip) | Steps below |
 | Export copied magnetic BIN files to spreadsheet CSV | [Magnetic CSV converter 0.1.0](https://github.com/janusnaefus/CoughDetectorClockTools/releases/download/magnetic-csv-v0.1.0/coughdetector-magnetic-csv-v0.1.0.zip) | [CSV guide](magnetic-csv/README.md) |
 | Use the detector, charge it and read its recordings | [Detector guide PDF](manual/CoughDetector-guide.pdf) | [Matching text guide](manual/CoughDetector-guide.txt) |
-| Install the H7 firmware on CoughDetector v1.1 | [Firmware and updater (publication pending)](https://github.com/janusnaefus/CoughDetectorClockTools/releases/download/firmware-h7-20261204/CoughDetector-H7-20261204-updater.zip) | Included package guide |
+| Install the H7 firmware on CoughDetector v1.1 | [H7 review firmware and updater](https://github.com/janusnaefus/CoughDetectorClockTools/releases/download/firmware-h7-20261204/CoughDetector-H7-20261204-updater.zip) | [Installation and recovery](firmware-updater/README.txt) |
 
 The detector guide is revision 2026-12-04 H7 candidate for carrier v1.1. At your first review, try the clock setter on Windows/Linux as applicable, the magnetic CSV converter on one copied recording, and the firmware updater.
 
@@ -48,4 +48,4 @@ The generator preserves nested lists and download links. Do not edit the generat
 
 Source is in `source/`. Compile `detector_clock.c` and `sha256.c`, with that directory on the include path. Linux uses a C11 compiler. A Windows GNU C build additionally links `setupapi`, `cfgmgr32` and `advapi32`. The shell launcher belongs beside the Linux executable.
 
-The files in `source/` currently correspond to clock release 0.1.1; the H7 source and qualified packages will be published together after hardware acceptance. See each release's checksums for exact file identity. The magnetic CSV converter's user trial remains pending.
+The files in `source/` correspond to clock release 0.2.0. The updater source, release pins, dependency sources and licences are in `firmware-updater/`; its executable and firmware are in the downloadable package. See each release's checksums for exact file identity. The magnetic CSV converter's user trial remains pending.
