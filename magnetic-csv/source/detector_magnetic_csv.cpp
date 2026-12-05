@@ -89,9 +89,9 @@ static Export convert(fs::path folder) {
         auto manifest=output("manifest.csv");
         manifest<<"source_file,csv_file,record_count,session_id,metadata_sha256,binary_sha256,header_hex\r\n";
         for(const auto& path:chunks) {
-            Bytes b=read(path,64+16384*64);need(b.size()>=64,"Truncated magnetic header");
+            Bytes b=read(path,64+72000*64);need(b.size()>=64,"Truncated magnetic header");
             need(std::memcmp(b.data(),"CDMAG001",8)==0&&le(b.data()+8,2)==1&&le(b.data()+10,2)==64,"Unknown magnetic format");
-            const auto count=le(b.data()+12,4);need(count<=16384&&b.size()==64+count*64,"Magnetic record count/length mismatch");
+            const auto count=le(b.data()+12,4);need(count<=72000&&b.size()==64+count*64,"Magnetic record count/length mismatch");
             need(hex(b.data()+32,32)==metadata_sha,"Magnetic header does not match the exact metadata file");
             auto sid=hex(b.data()+16,16);if(session.empty())session=sid;need(sid==session,"Chunks belong to different sessions");
             const auto csv=lower(path.filename().u8string()).substr(0,8)+".csv";
