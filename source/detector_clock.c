@@ -197,26 +197,51 @@ static double calendar(uint32_t tr,uint32_t dr,uint32_t ssr){
     if(((dr>>13)&7)!=(unsigned)((n+5)%7+1))return -1;
     return 946684800.0+(double)n*86400+h*3600+min*60+s+((-ssr)&1023)/1024.0;
 }
+static int decode_payload(const unsigned char payload[128],uint32_t sequence,uint32_t words[32],int dust){
+    for(unsigned n=0;n<32;n++)words[n]=u32(payload+4*n);
+    char actual[25];snprintf(actual,sizeof actual,"%08X%08X%08X",words[16],words[17],words[18]);
+    if(words[0]!=0x32544443||words[1]<1||words[1]>4||words[2]!=128||strcmp(actual,uid)||words[4]>6||words[5]>(dust?6U:5U)||words[14]>1||words[19]>3)return 0;
+    if(words[1]==2&&(words[25]!=sequence||!sequence||words[26]!=1))return 0;
+    if(words[1]==3)return !dust&&(words[25]==10||words[25]==11)&&words[31]==1;
+    if(words[1]==4)return dust&&words[25]==10&&words[31]==0x54535544U;
+    for(unsigned n=words[1]==1?25:27;n<32;n++)if(words[n])return 0;return 1;
+}
 static int decode_reply(const unsigned char reply[192],uint32_t sequence,uint32_t words[32]){
     unsigned char digest[32];
     if(memcmp(reply,"CDS1",4)||u32(reply+4)!=sequence||u32(reply+8)||u32(reply+12)||u32(reply+16)||u32(reply+20)!=128||u32(reply+24)||u32(reply+28))return 0;
     struct sha256_state sha;sha256_start(&sha);sha256_update(&sha,reply+64,128);sha256_finish(&sha,digest);
-    if(memcmp(digest,reply+32,32))return 0;
-    for(unsigned n=0;n<32;n++)words[n]=u32(reply+64+4*n);
-    char actual[25];snprintf(actual,sizeof actual,"%08X%08X%08X",words[16],words[17],words[18]);
-    if(words[0]!=0x32544443||words[1]<1||words[1]>4||words[2]!=128||strcmp(actual,uid)||words[4]>6||words[5]>5||words[14]>1||words[19]>3)return 0;
-    if(words[1]==2&&(words[25]!=sequence||!sequence||words[26]!=1))return 0;
-    if(words[1]==3)return (words[25]==10||words[25]==11)&&words[31]==1;
-    if(words[1]==4)return words[25]==10&&words[31]==0x54535544U;
-    for(unsigned n=words[1]==1?25:27;n<32;n++)if(words[n])return 0;return 1;
+    return !memcmp(digest,reply+32,32)&&decode_payload(reply+64,sequence,words,0);
+}
+/* Cough retains its SHA envelope; Dust's existing transport sends raw CDT2.
+ * Read the prefix first, then exactly that family's bounded response length. */
+static int receive_frame(unsigned char reply[192],unsigned *length,int (*reader)(unsigned char *,unsigned)){
+    double deadline=monotonic()+3;unsigned used=0,wanted=4;*length=0;
+    while(used<wanted&&monotonic()<deadline){
+        int n=reader(reply+used,wanted-used);if(n<0||(unsigned)n>wanted-used)return 0;
+        used+=(unsigned)n;if(!n)pause_ms(5);
+        if(used==4&&wanted==4){
+            if(!memcmp(reply,"CDS1",4))wanted=192;
+            else if(!memcmp(reply,"CDT2",4))wanted=128;
+            else return 0;
+        }
+    }
+    *length=used;return used==wanted&&monotonic()<deadline;
+}
+static unsigned reply_length;
+static int decode_frame(const unsigned char *reply,unsigned length,uint32_t sequence,uint32_t words[32]){
+    if(length==192)return decode_reply(reply,sequence,words);
+    return length==128&&decode_payload(reply,sequence,words,1);
 }
 static int exchange(unsigned op,uint32_t sequence,uint32_t utc,uint32_t words[32]){
     unsigned char request[24]={0},reply[192];memcpy(request,"CDT1",4);
     put32(request+4,op);put32(request+8,sequence);put32(request+12,utc);put32(request+20,crc32(request,20));
     if(!send_bytes(request,sizeof request))return 0;
-    double deadline=monotonic()+3;unsigned used=0;
-    while(used<sizeof reply&&monotonic()<deadline){int n=receive_bytes(reply+used,sizeof reply-used);if(n<0)return 0;used+=(unsigned)n;if(!n)pause_ms(5);}
-    return used==sizeof reply&&monotonic()<deadline&&decode_reply(reply,sequence,words)&&(op==4?(words[1]==3||words[1]==4):words[1]==(op==3?2U:1U));
+    unsigned used=0;
+    if(!receive_frame(reply,&used,receive_bytes)||(reply_length&&used!=reply_length)||
+       !decode_frame(reply,used,sequence,words)||
+       !(op==4?(words[1]==3||words[1]==4):words[1]==(op==3?2U:1U)))return 0;
+    if(!reply_length){if(op!=4)return 0;reply_length=used;}
+    return 1;
 }
 #ifdef DETECTOR_CLOCK_WORKFLOW_TEST
 #include "detector_clock_workflow_io.h"
@@ -287,7 +312,7 @@ static int self_test(void){
 int main(int argc,char **argv){
     int status=0,test=0,identify=0,explicit_action=0,ok=0,uncertain_queue=0;
     char expected_build[41]={0};unsigned expected_board=0;
-    int attempted=0,verified=0,have_receipt=0,files=0,closed=0;const char *failure="Clock check failed.";
+    int attempted=0,verified=0,have_receipt=0,files=0,closed=0,connected=0;const char *failure="Clock check failed.";
     uint32_t before[32],queued[32],actual[32],finish[32],sequence=0;const uint32_t *receipt=0;
     for(int n=1;n<argc;n++){
         if(!strcmp(argv[n],"--status")){status=1;explicit_action++;}
@@ -307,6 +332,7 @@ int main(int argc,char **argv){
     if(!select_device()){failure="Device selection failed. No SET request was sent.";goto done;}
     puts("Connecting...");
     if(!wait_port()){failure="Initial serial access failed. No SET request was sent.";goto done;}
+    connected=1;
     if(verbose)printf("Detector %s on %s\n",uid,port_name);
     sequence=(uint32_t)(uint64_t)(utc_now()*1000)^(uint32_t)(uint64_t)(monotonic()*1000000);if(!sequence)sequence=1;
     double first=utc_now();if(!exchange(4U,sequence,0,before)){failure="Initial status failed. No SET request was sent.";goto done;}double last=utc_now();
@@ -327,7 +353,11 @@ int main(int argc,char **argv){
     }
     if(status){ok=offset(before,first,last);verified=ok;failure="Clock is untrusted or outside the +/-3 second bound.";goto done;}
     if(!exchange(0U,sequence,0,before)){have_receipt=0;failure="Status refresh failed. No SET request was sent.";goto done;}
-    if((before[4]!=0&&before[4]!=5&&before[4]!=6)||before[19]||before[20]||before[21]||before[3]==sequence){failure="Clock is busy or faulted. No SET request was sent.";goto done;}
+    if((before[4]!=0&&before[4]!=5&&before[4]!=6)||before[19]||before[20]||before[21]){failure="Clock is busy or faulted. No SET request was sent.";goto done;}
+    /* Dust requires increasing SET identities within a boot. The fresh QUERY
+     * supplies the last accepted value; never choose a random older identity. */
+    if(before[3]==UINT32_MAX){failure="Clock request sequence is exhausted. No SET request was sent.";goto done;}
+    sequence=before[3]+1;
     double requested_at=utc_now();if(requested_at<946684800||requested_at>=4102444800.0){failure="Computer UTC is outside the supported range. No SET request was sent.";goto done;}
     /* Whole-second protocol: send near the NEXT host second instead of
      * systematically losing up to999ms by truncating an arbitrary instant.
@@ -361,7 +391,7 @@ done:
     if(ok&&(!verified||!files||!closed)){ok=0;failure="Clock verification or cleanup is incomplete.";}
     if(verbose)printf("SET sent: %d; UTC verified: %d; FINISH accepted: %d; serial released: %d.\n",attempted,verified,files,closed);
     verdict(ok,ok?(identify?"Firmware identity verified; serial released and file access enabled.":status?"UTC checked; serial released and file access enabled.":"UTC set and verified; serial released and file access enabled."):failure);
-    if(!files&&(have_receipt||attempted))puts("Reconnect the detector's USB cable to restore file access.");
+    if(!files&&connected)puts("Reconnect the detector's USB cable to restore file access.");
     final_key();
     return !ok;
 }

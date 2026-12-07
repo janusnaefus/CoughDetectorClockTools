@@ -47,6 +47,8 @@ static void fake_snapshot(uint32_t sequence,uint32_t *w){
     if(scenario("offset"))second+=8;
     w[11]=(second/10)*16+second%10;w[12]=0xc101;w[14]=1;
     w[24]=fake_sets?11:10;
+    if(!fake_sets&&scenario("select-dust"))w[3]=127;
+    if(!fake_sets&&scenario("sequence-exhausted"))w[3]=UINT32_MAX;
     if(fake_sets){w[3]=sequence;w[4]=4;w[6]=fake_request;w[7]=fake_request;w[8]=10;w[9]=1;w[15]=1;w[22]=1;}
 }
 static int fake_exchange(unsigned op,uint32_t sequence,uint32_t utc,uint32_t *w){

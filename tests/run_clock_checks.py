@@ -17,7 +17,7 @@ def main():
         results.append(dict(binary=name,sha256=hashlib.sha256((out/(name+suffix)).read_bytes()).hexdigest()))
     cases=[('native',[], '',0),('detector-clock',['--self-test'],'',0)]
     cases += [('workflow',['--set'],c,0 if c in ('settling','open-race')else 1)for c in
-              ('settling','open-race','multiple','initial-permission','return-permission','wrong-uid','queue-unconfirmed','readback-failed','bad-counters','old-firmware','close-failed','cleanup-disappear','offset')]
+              ('settling','open-race','multiple','initial-permission','return-permission','wrong-uid','queue-unconfirmed','readback-failed','bad-counters','old-firmware','close-failed','cleanup-disappear','offset','sequence-exhausted')]
     cases += [('workflow',['--status'],'status',0),('workflow',['--set','--serial','002600054731500120353351'],'select-dust',0)]
     for name,args,case,expected in cases:
         r=subprocess.run([str(out/(name+suffix)),*args],capture_output=True,text=True,timeout=15,env={**os.environ,'CLOCK_CASE':case})

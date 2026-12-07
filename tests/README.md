@@ -13,8 +13,14 @@ FINISH/close failures and redirected use. Linux PTY checks select Dust, enter
 mixed-case SET, dismiss with one ordinary/control key and compare terminal
 attributes before/after.
 
-Windows r2 and Linux r1 passed on 7 December 2026. Physical Dust Windows/Linux
-setting and actual two-device discovery remain pending at this checkpoint.
+Windows r3 and Linux r2 passed on 7 December 2026. The first physical Dust check
+exposed a missed transport distinction: its128-byte raw CDT2 reply was wrongly
+read as a192-byte Cough envelope. No SET was sent. The corrected tests exercise
+the real frame receiver with fragmented128/192-byte streams, a truncated frame,
+family/UID refusal and the unchanged Cough SHA check. SET now uses the freshly
+queried previous sequence+1, as required by Dust; exhaustion refuses a write.
+Actual dual-device discovery and Cough identity/FINISH pass. Corrected physical
+Dust Windows setting is next; Linux still needs attended exact-Dust USBIP UAC.
 The existing Linux permission diagnostic is unchanged. Windows product labels
 use the bus-reported device description; the selected MCU UID and protocol
 family are verified before any SET. See Microsoft's
