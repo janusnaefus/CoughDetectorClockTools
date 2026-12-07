@@ -1,0 +1,127 @@
+{
+  "passed": true,
+  "hardware_actions": 0,
+  "windows_dependencies": [
+    "comdlg32.dll",
+    "KERNEL32.dll",
+    "api-ms-win-crt-convert-l1-1-0.dll",
+    "api-ms-win-crt-environment-l1-1-0.dll",
+    "api-ms-win-crt-filesystem-l1-1-0.dll",
+    "api-ms-win-crt-heap-l1-1-0.dll",
+    "api-ms-win-crt-locale-l1-1-0.dll",
+    "api-ms-win-crt-math-l1-1-0.dll",
+    "api-ms-win-crt-private-l1-1-0.dll",
+    "api-ms-win-crt-runtime-l1-1-0.dll",
+    "api-ms-win-crt-stdio-l1-1-0.dll",
+    "api-ms-win-crt-string-l1-1-0.dll",
+    "api-ms-win-crt-time-l1-1-0.dll",
+    "api-ms-win-crt-utility-l1-1-0.dll",
+    "SHELL32.dll",
+    "USER32.dll"
+  ],
+  "linux_glibc_requirements": [],
+  "linux_static": true,
+  "linux_runtime_source": "2.39-0ubuntu8.12",
+  "native_tests": {
+    "windows": {
+      "run": 11,
+      "passed": 10,
+      "skipped": 1
+    },
+    "linux": {
+      "run": 11,
+      "passed": 11,
+      "skipped": 0
+    }
+  },
+  "files": {
+    "detector-magnetic-csv.exe": {
+      "bytes": 1217024,
+      "sha256": "876d1943cbbc21d1b63a8251672358dc63ace70eb738f6aa903cc78c0f77c814"
+    },
+    "detector-magnetic-csv-linux-x86_64": {
+      "bytes": 1542792,
+      "sha256": "7f1e9efe9105ae2816ab4fe581dc7c4d98d4fafa626b86273b6ee89536b31f5e"
+    },
+    "README.md": {
+      "bytes": 3484,
+      "sha256": "953646c22192ff8ecc323cf0df8ebabb0287be743533a9101e82fa28261d73d9"
+    },
+    "source/detector_magnetic_csv.cpp": {
+      "bytes": 12575,
+      "sha256": "5777b1393efc2bae1a2e58427c803d0ef87d2f8ba21db9bda9f6834f631f4069"
+    },
+    "source/sha256.h": {
+      "bytes": 349,
+      "sha256": "3d5b9467396abdca80072af1c076be2e2b008d025f94d72ea9e4adce9c870f33"
+    },
+    "source/sha256.c": {
+      "bytes": 2811,
+      "sha256": "f2592a2947358536d6fd0c98c1f9f7ad3c4e991a83e61867c70f47807ca3b1c9"
+    },
+    "source/build-linux.txt": {
+      "bytes": 91,
+      "sha256": "f9ec190443e1d3a2d19b2f4df65bf2882704772263228085bbf0a7fa3aeffab3"
+    },
+    "runtime-source/glibc_2.39.orig.tar.xz": {
+      "bytes": 18520988,
+      "sha256": "f77bd47cf8170c57365ae7bf86696c118adb3b120d3259c64c502d3dc1e2d926"
+    },
+    "runtime-source/glibc_2.39.orig.tar.xz.asc": {
+      "bytes": 833,
+      "sha256": "2cce427ef7933c17379f5514e4f0ccf8dffae5bf8c72f0f7e0bf8b8401f34be5"
+    },
+    "runtime-source/glibc_2.39-0ubuntu8.12.debian.tar.xz": {
+      "bytes": 506308,
+      "sha256": "cc7cf38a3060a282011e83c946b6cec1aebe9b04e21e133449abe28340a710f6"
+    },
+    "runtime-source/glibc_2.39-0ubuntu8.12.dsc": {
+      "bytes": 9391,
+      "sha256": "2dd63e1aef4623627bd67c1b8479baa585a68e98f27d2d4fe60d7cde57bcf7fc"
+    },
+    "runtime-source/provenance.json": {
+      "bytes": 801,
+      "sha256": "69eeb171c1d0212ad6a193ca7361db11f603619b75fe647fc8c45033cb8a6d9e"
+    },
+    "source/relinking.md": {
+      "bytes": 1637,
+      "sha256": "3b79a562c9a19ece705bb32e71fa10ae04e1ed7275747e7e1987615b5f5bd8b4"
+    },
+    "licenses/glibc-copyright.txt": {
+      "bytes": 26462,
+      "sha256": "d3c95b56fa33e28b57860580f0baf4e4f4de2a268a2b80f1d031a5191bade265"
+    },
+    "licenses/LGPL-2.1.txt": {
+      "bytes": 26530,
+      "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551"
+    },
+    "licenses/Linux-GCC-copyright.txt": {
+      "bytes": 69100,
+      "sha256": "08c6f3dee4c19aa1e57eb7d4ad45829b2e99656313bd07fa0922e2553f500be5"
+    },
+    "licenses/GCC-COPYING3.txt": {
+      "bytes": 35147,
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    },
+    "licenses/GCC-RUNTIME-EXCEPTION.txt": {
+      "bytes": 3324,
+      "sha256": "9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74"
+    },
+    "licenses/MinGW-w64.txt": {
+      "bytes": 5905,
+      "sha256": "f38e6194bd3bfa1b654f118e5acefe0aead437bbe669eee43957ccc65a7127f1"
+    },
+    "licenses/MinGW-w64-runtime.txt": {
+      "bytes": 12155,
+      "sha256": "1db8da07b436c68833c0673ffee3d9fcb2526047f3820b81661865dfedc79a1f"
+    },
+    "licenses/winpthreads.txt": {
+      "bytes": 2883,
+      "sha256": "63263614cdd29f2f93cba85e992f041b31f9fc7b4033692f31269489a8a1b177"
+    }
+  },
+  "archive": {
+    "bytes": 20206175,
+    "sha256": "edc0bc25587c726caf5bf0c1519157bf516ec5378a3ef56c73697bc09ca1a716"
+  }
+}

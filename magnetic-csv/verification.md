@@ -16,3 +16,20 @@ The tool does not qualify sensor acquisition, alignment or metadata semantics.
 The release includes complete utility source, rebuilding/relinking instructions,
 runtime notices and the matching glibc2.39-0ubuntu8.9 source/Ubuntu patches.
 Only converter files are published here; test recordings are not distributed.
+
+## Hourly-file candidate, 6 December 2026
+
+The updated source accepts 72,000 records per chunk, retaining support for
+smaller files. Windows passes 10 native tests with one Linux-only case skipped;
+Linux passes all 11. A complete 72,000-record CSV export reconstructs the input
+BIN byte for byte; a 72,001-record file is rejected without an export. Existing
+corruption, session, absence/zero, Unicode and overwrite checks also pass.
+
+The prepared package is `detector-magnetic-csv-hourly-20261206.zip`, 20,206,175
+bytes, SHA256 `edc0bc25587c726caf5bf0c1519157bf516ec5378a3ef56c73697bc09ca1a716`.
+It includes both executables, utility source, licences and the exact linked
+glibc `2.39-0ubuntu8.12` source, verified against signed Ubuntu source indexes.
+Linux remains static with no ELF interpreter or dynamic runtime dependency.
+[Package verification](hourly-package-verification.json) records all hashes.
+Publication is prepared for review; the existing v0.1.0 download remains current.
+No device access or private test recordings are part of this package.

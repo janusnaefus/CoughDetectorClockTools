@@ -58,7 +58,10 @@ copies JSON without interpreting or validating its configuration semantics.
 preserves every64-byte record. Together with the unchanged JSON, these permit
 byte-for-byte reconstruction of every input BIN, including empty chunks.
 
-At most4096chunks of16384records each are accepted. Memory is bounded to one
+The current source accepts at most4096chunks of72000records each, including
+full hourly chunks. The published v0.1.0 download still has the earlier
+16384-record limit; the updated package is awaiting review. Earlier smaller
+chunks remain supported. Memory is bounded to one
 chunk plus the small metadata file. CSV is larger than BIN because it includes
 both readable fields and the exact record encoding; this affects computer disk
 space only. A failed conversion removes its newly created temporary output and
