@@ -1,0 +1,21 @@
+{
+  "canonical": "Cough master plus Dust section overrides",
+  "manuals": [
+    {
+      "device": "CoughDetector",
+      "markdown_sha256": "c7934901cfe79deea45b32d4a79e297723deff8c02ce4ff5f54e9a033c9e748d",
+      "text_bytes": 15294,
+      "text_sha256": "4eaf79b7293bbe7f5a7263f0c0a461c8428fbcf5c909ab2d5dbc190ea8561076",
+      "pdf_bytes": 20378,
+      "pdf_sha256": "b3492f5823137862d0bf30dd5555a06d667f5117f37081467ba77fed01d5fcc9"
+    },
+    {
+      "device": "DustMonitor",
+      "markdown_sha256": "39b92472d07ffb03513161950eb6cb558fce126dc0612b96539d28a76d35f045",
+      "text_bytes": 16323,
+      "text_sha256": "f2a0016c64ec1ebbe77fce5aaedc38fb42d0f4006a8dd9ef1b01508ec3c50636",
+      "pdf_bytes": 20989,
+      "pdf_sha256": "c2c5d65b14a43ebd5a38fdc50ae35e3a9ccae3f3f548dff7064cb0267e6c4e73"
+    }
+  ]
+}

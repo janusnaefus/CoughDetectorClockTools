@@ -100,10 +100,12 @@ def pdf_document(nodes,out):
                     style=ParagraphStyle('List-'+str(len(story)),parent=body,leftIndent=depth*14+12,
                         bulletIndent=depth*14,bulletFontName='Helvetica',bulletFontSize=9,spaceAfter=4,
                         keepWithNext=index+1<len(blocks)and blocks[index+1]['kind']=='list')
+                elif index+1<len(blocks)and blocks[index+1]['kind']=='list':
+                    style=ParagraphStyle('List-intro-'+str(len(story)),parent=style,keepWithNext=True)
                 story.append(Paragraph(inline(node['inline'],True),style,bulletText=bullet))
             elif kind=='list':
                 for item_index,item in enumerate(node['items']):
-                    emit(item,depth+(1 if marker else 0),str(node['start']+item_index)+'.'if node['ordered']else '-')
+                    emit(item,depth+(1 if marker else 0),str(node['start']+item_index)+'.'if node['ordered']else '\u2022')
                 if not marker:story.append(Spacer(1,3))
             elif kind=='code':story.append(Preformatted(node['text'],code_style))
             first=False
@@ -117,10 +119,10 @@ def pdf_document(nodes,out):
     def footer(c,doc):
         c.saveState();c.setStrokeColor(colors.HexColor('#cbd7de'));c.line(44,34,A4[0]-44,34)
         c.setFillColor(colors.HexColor('#52636d'));c.setFont('Helvetica',8)
-        c.drawString(44,22,'CoughDetector | '+revision+' | Page '+str(doc.page));c.restoreState()
+        c.drawString(44,22,title.replace(' guide','')+' | '+revision+' | Page '+str(doc.page));c.restoreState()
     def stable_canvas(*args,**kwargs):kwargs['invariant']=1;return canvas.Canvas(*args,**kwargs)
     doc=GuideDoc(str(out),pagesize=A4,rightMargin=44,leftMargin=44,topMargin=39,bottomMargin=47,
-        title=title,author='CoughDetector project',subject=revision,creator='manual/build_manual.py')
+        title=title,author='CoughDetector and DustMonitor project',subject=revision,creator='manual/build_manual.py')
     doc.build(story,onFirstPage=footer,onLaterPages=footer,canvasmaker=stable_canvas)
 
 def firmware_header(text):

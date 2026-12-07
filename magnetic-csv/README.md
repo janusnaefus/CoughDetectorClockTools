@@ -4,8 +4,7 @@
 
 This small computer tool converts the recorder's magnetic BIN files into CSV
 for a spreadsheet. It runs on Windows x64 and Linux x86-64 without Python or
-administrator access. It uses copied files; it does not connect to the detector
-or change recording power consumption.
+administrator access.
 
 Copy the recording folder from the detector first, including `gmeta00.jsn` and
 every `g0000000.bin`, `g0000001.bin`, and subsequent magnetic chunk you want.
