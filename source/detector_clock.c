@@ -17,9 +17,12 @@
 #include <windows.h>
 #include <setupapi.h>
 #include <cfgmgr32.h>
+#include <conio.h>
 static HANDLE port=INVALID_HANDLE_VALUE;
 static const GUID ports_guid={0x4d36e978,0xe325,0x11ce,{0xbf,0xc1,0x08,0x00,0x2b,0xe1,0x03,0x18}};
 static const GUID comport_guid={0x86e0d1e0,0x8089,0x11d0,{0x9c,0xe4,0x08,0x00,0x3e,0x30,0x1f,0x73}};
+/* DEVPKEY_Device_BusReportedDeviceDesc, Devpkey.h: USB product name. */
+static const DEVPROPKEY product_key={{0x540b947e,0x8b40,0x45bc,{0xa8,0xa2,0x6a,0x0b,0x89,0x4c,0xbd,0xa2}},4};
 static double monotonic(void){return GetTickCount64()/1000.0;}
 static void pause_ms(unsigned n){Sleep(n);}
 static double utc_now(void){FILETIME ft;ULARGE_INTEGER n;GetSystemTimePreciseAsFileTime(&ft);n.LowPart=ft.dwLowDateTime;n.HighPart=ft.dwHighDateTime;return (n.QuadPart-116444736000000000ULL)/10000000.0;}
@@ -40,17 +43,47 @@ static void pause_ms(unsigned n){struct timespec t={n/1000,(long)(n%1000)*100000
 #endif
 static char uid[25],selected_uid[25],port_name[256];
 static int verbose,open_retryable,open_error;
+struct device_choice { char uid[25],port[256],label[128]; };
+static struct device_choice choices[16];
+static unsigned choice_count;
+static const char *device_name="Detector";
+static int interactive(void){
+#ifdef _WIN32
+    DWORD input,output;return GetConsoleMode(GetStdHandle(STD_INPUT_HANDLE),&input)&&GetConsoleMode(GetStdHandle(STD_OUTPUT_HANDLE),&output);
+#else
+    return isatty(STDIN_FILENO)&&isatty(STDOUT_FILENO);
+#endif
+}
+static void final_key(void){
+    if(!interactive())return;
+    puts("Press any key to continue");fflush(stdout);
+#ifdef _WIN32
+    int c=_getch();if(c==0||c==224)(void)_getch();
+#else
+    struct termios saved,raw;if(tcgetattr(STDIN_FILENO,&saved))return;
+    raw=saved;raw.c_lflag&=~(ICANON|ECHO|ISIG|IEXTEN);raw.c_cc[VMIN]=1;raw.c_cc[VTIME]=0;
+    if(tcsetattr(STDIN_FILENO,TCSANOW,&raw))return;
+    unsigned char c;while(read(STDIN_FILENO,&c,1)<0&&errno==EINTR){}
+    (void)tcsetattr(STDIN_FILENO,TCSANOW,&saved);
+#endif
+    putchar('\n');
+}
 static int hex_valid(const char *s,unsigned bytes){if(strlen(s)!=bytes)return 0;for(unsigned n=0;n<bytes;n++)if(!isxdigit((unsigned char)s[n]))return 0;return 1;}
 static int uid_valid(const char *s){return hex_valid(s,24);}
 static void upper(char *s){for(;*s;s++)*s=(char)toupper((unsigned char)*s);}
-static int candidate(const char *id,const char *name){
+static int candidate(const char *id,const char *name,const char *label){
     char tmp[25];if(!uid_valid(id))return 0;memcpy(tmp,id,25);upper(tmp);
     if(selected_uid[0]&&strcmp(tmp,selected_uid))return 0;
+    if(choice_count<sizeof choices/sizeof choices[0]){
+        struct device_choice *c=&choices[choice_count++];memcpy(c->uid,tmp,25);
+        snprintf(c->port,sizeof c->port,"%s",name);snprintf(c->label,sizeof c->label,"%s",label);
+        for(char *q=c->label;*q;q++)if((unsigned char)*q<32||(unsigned char)*q>=127)*q='?';
+    }else return 1; /* count still exposes overflow; selection refuses it */
     memcpy(uid,tmp,25);snprintf(port_name,sizeof port_name,"%s",name);return 1;
 }
 #ifdef _WIN32
 static int discover(void){
-    int count=0;HDEVINFO set=SetupDiGetClassDevsA(&ports_guid,0,0,DIGCF_PRESENT);
+    choice_count=0;int count=0;HDEVINFO set=SetupDiGetClassDevsA(&ports_guid,0,0,DIGCF_PRESENT);
     if(set==INVALID_HANDLE_VALUE)return -1;
     SP_DEVINFO_DATA info={.cbSize=sizeof info};
     for(DWORD n=0;SetupDiEnumDeviceInfo(set,n,&info);n++){
@@ -81,7 +114,14 @@ static int discover(void){
         LONG rc=RegQueryValueExA(key,"PortName",0,&type,(BYTE *)name,&size);RegCloseKey(key);
         if(rc||type!=REG_SZ||size<5||size>=sizeof name||name[size-1]||strncmp(name,"COM",3))continue;
         for(char *q=name+3;*q;q++)if(!isdigit((unsigned char)*q)){name[0]=0;break;}
-        if(name[0])count+=candidate(strrchr(id,'\\')+1,name);
+        if(name[0]){
+            char label[128]="Compatible detector";WCHAR product[128];DEVPROPTYPE type=0;ULONG bytes=sizeof product;
+            if(CM_Get_DevNode_PropertyW(node,&product_key,&type,(PBYTE)product,&bytes,0)==CR_SUCCESS&&
+               type==DEVPROP_TYPE_STRING&&bytes>=sizeof(WCHAR)&&bytes<=sizeof product&&bytes%sizeof(WCHAR)==0&&product[bytes/sizeof(WCHAR)-1]==0){
+                if(!WideCharToMultiByte(CP_UTF8,0,product,-1,label,sizeof label,0,0))strcpy(label,"Compatible detector");
+            }
+            count+=candidate(strrchr(id,'\\')+1,name,label);
+        }
     }
     SetupDiDestroyDeviceInfoList(set);return count;
 }
@@ -106,7 +146,7 @@ static int receive_bytes(unsigned char *p,unsigned size){DWORD n=0;return ReadFi
 #else
 static int read_text(const char *base,const char *leaf,char *out,size_t size){char path[1024];snprintf(path,sizeof path,"%s/%s",base,leaf);FILE *f=fopen(path,"r");if(!f)return 0;int ok=fgets(out,(int)size,f)!=NULL;fclose(f);if(ok)out[strcspn(out,"\r\n")]=0;return ok;}
 static int discover(void){
-    DIR *dir=opendir("/sys/class/tty");if(!dir)return -1;int count=0;struct dirent *e;
+    choice_count=0;DIR *dir=opendir("/sys/class/tty");if(!dir)return -1;int count=0;struct dirent *e;
     while((e=readdir(dir))){
         if(strncmp(e->d_name,"ttyACM",6))continue;
         char path[1024],resolved[4096],vendor[32],product[32],serial[80],name[256];
@@ -115,7 +155,9 @@ static int discover(void){
             if(read_text(resolved,"idVendor",vendor,sizeof vendor)&&read_text(resolved,"idProduct",product,sizeof product)&&
                !strcmp(vendor,"1209")&&!strcmp(product,"0001")&&read_text(resolved,"serial",serial,sizeof serial)){
                 if(strlen(e->d_name)+6>=sizeof name)break;snprintf(name,sizeof name,"/dev/%s",e->d_name);
-                count+=candidate(serial,name);break;
+                char label[128]="Compatible detector";
+                if(!read_text(resolved,"product",label,sizeof label))strcpy(label,"Compatible detector");
+                count+=candidate(serial,name,label);break;
             }
             char *slash=strrchr(resolved,'/');if(!slash)break;*slash=0;
         }
@@ -162,9 +204,10 @@ static int decode_reply(const unsigned char reply[192],uint32_t sequence,uint32_
     if(memcmp(digest,reply+32,32))return 0;
     for(unsigned n=0;n<32;n++)words[n]=u32(reply+64+4*n);
     char actual[25];snprintf(actual,sizeof actual,"%08X%08X%08X",words[16],words[17],words[18]);
-    if(words[0]!=0x32544443||words[1]<1||words[1]>3||words[2]!=128||strcmp(actual,uid)||words[4]>6||words[5]>5||words[14]>1||words[19]>3)return 0;
+    if(words[0]!=0x32544443||words[1]<1||words[1]>4||words[2]!=128||strcmp(actual,uid)||words[4]>6||words[5]>5||words[14]>1||words[19]>3)return 0;
     if(words[1]==2&&(words[25]!=sequence||!sequence||words[26]!=1))return 0;
     if(words[1]==3)return (words[25]==10||words[25]==11)&&words[31]==1;
+    if(words[1]==4)return words[25]==10&&words[31]==0x54535544U;
     for(unsigned n=words[1]==1?25:27;n<32;n++)if(words[n])return 0;return 1;
 }
 static int exchange(unsigned op,uint32_t sequence,uint32_t utc,uint32_t words[32]){
@@ -173,11 +216,26 @@ static int exchange(unsigned op,uint32_t sequence,uint32_t utc,uint32_t words[32
     if(!send_bytes(request,sizeof request))return 0;
     double deadline=monotonic()+3;unsigned used=0;
     while(used<sizeof reply&&monotonic()<deadline){int n=receive_bytes(reply+used,sizeof reply-used);if(n<0)return 0;used+=(unsigned)n;if(!n)pause_ms(5);}
-    return used==sizeof reply&&monotonic()<deadline&&decode_reply(reply,sequence,words)&&words[1]==(op==4?3U:op==3?2U:1U);
+    return used==sizeof reply&&monotonic()<deadline&&decode_reply(reply,sequence,words)&&(op==4?(words[1]==3||words[1]==4):words[1]==(op==3?2U:1U));
 }
 #ifdef DETECTOR_CLOCK_WORKFLOW_TEST
 #include "detector_clock_workflow_io.h"
 #endif
+static int select_device(void){
+    double end=monotonic()+20;int count=0;
+    do{count=discover();if(count)break;pause_ms(100);}while(monotonic()<end);
+    if(count<1||count>16||choice_count!=(unsigned)count){fputs("No unique compatible device selection is available. Check USB and --serial.\n",stderr);return 0;}
+    if(count>1){
+        puts("Available devices (USB names; firmware identity is checked after selection):");
+        for(int n=0;n<count;n++)printf("  %d. %s | %s | %s\n",n+1,choices[n].label,choices[n].uid,choices[n].port);
+        if(!interactive()){fputs("Select a device with --serial 24_HEX_UID. No device was opened.\n",stderr);return 0;}
+        char line[64],tail;unsigned selected;
+        printf("Select device [1-%d]: ",count);fflush(stdout);
+        if(!fgets(line,sizeof line,stdin)||sscanf(line,"%u %c",&selected,&tail)!=1||!selected||selected>(unsigned)count)return 0;
+        strcpy(selected_uid,choices[selected-1].uid);
+    }else strcpy(selected_uid,choices[0].uid);
+    return 1;
+}
 static int wait_device(int present){double end=monotonic()+30;while(monotonic()<end){int n=discover();if(n<0||n>1)return 0;if((n==1)==present)return 1;pause_ms(100);}return 0;}
 static int wait_port(void){
     double end=monotonic()+20;int seen_now=0;
@@ -227,13 +285,13 @@ static int self_test(void){
     return calendar(0x235959,0x248229,0)==1709251199.0&&calendar(0x99,0xc101,0)<0;
 }
 int main(int argc,char **argv){
-    int status=0,set=0,test=0,identify=0,explicit_action=0,ok=0,uncertain_queue=0;
+    int status=0,test=0,identify=0,explicit_action=0,ok=0,uncertain_queue=0;
     char expected_build[41]={0};unsigned expected_board=0;
     int attempted=0,verified=0,have_receipt=0,files=0,closed=0;const char *failure="Clock check failed.";
     uint32_t before[32],queued[32],actual[32],finish[32],sequence=0;const uint32_t *receipt=0;
     for(int n=1;n<argc;n++){
         if(!strcmp(argv[n],"--status")){status=1;explicit_action++;}
-        else if(!strcmp(argv[n],"--set")){set=1;explicit_action++;}
+        else if(!strcmp(argv[n],"--set")){explicit_action++;}
         else if(!strcmp(argv[n],"--self-test")){test=1;explicit_action++;}
         else if(!strcmp(argv[n],"--identify")){identify=1;explicit_action++;}
         else if(!strcmp(argv[n],"--expect-build")&&n+1<argc&&hex_valid(argv[n+1],40)){strcpy(expected_build,argv[++n]);upper(expected_build);}
@@ -245,14 +303,20 @@ int main(int argc,char **argv){
     if(explicit_action>1){fputs("Choose one action.\n",stderr);return 2;}
     if(!identify&&(expected_build[0]||expected_board)){fputs("Expected build/board requires --identify.\n",stderr);return 2;}
     if(test){ok=self_test();puts(ok?"Protocol CRC/SHA/calendar/1024-phase self-test PASS":"Self-test FAILED");return !ok;}
-    puts("CoughDetector clock\nFinish recording and close file transfers before continuing.");
-    if(!set&&!status&&!identify){char answer[32];printf("Type SET to use this computer's UTC: ");fflush(stdout);if(!fgets(answer,sizeof answer,stdin)||!set_answer(answer))return 2;set=1;}
+    puts("CoughDetector / DustMonitor clock\nFinish recording and close file transfers before continuing.");
+    if(!select_device()){failure="Device selection failed. No SET request was sent.";goto done;}
     puts("Connecting...");
     if(!wait_port()){failure="Initial serial access failed. No SET request was sent.";goto done;}
     if(verbose)printf("Detector %s on %s\n",uid,port_name);
     sequence=(uint32_t)(uint64_t)(utc_now()*1000)^(uint32_t)(uint64_t)(monotonic()*1000000);if(!sequence)sequence=1;
-    double first=utc_now();if(!exchange(identify?4U:0U,sequence,0,before)){failure="Initial status failed. No SET request was sent.";goto done;}double last=utc_now();
+    double first=utc_now();if(!exchange(4U,sequence,0,before)){failure="Initial status failed. No SET request was sent.";goto done;}double last=utc_now();
     have_receipt=1;receipt=before;
+    device_name=before[1]==4?"DustMonitor":"CoughDetector";
+    printf("Selected: %s | %s | %s\n",device_name,uid,port_name);
+    if(!explicit_action){
+        char answer[32];printf("Type SET to use this computer's UTC: ");fflush(stdout);
+        if(!fgets(answer,sizeof answer,stdin)||!set_answer(answer)){failure="Canceled. No SET request was sent.";goto done;}
+    }
     if(identify){
         char actual_build[41];uint32_t any=0;
         for(unsigned n=0;n<5;n++){snprintf(actual_build+8*n,9,"%08X",before[26+n]);any|=before[26+n];}
@@ -262,6 +326,7 @@ int main(int argc,char **argv){
         failure="Running firmware does not match this package or is faulted.";goto done;
     }
     if(status){ok=offset(before,first,last);verified=ok;failure="Clock is untrusted or outside the +/-3 second bound.";goto done;}
+    if(!exchange(0U,sequence,0,before)){have_receipt=0;failure="Status refresh failed. No SET request was sent.";goto done;}
     if((before[4]!=0&&before[4]!=5&&before[4]!=6)||before[19]||before[20]||before[21]||before[3]==sequence){failure="Clock is busy or faulted. No SET request was sent.";goto done;}
     double requested_at=utc_now();if(requested_at<946684800||requested_at>=4102444800.0){failure="Computer UTC is outside the supported range. No SET request was sent.";goto done;}
     /* Whole-second protocol: send near the NEXT host second instead of
@@ -297,8 +362,6 @@ done:
     if(verbose)printf("SET sent: %d; UTC verified: %d; FINISH accepted: %d; serial released: %d.\n",attempted,verified,files,closed);
     verdict(ok,ok?(identify?"Firmware identity verified; serial released and file access enabled.":status?"UTC checked; serial released and file access enabled.":"UTC set and verified; serial released and file access enabled."):failure);
     if(!files&&(have_receipt||attempted))puts("Reconnect the detector's USB cable to restore file access.");
-    /* Keep a double-clicked Windows console visible without printing another
-     * message after the final verdict. Command-line actions return immediately. */
-    if(!explicit_action){char line[8];if(!fgets(line,sizeof line,stdin))fflush(stdout);}
+    final_key();
     return !ok;
 }
