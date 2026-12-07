@@ -1,6 +1,6 @@
 CoughDetector guide
 
-Revision 2026-12-07 hourly review candidate / carrier v1.1
+Revision 2026-12-08 / CoughDetector carrier v1.1
 
 Use the main button to start and stop recording. Connect USB to copy complete
 recording folders or charge the batteries. Set the clock before a recording that
@@ -11,7 +11,7 @@ Downloads
 - Guide PDF
   (https://github.com/janusnaefus/CoughDetectorClockTools/raw/refs/heads/main/manual/CoughDetector-guide.pdf)
 - Clock setter for Windows and Linux
-  (https://github.com/janusnaefus/CoughDetectorClockTools/releases/download/v0.2.0/detector-clock-20261203.zip)
+  (https://github.com/janusnaefus/CoughDetectorClockTools/releases/download/v0.3.0/detector-clock-20261208.zip)
 - Magnetic CSV converter
   (https://github.com/janusnaefus/CoughDetectorClockTools/releases/download/magnetic-csv-v0.1.1/detector-magnetic-csv-hourly-20261206.zip)
 - Older H7 fallback firmware and updater
@@ -29,19 +29,24 @@ The status LED is the single LED to the left of the main button.
 - Yellow: busy booting, preparing or closing a recording, or accessing files.
 - Pink: recording.
 - Red while ON is held with USB connected: USB power disables the gesture.
-- Solid red after a fault: retain events.log and faults/ for support. The fault
-  indication remains visible until the fault is cleared.
+- Solid red after a fault: retain events.log, the affected recording folder and any
+  faults/ files for support. The fault indication remains visible until the fault is
+  cleared.
 - A brief red warning can indicate an unset clock. Recording is still possible; set
   UTC before relying on calendar timestamps.
 
-Ordinary ready/recording status darkens after about one minute on battery power;
-recording continues. A short press wakes the display. USB power keeps it visible.
+On battery power, a short press wakes both status and battery LEDs for the same 2.4
+seconds. A second press within that window starts or stops recording without
+extending the window. Actual busy work stays yellow until it finishes; an active
+fault stays visible. Recording continues when the ordinary displays go dark. USB
+power keeps both displays visible.
 
 The five battery LEDs are to the right of the main button.
 
 - Short press: approximate charge in 20% steps, left to right.
 - Charging: completed steps stay white; the next step pulses white.
-- All five green: the charge target is reached; ready for use.
+- All five green: the charge target is reached; ready for use. A valid ready
+  indication also appears during a battery-powered wake window.
 - All five yellow: remaining charge is unknown; pulsing means charging.
 - With USB power but no active charging, the available gauge stays visible.
 
@@ -51,8 +56,8 @@ The main ON button is between the status and battery LEDs.
 
 - Hold for 5-6 seconds, then release, to turn on.
 - Hold and release to turn off; an active recording closes first.
-- A short press shows battery level for 2.4 seconds. A second short press within
-  that window starts or stops recording.
+- A short press shows status and battery level for 2.4 seconds. A second short press
+  within that window starts or stops recording.
 - Normal ON gestures are disabled while USB power is connected. If you unplug USB
   while holding ON, release it before starting a new gesture.
 
@@ -66,8 +71,8 @@ If BOOT was pressed accidentally:
    it. This is a very long hold, beyond the normal 5-6-second startup gesture.
 3. Let startup finish before reconnecting USB.
 
-If it remains unresponsive, release ON and use the USB recovery instructions in the
-firmware updater package, or contact the maintainer.
+If it remains unresponsive, release ON and contact the maintainer. Use only the
+recovery package selected for that device.
 
 Charging
 
@@ -78,17 +83,23 @@ charger for the fastest charging. The recorder selects its limit from the source
 advertisement; an ordinary computer USB connection usually charges more slowly. The
 total battery charging ceiling is about 3 A, shared between the two cells. Actual
 current falls when the source, either cell or its temperature requires it. All five
-green battery LEDs mean the configured charge target has been reached, not exactly
-100% of the cells' rated capacity. The target avoids a prolonged final top-up. A
-brief unplug/replug does not immediately discard a valid ready indication; fresh
-battery measurements must still support it.
+green battery LEDs mean the configured charge target has been reached. Regulation is
+set to 4.096 V and termination to 384 mA; this does not mean exactly 100% of the
+cells' rated capacity. Green requires confirmed charge completion and a fresh
+3.996-4.150 V battery reading, not simply low charging current.
+
+The ready indication survives USB removal while fresh battery readings support it.
+It clears after 10 seconds below 3.950 V or more than five percentage points below
+the charge level captured at completion. A stale reading hides green; more than 120
+seconds without a valid reading discards the retained indication. A fault or full
+power cycle also clears it.
 
 White pulses/second show measured amperes: 0.5 A gives one pulse every 2 s, rounded
 to 1/12 pulse/s. A dim steady step means no displayable positive current or no fresh
 reading; it is not a measured rate. Small current can be normal near full charge or
 with limited input; zero can mean full or inhibited. Monitor/charger failures use
 red error indication and logs. If a low battery persistently fails to charge, check
-source/cable; retain events.log and faults/ for support.
+source/cable; retain events.log and the affected recording folder for support.
 
 Using the card
 
@@ -131,27 +142,30 @@ Root files
 
 Setting the clock
 
-Connecting USB alone does not set UTC. Download and extract the clock setter from
-the link at the top, finish transfers and close the file-browser window.
+Connecting USB alone does not set UTC. Use the same clock setter for CoughDetector
+and DustMonitor. Check the computer's date and time first. Download and extract the
+complete package from the link at the top, finish transfers and close the device's
+file-browser window.
 
-1. Connect the detector to USB.
+1. Connect the device to USB.
 2. Start the tool:
   - Windows: open detector-clock.exe. Windows may warn that it is unsigned.
-  - Linux x86_64: open a terminal in the extracted folder and run sh
-    ./detector-clock.sh.
-3. Type SET, set or any mixed case, then press Enter.
-4. Check the final PASS and reported clock difference. File access remains available
-   after the serial port closes; a normal successful run needs no cable
-   reconnection.
+  - Linux x86_64: run sh ./detector-clock.sh in the extracted local folder.
+3. If both devices are connected, select the intended device from the numbered list.
+   Check its name and serial number on the Selected line.
+4. Type SET, set or any mixed case, then press Enter.
+5. Check the final PASS and clock difference. File access returns automatically.
+6. At Press any key to continue, press one key to close the tool.
 
-Linux needs ordinary access to the detector's serial port. The tool waits for the
-returning device's permissions to settle. If access remains denied, follow its
-specific administrator setup instructions; routine use should not need sudo. An
-accepted setting is never repeated just to retry readback. If a failure leaves the
-setting unconfirmed, read its final message before trying again.
+Linux needs ordinary access to the selected device's serial port. If access remains
+denied, follow the tool's specific administrator setup instructions; routine use
+should not need sudo. An accepted setting is sent only once. If readback fails, read
+the final message before trying again.
 
---status checks UTC without setting it. See Synchronisation for timestamp
-interpretation and drift.
+For command-line use, --serial 24_HEX_UID selects a specific device and --status
+checks UTC without setting it. Redirected/noninteractive runs do not wait for a
+final key and require --serial when multiple devices are present. The reported clock
+difference describes that exchange, not long-term drift.
 
 Exporting magnetic CSV
 
@@ -163,49 +177,44 @@ columns and timing suit your analysis.
 
 Firmware updates
 
-The hourly review candidate has no matching public updater package yet. Skip the
-updater test during this review. The linked H7 package is an older fallback with
-eight-minute recording files; installing it replaces the current hourly candidate.
-Use that fallback only when the maintainer asks you to.
+Use only a firmware package selected for this device and recording format. The
+linked H7 CoughDetector package is an older fallback with eight-minute recording
+files. Installing it replaces the current hourly firmware. Use it only when the
+maintainer asks you to; do not install it on DustMonitor.
 
-The following steps apply when using the selected fallback package for recovery.
+For an approved matching package:
 
-Download the firmware/updater package linked at the top. It contains the selected
-image and both Windows and Linux programs for this CoughDetector v1.1.
-
-1. Extract the complete package locally. Stop recording and close file transfers.
+1. Extract the whole package locally. Stop recording and close file transfers.
 2. Connect USB, then press and release BOOT once through its hole.
-3. Start the updater:
-  - Windows: open detector-update.exe.
-  - Linux x86_64: run sh ./detector-update.sh in the extracted folder.
-4. Press Enter when ready. Keep USB connected while it installs, reads back and
-   checks the running firmware. Wait for the final PASS.
+3. On Windows, open detector-update.exe. On Linux x86_64, run sh
+   ./detector-update.sh in the extracted folder.
+4. Follow the package prompt. Keep USB connected until the final PASS.
 
-The updater preserves recordings and clock settings. It refuses an incorrect image
-or device. Windows may need its exact-device WinUSB driver installed once; Linux may
-need an administrator to grant USB access. The package explains these first-use
-requirements. No debugger or development checkout is needed.
-
-After an interrupted or failed update, keep USB connected, press and release BOOT,
-and run the same complete package again. The MCU's ROM recovery works independently
-of the application. Keep its update-evidence folder if asking the maintainer for
-help.
+Windows may need its exact-device WinUSB driver installed once; Linux may need
+administrator USB permissions. Follow the package's setup instructions. After an
+interrupted update, keep USB connected, press and release BOOT and run the same
+complete approved package again. Keep its update-evidence folder when requesting
+support.
 
 Logs
 
-Rows: UTC time, elapsed_ms, event, then key=value fields.
+Both devices use root events.log for device history and per-recording session.log
+for recording history. Rows start with utc=, elapsed_ms= and event=, followed by
+space-separated key=value fields.
 
-- session.log: elapsed_ms starts at session setup, before file preparation and
-  sampling. Negative values identify earlier observations.
-- events.log: elapsed_ms starts at boot. event=boot begins a new boot; epoch
-  identifies an operation within it.
-- seq is shared across destinations during one boot, not a per-file row number. A
-  gap in events.log can be filled by rows in session.log.
-- utc=invalid_rtc: unset/untrusted clock; elapsed_ms=unknown: no relative time.
+- UTC uses YYYY-MM-DDTHH:MM:SS.sssZ. Z means UTC, not local time.
+- utc=invalid_rtc means the clock is untrusted. Use relative times instead.
+- In events.log, elapsed_ms is measured from boot. In session.log, it is measured
+  from session setup, before preparation and sampling.
+- seq identifies log emission within a boot; it is not a per-file row number. Events
+  can appear in both logs or only one destination.
+- observed_ms is the saved observation time within the boot. Rows follow write
+  order, which can differ from observation order.
+- format identifies the log grammar; schema identifies a record schema when present.
+  Keep these fields when importing logs.
 
-Rows follow write order, not necessarily time order: saved observations (including
-acquisition anchors) retain their original times when appended later. Sort an
-analysis copy if needed.
+Copy original logs before filtering or sorting. Keep a complete recording folder
+together so its sensor files and timing records remain associated.
 
 Synchronisation
 
@@ -246,92 +255,41 @@ key= to convert values in an analysis copy. Keep the original logs.
 
 Event fields
 
-- observed_ms: observation time in milliseconds within that boot.
-- format: log grammar version; schema: that record's version.
-- reason, d0/d1/d2: event-specific values below.
-- fat_utc, phase_ticks: internal calendar fields; use utc for analysis.
+Common event names describe the same operations:
 
-Numbers are decimal. Packed values: low=value modulo 65536; high=floor(value/65536).
-For signed 16-bit fields, subtract 65536 if 32768 or greater.
+- boot: device startup and clock state.
+- record_start / record_stop: acquisition start and stop summaries.
+- session_start / session_stop: the recording folder's lifetime and result.
+- battery: battery observations, including hourly summaries during recording.
+- charging: changed charger status; d0 is BQ25895 REG0B, d1 its previous value (256
+  means no previous value), and d2 the observation counter.
+- shutdown: a request to close work and turn off.
+- recovery: information about an interrupted recording.
+- fault: a failure; retain the complete row and related files for support.
+
+Charging status is in bits 4:3 of d0: 0=not charging, 1=precharge, 2=fast charge,
+3=complete. Bit 2 reports input power good. Bits 7:5 report the input-source
+classification. A charging-status row is an observation, not a guarantee that
+current continues afterward.
 
 Event types
 
-- boot:
-  - reason:
-    - 0: no boot error.
-    - 1: initial clock unavailable.
-    - 2: boot timing failed.
-    - 3: timing-counter restoration failed.
-  - d0:
-    - 0: not initialized.
-    - 1: starting.
-    - 2: ready.
-    - 3: startup failed.
-  - d1, RTC result:
-    - 0: OK.
-    - 1: clock error.
-    - 2: clock-access error.
-    - 3: unexpected backup charging.
-    - 4: access timeout.
-    - 5: unsupported clock settings.
-    - 6: crystal timeout.
-    - 7: initialization timeout.
-    - 8: settings readback failed.
-    - 9: settings restoration failed.
-  - d2, RTC cleanup:
-    - 0: OK.
-    - 1: settings restoration failed.
-- record_start:
-  - reason=3: continuous recording.
-  - d0: block-count ceiling, not duration in seconds.
-  - d1: maximum WAV duration, seconds.
-  - d2: maximum records per magnetic file.
-- record_stop:
-  - reason=4: continuous-recording summary, not the stopping cause. Read
-    session_stop reason in session.log: normal, button, shutdown, capacity,
-    low_battery or bench (a bounded test).
-  - d0: completed acquisition blocks.
-  - d1: magnetic records; d2: reserved, normally zero.
-- battery:
-  - reason:
-    - 1: first summary.
-    - 2: hourly summary.
-  - d0: low=voltage in mV; high=gauge status flags.
-  - d1: low=raw average current; high=raw average power (signed). Apply gauge
-    scaling for amperes/watts.
-  - d2: low=gauge configuration; high=design capacity, not remaining runtime.
-- charging:
-  - reason:
-    - 1: first observation.
-    - 2: changed observation.
-  - d0: BQ25895 REG0B status. Bits 7:5=input source (0=none,7=output). Bit 2=input
-    power good. Bits 4:3=charging state:
-    - 0: not charging.
-    - 1: precharge.
-    - 2: fast charge.
-    - 3: complete.
-  - d1: previous status byte; 256 means no previous observation.
-  - d2: sample counter.
-- shutdown:
-  - reason:
-    - 2: close recording then power off.
-    - 3: power off from idle.
-  - d0, requested mode:
-    - 2: recording.
-    - 0: idle.
-  - d1, button released:
-    - 0: no.
-    - 1: yes.
-  - d2: reserved, normally zero. This row records the shutdown request.
-- recovery:
-  - reason=3: interrupted session found.
-  - d0: lower 32 bits of recovery sequence; d1: PCM checkpoint; d2: magnetic
-    checkpoint.
-- fault:
-  - reason, reporting subsystem:
-    - 2: controller.
-    - 3: events/boot.
-    - 4: battery-event log.
-    - 5: battery sampling.
-    - 8: recording recovery.
-  - d0/d1/d2: subsystem details; retain row and faults/.
+CoughDetector's compact reason, d0, d1 and d2 fields are event-specific. Do not
+interpret the same number as a universal error code.
+
+- record_start reason=3: continuous recording. d1 is the nominal WAV duration in
+  seconds; d2 is the maximum records per magnetic file.
+- record_stop reason=4: a summary, not the stopping cause. d0 counts acquisition
+  blocks; d1 counts magnetic records. Read session_stop reason for normal, button,
+  shutdown, capacity, low_battery or bench.
+- battery reason=1/2: first/hourly summary. d0 packs voltage in mV in its low 16
+  bits and gauge flags in its high 16 bits. d1 packs raw signed average-current and
+  average-power words; d2 packs gauge configuration and design capacity. These raw
+  words require gauge scaling; they are not a remaining-runtime estimate.
+- shutdown reason=2/3: close recording then power off / power off from idle. d0 is
+  the requested mode; d1 records button release.
+- recovery reason=3: an interrupted session was found. Keep recovery files with that
+  session.
+
+For packed values, low=value modulo 65536 and high=floor(value/65536). Subtract
+65536 from a signed 16-bit value of 32768 or greater.

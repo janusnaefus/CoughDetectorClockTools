@@ -1,0 +1,293 @@
+%PDF-1.4
+%“Œ‹ž ReportLab Generated PDF document (opensource)
+1 0 obj
+<<
+/F1 2 0 R /F2 3 0 R /F3 6 0 R
+>>
+endobj
+2 0 obj
+<<
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+>>
+endobj
+3 0 obj
+<<
+/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+>>
+endobj
+4 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/janusnaefus/CoughDetectorClockTools/raw/refs/heads/main/manual/DustMonitor-guide.pdf)
+>> /Border [ 0 0 0 ] /Rect [ 62 655.6398 111.46 669.6398 ] /Subtype /Link /Type /Annot
+>>
+endobj
+5 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/janusnaefus/CoughDetectorClockTools/releases/download/v0.3.0/detector-clock-20261208.zip)
+>> /Border [ 0 0 0 ] /Rect [ 62 637.6398 218.72 651.6398 ] /Subtype /Link /Type /Annot
+>>
+endobj
+6 0 obj
+<<
+/BaseFont /Courier /Encoding /WinAnsiEncoding /Name /F3 /Subtype /Type1 /Type /Font
+>>
+endobj
+7 0 obj
+<<
+/Annots [ 4 0 R 5 0 R ] /Contents 33 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 32 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+8 0 obj
+<<
+/Contents 34 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 32 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+9 0 obj
+<<
+/Contents 35 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 32 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+10 0 obj
+<<
+/Contents 36 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 32 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+11 0 obj
+<<
+/Contents 37 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 32 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+12 0 obj
+<<
+/Contents 38 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 32 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+13 0 obj
+<<
+/Outlines 15 0 R /PageMode /UseNone /Pages 32 0 R /Type /Catalog
+>>
+endobj
+14 0 obj
+<<
+/Author (CoughDetector and DustMonitor project) /CreationDate (D:20000101000000+00'00') /Creator (manual/build_manual.py) /Keywords () /ModDate (D:20000101000000+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (Revision 2026-12-08 / DustMonitor carrier v1.0) /Title (DustMonitor guide) /Trapped /False
+>>
+endobj
+15 0 obj
+<<
+/Count 17 /First 16 0 R /Last 16 0 R /Type /Outlines
+>>
+endobj
+16 0 obj
+<<
+/Count 15 /Dest [ 7 0 R /Fit ] /First 17 0 R /Last 31 0 R /Parent 15 0 R /Title (DustMonitor guide)
+>>
+endobj
+17 0 obj
+<<
+/Dest [ 7 0 R /Fit ] /Next 18 0 R /Parent 16 0 R /Title (Downloads)
+>>
+endobj
+18 0 obj
+<<
+/Dest [ 7 0 R /Fit ] /Next 19 0 R /Parent 16 0 R /Prev 17 0 R /Title (LEDs)
+>>
+endobj
+19 0 obj
+<<
+/Dest [ 7 0 R /Fit ] /Next 20 0 R /Parent 16 0 R /Prev 18 0 R /Title (Buttons)
+>>
+endobj
+20 0 obj
+<<
+/Dest [ 8 0 R /Fit ] /Next 21 0 R /Parent 16 0 R /Prev 19 0 R /Title (Charging)
+>>
+endobj
+21 0 obj
+<<
+/Dest [ 8 0 R /Fit ] /Next 22 0 R /Parent 16 0 R /Prev 20 0 R /Title (Using the card)
+>>
+endobj
+22 0 obj
+<<
+/Dest [ 8 0 R /Fit ] /Next 23 0 R /Parent 16 0 R /Prev 21 0 R /Title (Recordings)
+>>
+endobj
+23 0 obj
+<<
+/Dest [ 9 0 R /Fit ] /Next 24 0 R /Parent 16 0 R /Prev 22 0 R /Title (Root files)
+>>
+endobj
+24 0 obj
+<<
+/Dest [ 9 0 R /Fit ] /Next 25 0 R /Parent 16 0 R /Prev 23 0 R /Title (Setting the clock)
+>>
+endobj
+25 0 obj
+<<
+/Dest [ 10 0 R /Fit ] /Next 26 0 R /Parent 16 0 R /Prev 24 0 R /Title (Importing sensor CSV)
+>>
+endobj
+26 0 obj
+<<
+/Dest [ 10 0 R /Fit ] /Next 27 0 R /Parent 16 0 R /Prev 25 0 R /Title (Firmware updates)
+>>
+endobj
+27 0 obj
+<<
+/Dest [ 10 0 R /Fit ] /Next 28 0 R /Parent 16 0 R /Prev 26 0 R /Title (Logs)
+>>
+endobj
+28 0 obj
+<<
+/Dest [ 11 0 R /Fit ] /Next 29 0 R /Parent 16 0 R /Prev 27 0 R /Title (Synchronisation)
+>>
+endobj
+29 0 obj
+<<
+/Dest [ 11 0 R /Fit ] /Next 30 0 R /Parent 16 0 R /Prev 28 0 R /Title (Opening logs in a spreadsheet)
+>>
+endobj
+30 0 obj
+<<
+/Dest [ 11 0 R /Fit ] /Next 31 0 R /Parent 16 0 R /Prev 29 0 R /Title (Event fields)
+>>
+endobj
+31 0 obj
+<<
+/Dest [ 12 0 R /Fit ] /Parent 16 0 R /Prev 30 0 R /Title (Event types)
+>>
+endobj
+32 0 obj
+<<
+/Count 6 /Kids [ 7 0 R 8 0 R 9 0 R 10 0 R 11 0 R 12 0 R ] /Type /Pages
+>>
+endobj
+33 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2087
+>>
+stream
+Gb!#\gMYb8&:O:SbY(gBY\Drcfh\jd[m8ChN>2R"qQ_<3&h@^`h-F2"d#[Y>P17_lRlCm-(m&9*gmKs>B''LbE:M8\YLs!8H41V!*dBl-$h-J1K^i8k1HtX3`(<G'S#"u<@Gh:q^*df_VXWQB'*2MI5mRjS,1#eC.&R"o\3"[3hi$J+3'j#05m0sH-Xl(eR\"Ve;DL(Lim&$_lZFi=R6J3eJCE,02SVj])QDX:pqZ>k>tP.3lc81[J*s1Q!SbB2Qr553E:5e>hXI+23I!d(pb*Ka84J%u35(TuKd9Ea1``D0!5e!/\/]u4H60eUDD4CI>*lpF]HVC`imn?!+:*Eg#^0ID2J(0XbjHD[UM[o$Z$Ks5K2J*_C\Q#(1?at7j-8_e;E"a!UZBo$#e`nQ3JE%L]^ji0[m"O:B#\8q8cb-q)"c0Gd"WtO9]Yt?et@77<F1Q^"#j*`Sf.<JG>1<GAA,jH79soN2nsu3<]O5"#hP$7WO:0L3h7s73.fZjgi6gEa=<V&@DWDO33]NKb`!DNSECeSNc2^t$]a'qC@)E5.8GJ-:aYNX6d[?!b_S#p.4WG[4_QP?[gYHCC<m.:Z,[n\*1[#m-&FL6Q5hiCZ!ri<;4PW,3)MYUpKbg_&3cN>T8;Lrrq5ZOmm22W^>E$bBMMeu67M\/MHhdAjlP5p1_553r+$7Omntt\]j(`SGqb+a5u8.MjJe9IdSL:P%L*2i<F%KSlrK)W/[P8iJR:C?J[9.s29Y.3$&tHq]V_hSQQW)t)h>&KVcIi<fE)C+(UeF+/A2HRaS-U1ZJt$\KgA%H$eYeA==$h7]NCH3IIhch5b]r]7aRc>`Y_Q_'/5CM1^g.gER5QPMVE&'p@M(u$Nm]emr60!n`+Oe%%d_!E$[$[`?dE3QEL;#FPB/a:s1.d_hd+?-kT`d%IX<L9/En1`POWNaiu_4L"4M\8MU\i)pD02rI\1:>[ATVoa3$D)C4Vde;DjO;)=k2=\5@Wp@LGQ^pAu8H\KUhGj^:-[i.V@#QK3$k*K:5@Ltp!XiAc?@JIWZ=O&T(nEr7#3AY"')rbJ30]MoiL<#CBRS>JK[KB6$\29'RA+pMrD_lm7"b%7rHWUYl"*Eb.4'@h/AhXHj:dm,f=Ap)0WhJ!Ym9JENX`p]@SdV<a8kuu+]oCJs)[oa]2Hl.uURggHXS*13f(?r\Bl-RHH(^Y<QHD0@hNF?$2Oqd4R5%)*>B-)7)G#luC&hmW=]q*&T5#oFc4K2IU4U:2jsq,<fdqPTOIWq-5`C:&`_/:>"V]D=L!AA8.B>Nc-Mi7#*X"q42-)6C*F.ItFC64JL8I9eCE'9(dUH71pHjU9/).Z=Slp&q1Y%9)[FRQ@X9WHY8?)iBnf60k5?Yejp86siP$$%l1=V)e`W48G8e[$rh5LeA@Xeal*6U.=2;!M5O5%.`G_mCVR9/4bp8g.OW'=[4fI^]LokV0Eg!tnE/%np`oOHPki"$$efkJCm2RJR6#0!C/+A8]rFO3Xtb"e7_a//#P'+][K`r2,W;3[g)1Tmo0i@%dNqk!9D+^HsAk9%OuOD6Hnb8D,I'75FA/?l>.(#:g6J6>D!CjOqX"g-YCJIUl?T&/$@-/<.prLd=F#k1S9Z,1jUW64AkMfkbd-:^(mmP]a4"BOQkn5(a9d^qZTUdl!R@G3G/B<=M?0\?pFj,HQ!M>)a4+^ZnSO!4'0S7OSfCkJ::1+TT1lm8U"8m>W^[:.Fu_'K&q?2jI22J,VIBtG26B.2T"(4*B@9[R1go;bVs;tF`\Vd=Mlg1a;hD[f3;Bh>,:q55BSX>8UJSmD;bgH)eGA\RS-K2M9$P</"HXu^RZC'35g\mj(>=6Dn&`K__Y?!;3%nfd=42[nL7NY;,bSSa:r*=1>ZKcXBpe*^@AObSQ=CSlJt>RZ2X7cC&?m`#0`4a4EEXa9KaK,8he3_\mr^`B(p?A^"rE3nW]O?=X+L1B<e-W,=^8T*9PF<:0Sa7=h(1ob*2cg23[P^re$Q_#-9018E5#AAaf.(7[S7]"M(:+Ji6o^KpqCf6Jl#cG_'m`!LFr=j0#gu9fQs/2^]Nd*`5FP#R5Z/FH!*h<-97L.kH~>endstream
+endobj
+34 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2815
+>>
+stream
+Gatm<mr-r?')eE:@_NhN44oF$bJ0KAC!pl0B\HePp2IeJ"XDDQ2mVW^WH`jD5CVLOPcU[;\'649il!0(1N2-_)(M<srt>&^>8+]<e&f4TOo`fDPb_/Ko+1J:Ie;Al1ms?`acrN63_Y8A]M@J6F@oWL*0lbc1e_UXUJVX5-DN<q<RCD91`Rd9nVj4$F?18!-qX`.FHfV04:7COChOTDK,qUo"IF)i!,en&pnB\?;O>PkMZ08!H)HVL,n8kM\=X3+nWZeI]-\1kV.<#=8JG[PB<d[XpcH`MV>3@.aM/9]@q?A'A3>jKe(GE8i.I$ppn"bnm,uRn&k>lD1eQc\1f!S`ORVQEED@&\*WJ'd9Um[OH?rlK%)C`S8Rd`CRlUJHX0jA>dmmS6A*Z`*&s]7t)0&TrS@0qJ8G[B*L,O@9J<cg%Q_hp-bTluIJp+`&]%e"md]N*+=1ZIQ\\tbd#*e.?(/bu@b0l8SBG`I)<0ijW.cn*Y+M%g<G<dK,O:OPo%QbO-(bY>WYe9f(C!O!?8@t.m,eJ(>oZtWJ.a"9a0D]'B:8ZCH7j?-P0aa;q<nS3Sg*kfYl$Bm\gC8*S(`=4=(QSYpB]3*mC;"3BlV0"51l#L1SeGo9BW0"GMfpTZD307"X<SXKbL48fh<RFgN+^&+Ln4N%YES1J=oE#)d4?>K_)t4n.hh.3Ef`qP?Zl%aKPY8EEgP(Z\4)Fn5AG3\#b/;kkf<Ra*sJE,cMtZ%#="9hj(.SnnK)hp[15l,GdX\KYs\1f<<RR7<$m$ipTn.+YSmK\=/bn:.9,!\PpPgu3MQ<VB]6_!4'CsLcmWU/JDOeO*T+r/`gLYHo\q[lO8DCY]!54QIRjjdkmMNMq"!5;+Di(D6C#]p)W@`-+=2pfM"p!=)igPR^MuAa3Ve:S5b9I97`#T?!a41>d\o7\CGQJ>0fPIl,*Wls\+l8SQT/9&?Mjg/m's;4fe)qjK1!/&glk"8&iO^u@,a\?EAuD":C5EVQ6qD89&nk=D>ae6)n6_$/oj@+^(Ss/BfKWV9qTs=P4>="Sd.CkpE[gp]TMIOVRG]oQn\GF_Rc&=n%U%_)pA"7Nmh$1[jL`QPo%N'.^Pkp4$am.9@C68QpC+PG3Y'\]WV#Lc;DQm,'p$3_/=qF\m=49ogVu6b7Q+31F<*!in'I,!D0TTLX3JD9m4/kd8u9&6TT!,jt2Am\TdCB#_Rl`4_c#t;rq-D\H7K$GG3UC2_2T84]U*6-<lr`#Ka&&EfJpu$@7kn8:Yq:Zj^MEI@0M=;fe-14rIP9_5,H4@cuRO)I9QJUNLPuVGm_oa7=Gl&0oC?)(Ym#]@2DgC<C'aR#'$C$_rs:<<YT!52J^0_a5GDO!J`MIsDRr!R^?DV3@'7r`1NjgK9<YY]bRIV.IVh)m;K=]g-++GQWbNTp@PtkbBKJ5:ru?%m3VB7CMJ<^>g`SX:*te6_FX!_:LN$B4Ia'<<-X^!8=Qj7mkeFqWnpYYWUP,Y12$L+Ff/M!:V7os$h=n4^qZ&&L*B`7g`,GW+h]=!OI;s.#XVn;L&d?e1R,']oRj\>tF,a4!m3.$0<0sZe;j\7LAAUCC:OPA]FJ7HU_Ek\$'Z/6gSYKPnk!U:n*3gj>iFWj&4jZ5ib"+>HT^l04pG1UtABq/CF;(>k7"F6[]Lcnl9Td]!@>>W-Ygn;1YkX/dL&#X`r*o)[Qce0F&>kk@t(X>^C:=H5Y%`9:ch?pe2U_iA0Y]:rk^)JjZOXbol?L[",".((8g+))t-#KpgD7lCN0X-A0l>g'\dm<d>?'hcG%>2kf!9-Br^NA"sE/(RDWWGE$Y5ZKd/b&r"^B4R+Tj*06\RkAgE5T)ZK%(1>^IOliI-KN<U;'k9@X>k$1SVDoJ;PbfUT0#K$!Y.5%`TKVVPbcq7MR%.PVE=5NDFTBk$N?*o"]Y_k3eKn9FUUVbkc8DDW2Tg'O)jpa>Yf'Hk^jaF)K(?l4p<I\!7s+.d4(7ki09OVNG4I-a27YOHikUA^4uo0X)2)asdf3jS?.X'/i\n"dqA.!cd;Ua'Bj6KlKtGR[VTZ<9A6$12D)njl'RFKKAQEdC[floUN<2EmlP6%*(fbLKLKBo"#.6X7:&Hh%O4/ZcLiD^p22./o//E^(C"k5n@$-4^(b52$o*1EA.*U.mSq'(=\%!"Rm.uE$4nILeM+61jU!OpE3Fp1'l9!<ZHAqI/I`p`(H`Z^ln3$<pA.Yonh8ol3ESN[8_/T*W'As\E8T<Ym"Z^6R:1"M,CWp**&ql`?4/Vf9$)a=/JaHe<rPs?eDl9IR^"K(mB^Q"`;s(Fj?2b2bS^ca>o$BRNn]u'haAl;4hdWk*US+r8Ohk.UiLOqUfntq1m*ZhRk;%kj+oIMNpo+YUcom-Td-RGeFCDfU1sV!fWcV1UC$m1H:jmQf=E%m]Gk!)u?+=RN^!G,T%c+K35NIbH?s&iD:$BCl!Im+"YIkUAV6?]LcKjAYbn5oh'sQYX)Bcp,RiBe0K+.4\K2:>5rFPZsJU$P/38V+kK3jDn^"T$#/l,;Dq7Gt"cq[>t4,FgX2m*#$QBhs-(FuMdL:66+`JNoSPOXPBi[ncn::]jJ.iN7V"]'pbJGp(n/h\k1^:f#GH$Oi:N?@k'esLh8bD40F^:ClPr#DJfiFg&V9YmY2X4HKW%o3,l!1+jN=3c#lbY">d(s&l':@@tM$<I5;)b(n@m?4*g<1l;`\HT@/=e=4_5Fd"4q;\Ak=7c"cTf>gbNl*gBV\A[nO&iiQWulV=dc<B@E9O+DZ2]^,YJ5Nf*4jq"k[)_m+"CoN?'3B&_Uh*6DiLABY:"<PHl,!er<\O`&tf~>endstream
+endobj
+35 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2864
+>>
+stream
+Gb!#\gMYb:&q0LUeD#3a2GI*D"T.+:c6enb2Ie2Jo<<bm-<jBOa_jjte$]JXnT1^%b-GP.Sll)`"L*7s];n\,SN9aW`V?'YY?=HhDFS7\&kZ&jbphmII@C+&Qa<GoO.t$4(luZNNVgDb2o=`+*fS-]p%K\*rBBoN<75097-SA=jIZdJ*_!b!)%7l,ou?%!2k[+ANr"B]m,FtWC!7AfU1&BZI[d\kiQN!JP]Zi;G5ehqar="RV(6hhS2-P]3$"S;l"N8W1YR4''@nXIkq7g%]^S?@,k_.'ZiAD=YC+I<E2U<Z&CY<_7cX#L$iodP%1?Y1oDNLf,iB8)A%"0cilO1Jj-()6cO&AH_(.SGG;:(jX.D?S5f6_r!;,VFY;pU[8^k3F(L9`7),:TkM>=Ph1AY>0r!dpS<mh=^>C!ZY99h$BU/D>R?^+H87rrH<RXUe"j6-dPgE6q%h]iD%3f\>^R)LrfDl?KRRB<b]T$WJd?J<p9GuZ?-32*1JD6Y9d(!;`e3Sd5/Oh>0tp&d#dXb#.(;``UIk[h)m_O$3Cr#3HlmuQ?D^Eb276c+.h;b5LXlcCe+3DiDs#2Y.;iKgD.&UjJ&RM@0]V&NA!>hE%E1H[c1:K9`$nn\"mDJ:X5=hAuBQ+tmJB=K9Eg+-H%&t(V[^"0mY>?@%.>jBF'kCjAbr$JNh.C*O#1nk@VX[j-0/nLfC%d)&2O`+M!*4!J%nktA<d`oGgOP6$<?To^@!KeU8)6>ofPAm`fP7$3>OJjXE*`OT$6ll=n6D4BuGb5X!Ar3/X&mu#*npn1M3.T?`>$.%[o[V&@G-9+G:;f4cD&0RZHYae,Z_bl`/#0JdY2)jHhMIt=,B;u!Ws_cfpOY>0r<?L_O`T"hjqT6D*&KR/R9eaQo@/[?9aqTl_RU3FLA\V![kclPV&)bAfmAG>gG0%n;V'B@iHqj,>I&+u>ETM";<PcsP4"Z7j*:##S7\U*PF>Te.<CpGc\,Wn:D?]j,Wg\o\;e#tb6iX+6n0=VS!DG,*>+GMnS"G*E0jHV8nL8J:g"r43/q[nGiuAqpnE2[.;OaaNT5(BGf`DH!EB]&IL,CHF&0A"DfBMs8rCqkF)[6klbX#]:$nNk1_(*W,sOcaAs*1K($k2:T&FAdO1>(</jd7GhDYp22TR(\U;3t6@$gJ@%6VS`'tiZ+7a?cuD/s]9TE^V%9-r?>g)hbHcIX&\4(ITl3/CI?.5Zb5O1uk.;5:umAiR14"B5L%F<PL7Lelbt@&E^iH:$d#6)d+`#TGRcGAD/eco,]t?HM3CPa/Jq6"#@.0nCc=SuQ7Yhr8cV/jpI?ap4'fRg^J5.Q_5#_&7u;R6\r15J"b[Af8OHTSh/h568>m5OM7=J@<XoD9$A+INIL!._%7R2iPED`r>ISm.+5EkO1WB7^HH6]1q-8JbGg-(%'$s*Ij-A[=[FAq9me[Gbf,p2i-LCJMLUD^->Ds/hd3DofehicC^#gU]OMR<n.Pg+'^5$68FHs.I8Y)"9$:Z%J=:Sg\^@:4u.q@057in0KEBr3=j@KjW7T]XXgjVKPoIJ2H7mD6p5e,;*fc=&98?ZH160UD/\o?E7'oC_XM;:;g<B.9jheAA+SLP@MUGq-@R`Aj@6SR<-n_pUG>BI($iB@jH_BbV*JKb"iO,F'&%u?1V^Z0erL"=4XA\cp:H<Mh!h,Xp#/Na9lIS-"plU^MHjg1hqh<IIL0K@)ohkU?2["Xi"V?-N=4[M;VlV;D]BiM8P\:oSkOkUDJ/]cHssBO9!BUKVsbap\[ehP"PlIQB,<jE5)T;.fX%GA_Jh$:0_JoN*h[-c@8<h^LdR!)nEeqg_mO>R<Afe%M<0ObG`V`!UD8nKk$Ai.U*);D#B./*FYAI\=!G9<R5p4dTlu^8mH,&"oRuB:jd(s5e-bU*dPa-&I^EuM$jT-Z\PI.jL6;=GX#`36HS_BT4<VZj;9*XZMf;18gC]GmnW7b9fAYP)P'&i1^%MftY^ZLQ&,QT:3i%Q*E#Q)b'6$m_H*pl@$YolME3Sbp%\IpBf8.b&Kqrd.a?\9o$cfo^Z"CG)jFc7U@1fmPTNA6L:KcLmC*NpumF4IPA*E0r05.Qh2`*`J>sH]RG^)C<^EHhM^uL^pSS_fb<r]&FDDqSJV+>KTBL8oU%&BX7QVW[sP?1-#Mk4!,bu'PtqaW@:1l!j(1scq`1Lao)$1P7:@;9TBJ3,Wc_7\f^22O4i+iC%AL')eo/4,fIT8=6BW'p/\W?&GmALi_Ji\M%QbC"O-;;^TMl/7*`5lV#CqgT[\frEd!p2Xe<38)DUl$$4+gd5(AL1O.-S3142FV&)D0(nA8lru<5p's'!$kA>&P?`RM)/R,[4#"C=:T$8S[CmM4jpH^ko%pA%DhtXtiq6/c[<no.?Op=d^ns:X4D<o,(T3?6S2Ris`@\gYSaL)tP=@+p\jt@-Lcahd;+b/bBp-jEB:=SJH!(BQ=jRPglJ`6<K.:_`j\a&U$q3:F6j-7ik65e$TJr]J9S];=_VD>Cs5@tTi[U@q\]RJ(-#6&Y$J)Yaf=D=D.NV*)Z1aKbW<'C8gGlZ!FccprbSHDCEt\`k2P;(J)VqUL8BiAiZ$P3XKhVJ&%u\RLW*>\u<Oe7^o1#.4E/')8NJ.5lTk5&5AICK,QU[1GGIYokLLpimU)Zse(4[EW4$@FJOnPtC?N,!Dp!`f/H>^S9encAlD,5Ii)iXs5nB^Hr_g:)-\.\LD#g1/i\]#Q1E$]R:6aiM!$n0>s&-9EuLS/VB0(`I80_&g$>/[sP_V14jCj(U"4#_Ab$L;>2V^dWV>uuJ[RGt"rB5?BU$Camrmd_<'FdZ5g@2t&oP7Q>EkQLs!F"t'S:>nc9\Q*^cSHF!+44iKPL&~>endstream
+endobj
+36 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2521
+>>
+stream
+Gb!#]D/\IE&cSA/0gItQ/Rh/5AR"k;^KbgD*jEIt'Aigl'G+qlCpO^"*D%RC6[sK=PjLH=/DEVIA-8oqQuDT?bVRS,%".n[mf,ZVr%N]&>6ZX/aUD;8KeW<05>Eh[^[QuQJNo+/Mo$P$%I%rtpS/#^s)sMl(d]kY$2m'ZJmj.:J'6d/_WqB,58\t'MkZlr#;6L?@@r+>?`\F.lp`4<YhFm3b#V$,2$5moK[*;gc!?G>;^hE"guFUFU<"MIK0bh->sEokfH-5qV$&8m@\-@/^@=3Mp_T=q$RUA2S,Ai$=msf5@5s4Y-lPMWJ@3k0mIGj+a;B>[IW%UZWK57]G_Pj)=184(jKONC"eD8r=XYNc3G?VoS`T_,f2k'&mN)#0pLaCQnjDo6L"_!9#f#?ThKC\X43F`IjYm-^#<Yf@iQD@9,!uf%;omE6E.sAf;Y%!1Ot1E("iI5pj:gSXI?d$j15)%AO<^WiHLQ!43?V*5^bqpT#q=Xdr,+d\CR[@LISVX"1A%W7.f=QM'+)N5c]W:Kftk,M9t2qq3Qlfr!IGY$kV1>"7JiU0*sHl@KV(3o#;fhO6K\A*9MCG6[GNMH<mZu.(1^1-,XV&1b!P.nB(Yi1P,LbM:HY[SHYWVmrl`GY?joNk&/['\4rK>fK>q\jl_Ro_;VV,$6/.hmc1?NR-keTEeJ.0jcY\J&$aTiBgXU/E5%3VMX5DOPG!)-CE+rh+E05c@_c(IJ,pZWU4;*t%U/7;->u^VE9T(Ar[>cQN^<Fr#U,V&`&NM!e\c)L@.!06gQR((Q["=r\P'_!lG\s]F(qsE0p>.tKJ'mI2RL,f"R4?<XMnU[4D.k7b<ll>%/h,l>RmN,"#m"UOQ8AiQoSc<Lh_Gh^o<DsU[Oj1JIK^t;>/OpNY7c^0U+Yi]e</2gQ:7W8Q^7RA!n"f);.V1"7`"2\`.RBEo:X12V1Z7sEQrum0fO0aca0GpStn@+CJM+?b@Q$both0F]3ba@Io-:d_oA!m[36_iZ7<go*puON2g"gZfl5S55&8;DECJV[)LnqE:N2Xp/pI+\I?0Qq-BF1@j%:DaYVl8SjQY(^F'^aU4,0/tN$Fc_Yq?:h',6[U`RH6-,::RRM%*EgIl@Ne0;RVS.2#Wo,[O0$rURh,MMtOEJ%"4/TXNnGip6f/NV_3KlOT`!UU%eo%*s%X1KUk3j37/nj8N1!HZU5W<N%l+d_-J86bT17b=[L$=dVgjK@fi^,']qpEAD$D232>;-n;&%ir3*@R=BJV(p7dA1QYl->uB(,+?LEhn&m$n6Z-G.cU.07)2)MCKJBtibCpUcgOR-O"f\F\eYZ53V-f%q&]C2A7RK`eP>kIB'90kG_'9Y)I#;(=B>T_Po<*D[F5t<S9#bCSm)SJY/p_%ViA9@)S*SbODj`^7k[]qj,83.;\MbYRCr*!J`6?]iWKpUd5]+Ym7uKV$dc'V@N.`jXh@B%qA6r@(F=!!fD^p$kGo@L*R7=Ln@3'=:s4Ot?=2HMlecfuok`=Z>%`t=s*57j=Z*!ITqBoeY[K$-d"ZOFNpnN;=le6'lo!gMS8_c;RZBmZ!/%q^Yb]qA;qTSY2Qm=JsS0t6^F5,Dsg7@Lfc'`R6<RcBL/U,2>46'W+-Ibjio:EB[@rKlsLtQMd7VX<lhH4+Q4!>>7,"7kOktf%^XrL>37O3\59bfo5&NIJ_n0;,MW2)t@:gtlZ9Z1Mj5X,^D'2f/![NSsSqg+fV%/Q`[Lr$O_WBNHdcfbgQV[Z^c36=SA5j\DoXc[Bbi\Jao`:XUG40c.O%^V,?gX-H?7bIUdWA7%-71'u+XQ*]R18^]o25[9.P]gn-UMd2Bl1(ft&>k=4O6Ea%/]-"d@S'SOL@P6'g*-L`DPKMQ"e"4WfK&(P<#U'.&9]KW'<"u6)XGtZeSE!02LKF_-m`:7VaZWNL%uF$+AZJs6HYfUULf?<XNkfs8(o<FqJUN$88d`g\_^5Ec>/d?qkd-'h%<M+80eB;_4/,8g^5@"m?9e8P&<YCHDH))h>>.(^!tGaFMQIC9im[K:s:9[K!RXB8QfN[ChB]/%V:"Kl1CnEi21I[-.V9]o\0!B2eXnM2tLC2)aDil.4FcSh-0>]dHJh?r`[NMJS"ea4mBQ-Gd)/F1RL:sF]n20aV:@8K!(dM<=iKKK(+Va6@2iih]n7e<nQZ@&=P:W3b"i[e0W44!ml]%Y3JCAB]dZf0,%D[H>m4RDZK@1N?+@nNK4F38Nn6J\1>^fH>dV`H?9ELX?%l;XE^U;LW"qE8AqVhZ^iB`EV\9&c$c'ghn(fO5jr(\r6LVK.H0k+'dAMR]kctQoWNUcf=e__I/,P3],NssGZsE_m(`;]9\^RQ*@%Ik8/p+RSj\saP"./a)*<(unXe1R`hpg_@q,nf!FoCqFq7p/do<kT6qR*;eNWD;'WcZ3TZTQ-nb*/6Ej7D?r-qB58Pb'9ku?,p_G.-T+fS$UVfc:4'!$;^^Kh3^;,oOO$`tc&Vl@h^:&V$P,*]+QIQPF&-emLCLht[+E:G"iMJco~>endstream
+endobj
+37 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2677
+>>
+stream
+Gb!#]gN)%<&q/A5FEns/a\iZMJiC7<@*<S\=t<>nk$b`(jVe1f&o.ILbm[.DC-R/Cc[Z]uMFa7XXmI&6U$$Uqo]bd`6m7"LmbbAsH8VPj2\AJ5:$33:5sj%EF>Z4l3seB?@5o0(0M_IAItZ-F3#I_@k,4E#P(`Z<Pr'=G5s-%oq5L%APFs!fKAhK8rcfFW#8AHR-lGFK(FSTB@pWg]%,5poe#;(8k)?R)P"o@C`a5\q[n>,!kshgrPH0T#0HQfSnQ@iKF5"#nL"<fa[#0GH"+Csm8V8*uqB)1*aG]tNj(qa6KJXU-KCO1A"ornQZNL+Go*0H3'*h&FN-V0a'McYVJkq,S5:8GR#fi[g&(,(Oep;]^+R1=9$\Kjf#Est@CEUjMS\OFdq7GcHo$0tqg_7!d.HQu!Cd-1ATgC>%QFV"VXE2"t.hX[;b!)`Y;JrF2(-edp5+C_h,d#Ws2<@NsJ?Dq?`rJ&WWG<q>@J!7H,u8:^OK,=jh]Nd,c;.Fd.?hd6Q*=@HG_GNL_YrHn&`GAC<R$KP/"(f:bosTOlr&uYGYd2CSWmqsapl:*_&ru)UXk1^W[ND`>3Aof[S5s-Xd==EFP(4$Hk'?*[44+KSaK8>#'9qb-Jp24F/;N<]*QPM0hE0bPblaQWASQ@5;h\'QD/.!6!C/$LqG0ePnhhQ)H[.7:FU'c`(5K&OW!nBMfW4U8qX2Q8*Nd1LQg+$jS`/taU\<j!BK9\Ik$NFl(tEKiU_GJ&1W('bp7i#!u+dNhCM">pjKV!'U5W'/gU5Rd9nKO%a6)s((poB&B)4)!/&*M)l$JG>;3j#*p+h(pacTlKeY(%Kp>e"4T3Y[#,+fp5s.^_*&L4'rWKgGO$VbKLu%%Q%MD$GHXEUB%G<Wl!]lYWj)4.#fXaAZMlsP;ddPZ.%Gm),!PMtJi7gFMs+Ofmf@OZ=?VfRn]stej\@i?11&p+.l2dXj/?"f-1;%QkYGA='@drlJLuifN=7A4u35)tnIe]VGobAFaCg`^;C^k8jiAU&0aB2<j>;,QP7&lM,P_o8]?S(R^1lVC(/k*10h;fXdP/"g%If(J/Vhk-flj#8FMA8Z!SO[+YJ=*=9Z6"jjC+P(TA2L%/5XX5-@4(VS@pQUEq&Eb0^6Il0Nc/m(=&Qt"h),91@%e)3^"e3ol%'1Ja!&uU8SOmH:F*>;336+YA:Q(Fb,,0n.1/Q7\D<A-"NeF_oK0"eU?0F!V2E#Da=JQ,#WYM:*+A0B[p>B1#qqc;bKYL,9F3\QElW/#.drh=/m5ZpI$%*_;EbtI.HR`9ZI"UUi$]@g@9MFHmGF9u+(,"fq=ad3!JOB/"SB$s\e(jijA[_E-bQ4.';V&'CPcQic!6SWIDgPM%eK(J5Wp#/k(npC#.V5k;pn`*gHZmlP59WK;YUre>SI?`qf^-:LPrQD+g7!KZCK#@2gQk?C*[>u`:Gu2M.TqeT;2Y2I_B@HPkdrJ,sd3kBJ>h^?es6*S.g4?,27ZR<I2ur%cMU-^0+SS1:9/=Z*N!@mBVNRYg?AZn<)ZW*`\,PY7\!OPSoI(1s0>0VKPjN0`HA)b=@6&^H5F'1;!,LG0uHZ.ft%!I(<r6=q[4q)#TuW-6*;m&^W:!9,(HEMJ"Is&E@ePMakCm2uKP'6Z[o2@Toc9R8%W1lrLD;*e(LZotHaBVKO(`=dtk:@@$I-pn-8.J(Xc/q"s8=^n5i0[ic+V*mA%AZLY?8fKO)^XV%!b=/"'mk>\a)TjgVYc.$BP2T<B^`ruSV;S/)&,Mg#2l^r%a2iagb#jCH/hW6OFhp:KDp,R'1J#,e8Uck&(T3Y+'fU_IKJe$MZ)e>Wp\;o&1$b$V+"pG&=JmX*t;mrsr_=Lp`ktRE<%*)ib_+US[$XNh8$d76OH2h>"M?_YsPB;)8f>,dlJDReFWa1GW1qRCWW6c>(A#bgL0$1FRRD!37E\i#co,gh[Ma.nTgI&CE\:3c)A%s+62*SU+XfZY+fAnjJbNX5H>V/SSOMd)._:j\D0@fkl[Z(nd>p4WB=h*\L=$-eMB""nq`["pD`Gd36T4U'gS=G4bg,??KThcL"M3XVqO%75Hpbt=50Dn&G'-6/moDPc([8urD3$Ld?@pBrF#W[:beeP8QkC4W'n_e(Rq^isHdTr^I=c=EGT)skeA%u6#-pnNA]1cVRTQeIqh,#-,7eroY,:iukrp\S-Mau;aY:Z+YLo"iCBD)d1-u8HB?ckNM-Q:n.>mT.8^"ChVNr\\Z=@USfqfE*7@h'Et/:?_<lIBhC?p#=Rc.,VKX5:[[k\uLBJeR._'pDFS+&:k4Y\c`X[=,Y]J^+VYVdnfe$Ltq>/ckBF@'s^Zdr!M-]-OXa2E"M"l3W.H+7E#3=B?FU>lLmkG0L*A#$j>p_!VjX^L-uk8RV4%guam:c?&r=CXGuZD>P9?rQ,&!#2a!TT*slL;f81b]KkBR]^:Z+o=qtT;sRJ]\ZO'/9=6e;cS[T;$$8OsoT*9,7U^BI-%Dud,u+AM.m:#?Y\`f'4tAp>d0EVM=DBH:I)3MN7`BZf]mrk&am)b$@P1@O(6AD1)hcT#U*#HN)\QJdDBA47C:/fQ/X4DJSY=HMTJ^jO46n]0]/o$m(Gq09'iP&r$hSJORBuTlm#@MSJmJ3:q4;Z>k+WGkJ@/XREm)pFG>Ee\hW>PSp?lO$/bHl--_:/GP8dDH~>endstream
+endobj
+38 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 1464
+>>
+stream
+Gb!#\;/bJQ%"@ZKi+"ZM*S[i/kC>a4fQA.A")c_,:BM$E@N)AWj@XH=3UFeIZI<%t\Oej;Yb47EVR/mCr:lCh"<m_3h.p-qHp<DVFTbPMo-HdrOMLcqGW3CI^Bh-u1sBtGnmiA-14%9`1sb.@Nu&Fl"==H)OJYkdBBdqE<l*$L0SuQH3eLh'kOBgO+GmEMNBlB-Cd$n*d4CZ&rQr%$2C(=>VD)a%rQlJ[?:eRjL;2[lY([H[66+"ob:((5Eu;enS!%J;:r>=$6@.Pl]1&*9"7s98riL84)l</i,n2$@nfZ7k3<A(/%/[\hGa:`0]dMcL7Y11T7m"?r(Y\XF-BpQmEgOW+h&<*n]4oVSF1CZoc(;M*_H@p,&4@":pHBhSZBnfoH,@9XS]dq!CU?c+"*TApWk'OAY_u&X)@\CBJT5SCTJT8JRKcEi'I>:6<nt>N)"Qa%aMW#B]!0&E_rBdZ@.\)rAY$0j,q%DhBD%[PY:':*LJBU<*#T)nRC:q6?N;"XL$^hRK1=R\`L9eYmp!NZ[k(U_]IODV8oh7Vh#Y(Z]`2BWltYEA3!a=W4%E\FU;EX6)q>G6g=&VF4/..J5JHr-%[J]H/]Sk((]i,?c%qYje">bUo#gXT=3J?ClkKN)o"HEDZ&W*`Q7JfH,/'KmFf2Op\FdmQR.ijE(COItNC>p&8)Kmi/a=L#ij?YP]&GkRAgAYB#3gi[U9%=>B+A![HBtAWe?>=5-jBedd1`^N.Hic+C\6mMKWJ>06E43[<YZ'YU%gnO%YOM]Pl:oP^C5`KMR+b*q!bJk</h.+fE5\4_nPdTn4W-_j='=7elk5,`-;ocVF$20+1REA?;]X8_XgqCR8NN)o6^fkAq6MB8sI1V(,U+eNa//4D=:[cer+k:G8tB8SZs&i47\SfKkdS%3Ui=O9"5)4osi+=J!*EQ7]g(?g<07/E-rZ@_t6(AGJPi0fB+KJ:6XG?W[r"<7K(8Hb,NgsF\+oE>fEtFU(Ge2qE&WZHe-BKW_P<+bV?Zto,=?!Q^4g>n@QML!oL(;7[0tU6EG=I>?2\f=J<4>FGO7KX?9%Ko]77qIu]/!M=W1WQ55;fqh_osph:<1Xk`A0cugedRt2H((p3F8Rh"tuHCJr/]WI8+V#@/tr?NJKWq'K9N5&S8b3B-"?Zu8qb>#8<I+4N8Pd^Pkp[!u?^DK@ad\sno:#d>,/+.('g`G8EXk%@.SCZX>?b/\k0GVn)<olg7H;K&0>'T]-mc-&D'W'5PXfFpd6+t:TYsOPFo>4c`?J-oCH9ZHAf>hOG7+H#TmcJX\195,$Qdc8k?'i.G\@\=glb9HjZrgGgp>V,1#SQY;M7l,"H#d"b?DEtG,3;T&W0t@U0!u%SRj:CE6f``;BaWd2$X?PY\/]:-LE/@qa!G#hO?RL\%0:@aK5U%'l)\5_MHj'd^"^>Qep?)>IV:J$0,eNp(-&X:+#^Y(#PsUhir~>endstream
+endobj
+xref
+0 39
+0000000000 65535 f 
+0000000061 00000 n 
+0000000112 00000 n 
+0000000219 00000 n 
+0000000331 00000 n 
+0000000578 00000 n 
+0000000829 00000 n 
+0000000934 00000 n 
+0000001163 00000 n 
+0000001368 00000 n 
+0000001573 00000 n 
+0000001779 00000 n 
+0000001985 00000 n 
+0000002191 00000 n 
+0000002278 00000 n 
+0000002625 00000 n 
+0000002700 00000 n 
+0000002822 00000 n 
+0000002912 00000 n 
+0000003010 00000 n 
+0000003111 00000 n 
+0000003213 00000 n 
+0000003321 00000 n 
+0000003425 00000 n 
+0000003529 00000 n 
+0000003640 00000 n 
+0000003755 00000 n 
+0000003866 00000 n 
+0000003965 00000 n 
+0000004075 00000 n 
+0000004199 00000 n 
+0000004306 00000 n 
+0000004399 00000 n 
+0000004492 00000 n 
+0000006671 00000 n 
+0000009578 00000 n 
+0000012534 00000 n 
+0000015147 00000 n 
+0000017916 00000 n 
+trailer
+<<
+/ID 
+[<5c5f36ea4647b06bb421d188b5a8f118><5c5f36ea4647b06bb421d188b5a8f118>]
+% ReportLab generated PDF document -- digest (opensource)
+
+/Info 14 0 R
+/Root 13 0 R
+/Size 39
+>>
+startxref
+19472
+%%EOF
