@@ -17,7 +17,7 @@ The release includes complete utility source, rebuilding/relinking instructions,
 runtime notices and the matching glibc2.39-0ubuntu8.9 source/Ubuntu patches.
 Only converter files are published here; test recordings are not distributed.
 
-## Hourly-file candidate, 6 December 2026
+## Hourly-file release 0.1.1, 7 December 2026
 
 The updated source accepts 72,000 records per chunk, retaining support for
 smaller files. Windows passes 10 native tests with one Linux-only case skipped;
@@ -31,5 +31,6 @@ It includes both executables, utility source, licences and the exact linked
 glibc `2.39-0ubuntu8.12` source, verified against signed Ubuntu source indexes.
 Linux remains static with no ELF interpreter or dynamic runtime dependency.
 [Package verification](hourly-package-verification.json) records all hashes.
-Publication is prepared for review; the existing v0.1.0 download remains current.
+Published7December after independent archive/source checks and a packaged Linux
+72000-record byte-exact round trip;72001 records are rejected.
 No device access or private test recordings are part of this package.

@@ -1,6 +1,6 @@
 # Magnetic CSV export
 
-[Download the Windows/Linux CSV converter](https://github.com/janusnaefus/CoughDetectorClockTools/releases/tag/magnetic-csv-v0.1.0)
+[Download the Windows/Linux CSV converter](https://github.com/janusnaefus/CoughDetectorClockTools/releases/tag/magnetic-csv-v0.1.1)
 
 This small computer tool converts the recorder's magnetic BIN files into CSV
 for a spreadsheet. It runs on Windows x64 and Linux x86-64 without Python or
@@ -58,11 +58,9 @@ copies JSON without interpreting or validating its configuration semantics.
 preserves every64-byte record. Together with the unchanged JSON, these permit
 byte-for-byte reconstruction of every input BIN, including empty chunks.
 
-The current source accepts at most4096chunks of72000records each, including
-full hourly chunks. The published v0.1.0 download still has the earlier
-16384-record limit; the updated package is awaiting review. Earlier smaller
-chunks remain supported. Memory is bounded to one
-chunk plus the small metadata file. CSV is larger than BIN because it includes
+Version0.1.1 accepts up to4096chunks of72000records each, including full
+hourly chunks. Earlier smaller chunks remain supported. Memory is bounded
+to one chunk plus the small metadata file. CSV is larger than BIN because it includes
 both readable fields and the exact record encoding; this affects computer disk
 space only. A failed conversion removes its newly created temporary output and
 leaves source files and existing exports intact.

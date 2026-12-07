@@ -10,7 +10,7 @@ needs UTC timestamps.
 
 - [Guide PDF](https://github.com/janusnaefus/CoughDetectorClockTools/raw/refs/heads/main/manual/CoughDetector-guide.pdf)
 - [Clock setter for Windows and Linux](https://github.com/janusnaefus/CoughDetectorClockTools/releases/download/v0.2.0/detector-clock-20261203.zip)
-- [Magnetic CSV converter](https://github.com/janusnaefus/CoughDetectorClockTools/releases/download/magnetic-csv-v0.1.0/coughdetector-magnetic-csv-v0.1.0.zip)
+- [Magnetic CSV converter](https://github.com/janusnaefus/CoughDetectorClockTools/releases/download/magnetic-csv-v0.1.1/detector-magnetic-csv-hourly-20261206.zip)
 - [H7 firmware and updater for Windows and Linux](https://github.com/janusnaefus/CoughDetectorClockTools/releases/download/firmware-h7-20261204/CoughDetector-H7-20261204-updater.zip)
 
 Extract computer tools into a local folder before running them. Keep each

@@ -7,7 +7,7 @@ Choose the tool for your task. Tool packages include Windows and Linux executabl
 | Task | Download | Instructions |
 |---|---|---|
 | Set the detector's UTC clock over USB | [Clock setter 0.2.0](https://github.com/janusnaefus/CoughDetectorClockTools/releases/download/v0.2.0/detector-clock-20261203.zip) | Steps below |
-| Export copied magnetic BIN files to spreadsheet CSV | [Magnetic CSV converter 0.1.0](https://github.com/janusnaefus/CoughDetectorClockTools/releases/download/magnetic-csv-v0.1.0/coughdetector-magnetic-csv-v0.1.0.zip) | [CSV guide](magnetic-csv/README.md) |
+| Export copied magnetic BIN files to spreadsheet CSV | [Magnetic CSV converter 0.1.1](https://github.com/janusnaefus/CoughDetectorClockTools/releases/download/magnetic-csv-v0.1.1/detector-magnetic-csv-hourly-20261206.zip) | [CSV guide](magnetic-csv/README.md) |
 | Use the detector, charge it and read its recordings | [Detector guide PDF](manual/CoughDetector-guide.pdf) | [Matching text guide](manual/CoughDetector-guide.txt) |
 | Install the H7 firmware on CoughDetector v1.1 | [H7 review firmware and updater](https://github.com/janusnaefus/CoughDetectorClockTools/releases/download/firmware-h7-20261204/CoughDetector-H7-20261204-updater.zip) | [Installation and recovery](firmware-updater/README.txt) |
 
