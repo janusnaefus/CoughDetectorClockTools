@@ -138,10 +138,14 @@ DustMonitor retains the common event names and adds sensor-specific fields:
 - `file_layout`: names of the PM/SHT tables and comma separator.
 - `acquisition_anchor`: `rtc_valid`, `rtc_monotonic_ms`, `pm_before_us` and
   `pm_after_us` connect the independent clocks.
-- `record_start`: `pm_rate=as_received` and `sht_nominal_period_ms`.
+- `record_start`: continuous recording (`reason=3`), `pm_rate=as_received`
+  and `sht_nominal_period_ms`.
 - `record_stop` / `session_stop`: `pm_frames`, `sht_rows` and
-  `complete_recording`. Stop `reason=7` is an explicit stop request,
-  `9` capacity and `1` a bounded duration. Retain a nonzero fault `code`.
+  `complete_recording`. `record_stop` uses `reason=4` for the continuous
+  recording summary. `session_stop` names `button`, `shutdown`, `capacity`,
+  `bench` or `acquisition_fault`. The separate `pm_end_reason` retains the
+  sensor controller's raw code: `7` an explicit stop request, `9` capacity
+  and `1` a bounded duration. Retain a nonzero fault `code`.
 - `battery`: `valid`, `voltage_mV`, `soc_percent`, `remaining_mAh`, `full_mAh`,
   `sample_id` and `age_ms`. Use the physical values only when `valid=1`.
 - `chunk`: the new `index` and nominal `boundary_us`.
