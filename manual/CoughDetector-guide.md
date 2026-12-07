@@ -1,6 +1,6 @@
 # CoughDetector guide
 
-Revision 2026-12-04 H7 candidate / carrier v1.1
+Revision 2026-12-07 hourly review candidate / carrier v1.1
 
 Use the main button to start and stop recording. Connect USB to copy complete
 recording folders or charge the batteries. Set the clock before a recording that
@@ -11,7 +11,7 @@ needs UTC timestamps.
 - [Guide PDF](https://github.com/janusnaefus/CoughDetectorClockTools/raw/refs/heads/main/manual/CoughDetector-guide.pdf)
 - [Clock setter for Windows and Linux](https://github.com/janusnaefus/CoughDetectorClockTools/releases/download/v0.2.0/detector-clock-20261203.zip)
 - [Magnetic CSV converter](https://github.com/janusnaefus/CoughDetectorClockTools/releases/download/magnetic-csv-v0.1.1/detector-magnetic-csv-hourly-20261206.zip)
-- [H7 firmware and updater for Windows and Linux](https://github.com/janusnaefus/CoughDetectorClockTools/releases/download/firmware-h7-20261204/CoughDetector-H7-20261204-updater.zip)
+- [Older H7 fallback firmware and updater](https://github.com/janusnaefus/CoughDetectorClockTools/releases/download/firmware-h7-20261204/CoughDetector-H7-20261204-updater.zip)
 
 Extract computer tools into a local folder before running them. Keep each
 package together; do not run a program from the detector's file-browser mount.
@@ -100,8 +100,14 @@ event recreates that file automatically; preserve wanted logs before deletion.
 ## Recordings
 
 Copy each complete recording folder. Its name uses UTC session-setup time
-and an identifier, or no_rtc if unset. Files start at index zero and split
-every eight minutes; the last can be shorter. Recording continues across splits.
+and an identifier, or no_rtc if unset. Files start at index zero. Full microphone
+and motion files contain 3600 seconds at their nominal sample rates; the last
+can be shorter. Recording continues across splits.
+
+Magnetic files split after 72,000 records, nominally one hour at 20 Hz. Their
+sensor clock is independent, so magnetic and audio/motion file boundaries do
+not necessarily occur together. Match observations using the saved timing and
+metadata, not file index alone. Use magnetic CSV converter v0.1.1 or later.
 
 - m*.wav: microphone audio, 16 kHz stereo signed 16-bit PCM, little-endian.
   Channel order: left, right. First file: m0000000.wav.
@@ -155,6 +161,13 @@ On first use, convert one copied recording and open the output in a spreadsheet
 to check that its columns and timing suit your analysis.
 
 ## Firmware updates
+
+The hourly review candidate has no matching public updater package yet.
+Skip the updater test during this review. The linked H7 package is an older
+fallback with eight-minute recording files; installing it replaces the current
+hourly candidate. Use that fallback only when the maintainer asks you to.
+
+The following steps apply when using the selected fallback package for recovery.
 
 Download the firmware/updater package linked at the top. It contains the selected
 image and both Windows and Linux programs for this CoughDetector v1.1.
