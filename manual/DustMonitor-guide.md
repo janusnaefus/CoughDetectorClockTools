@@ -146,10 +146,17 @@ equipment; it is not an exact acoustic-arrival timestamp.
 - `events.log`: device events across boots.
 - `RECORD.STA`: the latest session's completion marker. Keep it on the card.
 
-After an interruption, keep the affected folder and logs. A later recording
-preserves the committed files and reports the interrupted session. DustMonitor
-does not automatically resume that acquisition or reconstruct uncommitted
-samples. An incomplete recording must not be treated as a cleanly stopped one.
+After an interrupted recording, connect USB power. If the saved state is valid,
+DustMonitor keeps the old folder and automatically starts a new recording in a
+different folder. To stop the new recording, disconnect USB and use the normal
+two-click stop gesture.
+
+The old folder receives `recover.bin`; the new session log names that folder.
+Keep these files together. Closed hourly chunks are retained, but data in the
+last unsynchronized chunk may be missing. Recovery does not reconstruct those
+samples or make the interrupted recording complete. If the saved state is
+damaged, or the interruption occurred during a requested stop, the device
+refuses automatic restart. Keep the card and its files for recovery.
 
 ## Setting the clock
 
@@ -310,7 +317,9 @@ DustMonitor retains the common event names and adds sensor-specific fields:
 - `chunk`: the new `index` and nominal `boundary_us`.
 - `beep`: `scheduled_us`, command/read bounds, `cycles`, `frequency_hz`,
   `aborted`, `edge_seen` and `skipped`. Times use the named PM nominal clock.
-- `recovery`: prior session name and `action=preserve_committed_files`.
+- `recovery`: the prior session name, `marker_id` and `action=new_session`.
+  `complete_prior_recording=0` distinguishes the interrupted recording from
+  the new acquisition. Retained file/byte counts describe the saved prefix.
 - `fault`: failure details or a count of events that could not be retained.
 
 `complete_recording=1` marks a cleanly closed acquisition. It does not make
