@@ -1,0 +1,358 @@
+{
+  "source": "2489558a314bb53352e7fc62e294fca3cb08b8c7",
+  "Windows_host": {
+    "passed": true,
+    "platform": "nt",
+    "receipts": [
+      {
+        "binary": "detector-clock",
+        "sha256": "0433261ebf53407686b31d7a8553cc942ab49e6afaef12d6e070fb1055d5482b"
+      },
+      {
+        "binary": "native",
+        "sha256": "45aeeb920d85dede43a67b268847cccc5cc4af8f204f47ede4c3d528fdd3ce07"
+      },
+      {
+        "binary": "workflow",
+        "sha256": "2c70ec55800e5fb023655c47b31796a028566a52693abd9e3ef19b918a106d70"
+      },
+      {
+        "case": "native",
+        "exit": 0,
+        "redirected_no_pause": true
+      },
+      {
+        "case": "detector-clock",
+        "exit": 0,
+        "redirected_no_pause": true
+      },
+      {
+        "case": "settling",
+        "exit": 0,
+        "redirected_no_pause": true
+      },
+      {
+        "case": "open-race",
+        "exit": 0,
+        "redirected_no_pause": true
+      },
+      {
+        "case": "multiple",
+        "exit": 1,
+        "redirected_no_pause": true
+      },
+      {
+        "case": "initial-permission",
+        "exit": 1,
+        "redirected_no_pause": true
+      },
+      {
+        "case": "return-permission",
+        "exit": 1,
+        "redirected_no_pause": true
+      },
+      {
+        "case": "wrong-uid",
+        "exit": 1,
+        "redirected_no_pause": true
+      },
+      {
+        "case": "queue-unconfirmed",
+        "exit": 1,
+        "redirected_no_pause": true
+      },
+      {
+        "case": "readback-failed",
+        "exit": 1,
+        "redirected_no_pause": true
+      },
+      {
+        "case": "bad-counters",
+        "exit": 1,
+        "redirected_no_pause": true
+      },
+      {
+        "case": "old-firmware",
+        "exit": 1,
+        "redirected_no_pause": true
+      },
+      {
+        "case": "close-failed",
+        "exit": 1,
+        "redirected_no_pause": true
+      },
+      {
+        "case": "cleanup-disappear",
+        "exit": 1,
+        "redirected_no_pause": true
+      },
+      {
+        "case": "offset",
+        "exit": 1,
+        "redirected_no_pause": true
+      },
+      {
+        "case": "sequence-exhausted",
+        "exit": 1,
+        "redirected_no_pause": true
+      },
+      {
+        "case": "status",
+        "exit": 0,
+        "redirected_no_pause": true
+      },
+      {
+        "case": "select-dust",
+        "exit": 0,
+        "redirected_no_pause": true
+      }
+    ]
+  },
+  "Linux_host": {
+    "passed": true,
+    "platform": "posix",
+    "receipts": [
+      {
+        "binary": "detector-clock",
+        "sha256": "a4b8fd71e1e9813781331e125b989c71d8f96e908a4379a573a12e85878c4482"
+      },
+      {
+        "binary": "native",
+        "sha256": "7cec126e1883b9deb5975b9e266826e513f461ff1a480a4219c34dc56b87d9b6"
+      },
+      {
+        "binary": "workflow",
+        "sha256": "5f5f10d4a39965385cfc3f8f775b081b95524e6ec54f2c6c1315317ab29642a2"
+      },
+      {
+        "case": "native",
+        "exit": 0,
+        "redirected_no_pause": true
+      },
+      {
+        "case": "detector-clock",
+        "exit": 0,
+        "redirected_no_pause": true
+      },
+      {
+        "case": "settling",
+        "exit": 0,
+        "redirected_no_pause": true
+      },
+      {
+        "case": "open-race",
+        "exit": 0,
+        "redirected_no_pause": true
+      },
+      {
+        "case": "multiple",
+        "exit": 1,
+        "redirected_no_pause": true
+      },
+      {
+        "case": "initial-permission",
+        "exit": 1,
+        "redirected_no_pause": true
+      },
+      {
+        "case": "return-permission",
+        "exit": 1,
+        "redirected_no_pause": true
+      },
+      {
+        "case": "wrong-uid",
+        "exit": 1,
+        "redirected_no_pause": true
+      },
+      {
+        "case": "queue-unconfirmed",
+        "exit": 1,
+        "redirected_no_pause": true
+      },
+      {
+        "case": "readback-failed",
+        "exit": 1,
+        "redirected_no_pause": true
+      },
+      {
+        "case": "bad-counters",
+        "exit": 1,
+        "redirected_no_pause": true
+      },
+      {
+        "case": "old-firmware",
+        "exit": 1,
+        "redirected_no_pause": true
+      },
+      {
+        "case": "close-failed",
+        "exit": 1,
+        "redirected_no_pause": true
+      },
+      {
+        "case": "cleanup-disappear",
+        "exit": 1,
+        "redirected_no_pause": true
+      },
+      {
+        "case": "offset",
+        "exit": 1,
+        "redirected_no_pause": true
+      },
+      {
+        "case": "sequence-exhausted",
+        "exit": 1,
+        "redirected_no_pause": true
+      },
+      {
+        "case": "status",
+        "exit": 0,
+        "redirected_no_pause": true
+      },
+      {
+        "case": "select-dust",
+        "exit": 0,
+        "redirected_no_pause": true
+      },
+      {
+        "interactive_key": "78",
+        "selected": "DustMonitor",
+        "one_SET": true,
+        "terminal_restored": true
+      },
+      {
+        "interactive_key": "03",
+        "selected": "DustMonitor",
+        "one_SET": true,
+        "terminal_restored": true
+      }
+    ]
+  },
+  "package": {
+    "passed": true,
+    "source": "2489558a314bb53352e7fc62e294fca3cb08b8c7",
+    "hardware_actions": 0,
+    "published": false,
+    "files": {
+      "detector-clock-linux-x86_64": {
+        "bytes": 40160,
+        "sha256": "a4b8fd71e1e9813781331e125b989c71d8f96e908a4379a573a12e85878c4482"
+      },
+      "detector-clock.exe": {
+        "bytes": 72383,
+        "sha256": "5e376668766e1cd90dae189e21e1a6da017ac6e1c2178d19aeea2ce022a885c8"
+      },
+      "detector-clock.sh": {
+        "bytes": 570,
+        "sha256": "65d1b040c08216d61923508f6bc6104840f4e2dc655293b4fba086a2a29e28a6"
+      },
+      "README.txt": {
+        "bytes": 1655,
+        "sha256": "97c18fb21bc4dfd13c0527afd58ba35e2c35d56aed1c71d3baf0a3330ade4c1b"
+      },
+      "source/detector_clock.c": {
+        "bytes": 27303,
+        "sha256": "b0bf00c12bec95edeb4afdfc26e74928d5f618abbf15de2098df72d42b7a1d5a"
+      },
+      "source/detector_serial_access.h": {
+        "bytes": 3158,
+        "sha256": "6994d3addc0700a4b98154f2af0b3a89b448d0e4cf1225c12b07d878f74c98af"
+      },
+      "source/sha256.c": {
+        "bytes": 2811,
+        "sha256": "f2592a2947358536d6fd0c98c1f9f7ad3c4e991a83e61867c70f47807ca3b1c9"
+      },
+      "source/sha256.h": {
+        "bytes": 349,
+        "sha256": "3d5b9467396abdca80072af1c076be2e2b008d025f94d72ea9e4adce9c870f33"
+      }
+    },
+    "archive_sha256": "caea731585d22010697636df07e96f64e852c9578cad278b1a25e82ca8ea82bd",
+    "archive_bytes": 54342
+  },
+  "initial_failure": {
+    "passed": false,
+    "automatic_retry": false,
+    "debugger_actions": 0,
+    "fixture_actions": 0,
+    "source": "68f86eb4db55fd02bbce82dd6b48d3112467a20a",
+    "binary_sha256": "782d4645765f7ff829cbc72a3320fdbd5b076f5e71c170d4462c144bd3e8bb3c",
+    "SET_launches": 1,
+    "inventory": [
+      {
+        "uid": "0023001E4731500120353351",
+        "port": "COM6",
+        "description": "USB Serial Device (COM6)"
+      },
+      {
+        "uid": "002600054731500120353351",
+        "port": "COM9",
+        "description": "USB Serial Device (COM9)"
+      }
+    ],
+    "ambiguous_selection_refused": true,
+    "error": "AssertionError()",
+    "helpers_closed": true
+  },
+  "initial_log": "CoughDetector / DustMonitor clock\nFinish recording and close file transfers before continuing.\nConnecting...\nDetector 002600054731500120353351 on COM9\nSET sent: 0; UTC verified: 0; FINISH accepted: 0; serial released: 1.\n\nFAIL: Initial status failed. No SET request was sent.\n",
+  "physical_dispatch": {
+    "passed": false,
+    "automatic_retry": false,
+    "debugger_actions": 0,
+    "fixture_actions": 0,
+    "source": "2489558a314bb53352e7fc62e294fca3cb08b8c7",
+    "binary_sha256": "5e376668766e1cd90dae189e21e1a6da017ac6e1c2178d19aeea2ce022a885c8",
+    "SET_launches": 1,
+    "inventory": [
+      {
+        "uid": "0023001E4731500120353351",
+        "port": "COM6",
+        "description": "USB Serial Device (COM6)"
+      },
+      {
+        "uid": "002600054731500120353351",
+        "port": "COM9",
+        "description": "USB Serial Device (COM9)"
+      }
+    ],
+    "ambiguous_selection_refused": true,
+    "one_SET_verified": true,
+    "error": "FileNotFoundError(2, 'No such file or directory')",
+    "helpers_closed": true
+  },
+  "physical_log": "CoughDetector / DustMonitor clock\nFinish recording and close file transfers before continuing.\nConnecting...\nDetector 002600054731500120353351 on COM9\nSelected: DustMonitor | 002600054731500120353351 | COM9\nRequest sampled 2.117 ms after the second boundary.\nSetting accepted. Waiting for readback...\nReadback port: COM9\nClock difference: -0.014 to -0.012 seconds.\nRead exchange: 0.579 ms.\nSET sent: 1; UTC verified: 1; FINISH accepted: 1; serial released: 1.\n\nPASS: UTC set and verified; serial released and file access enabled.\n",
+  "file_return": {
+    "passed": true,
+    "SET_requests": 0,
+    "source": "2489558a314bb53352e7fc62e294fca3cb08b8c7",
+    "prior": "D:\\CoughDetectorEvidence\\Shared-clock-Windows-physical-r2-20261207",
+    "correction": "Use the existing exact fresh destination accepted by the read-only file helper.",
+    "file_access_returned": true,
+    "readback_files": [
+      {
+        "sha256": "61ca4b6ab18bf94a6b9b97363c5ff79253ec4942764e17b8a7cf939c274b66ee",
+        "two_reads_match": true,
+        "bytes": 2401,
+        "relative": "README.TXT"
+      },
+      {
+        "sha256": "86d18d7a46c19650e27a0c69f20e051ffd6690bee39e9762b27c5ead178853a5",
+        "two_reads_match": true,
+        "bytes": 6753,
+        "relative": "events.log"
+      }
+    ],
+    "helpers_closed": true
+  },
+  "Cough_identity": {
+    "passed": true,
+    "SET_requests": 0,
+    "debugger_actions": 0,
+    "Dust_actions": 0,
+    "expected_build": "270bc644b71f9d918301deaccc70570aaa897357",
+    "identity_verified": true,
+    "FINISH_accepted": true,
+    "serial_released": true
+  },
+  "corrected_verdict": "Windows Dust one SET and automatic MTP return PASS; helper-only destination refusal corrected without another SET. Cough identity/FINISH PASS. Linux physical Dust check awaits attended exact-device USBIP UAC."
+}

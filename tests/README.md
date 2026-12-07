@@ -19,8 +19,14 @@ read as a192-byte Cough envelope. No SET was sent. The corrected tests exercise
 the real frame receiver with fragmented128/192-byte streams, a truncated frame,
 family/UID refusal and the unchanged Cough SHA check. SET now uses the freshly
 queried previous sequence+1, as required by Dust; exhaustion refuses a write.
-Actual dual-device discovery and Cough identity/FINISH pass. Corrected physical
-Dust Windows setting is next; Linux still needs attended exact-Dust USBIP UAC.
+The corrected package at source `2489558` passes actual dual-device refusal,
+one exact-UID Dust SET, UTC readback (-14 to -12 ms during this exchange),
+FINISH and automatic MTP return with two matching README/events reads.
+The readback helper initially refused its mismatched destination; only that
+file read was corrected and repeated, without another SET. Cough identity
+and FINISH pass with the same repaired package. Compact evidence is in
+`shared-clock-physical-20261207.json`. Linux still needs attended exact-Dust
+USBIP UAC for its physical setting/file-return check.
 The existing Linux permission diagnostic is unchanged. Windows product labels
 use the bus-reported device description; the selected MCU UID and protocol
 family are verified before any SET. See Microsoft's
