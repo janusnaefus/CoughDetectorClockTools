@@ -11,11 +11,11 @@
     },
     {
       "device": "DustMonitor",
-      "markdown_sha256": "3865e7e5f2cabe8e459215b637051e44f492ca2e6bbf8f7928caa8e7c4acaf5b",
-      "text_bytes": 18049,
-      "text_sha256": "d72962ebeae4291601fd188ffe789fc721c85f65d173d8968f2209266ad39b3a",
-      "pdf_bytes": 22331,
-      "pdf_sha256": "8a9da2e4fb09b6afebb69ac9b55c4d3d4de5a84958eaf102c0f021480c5a06cb"
+      "markdown_sha256": "f3fe136a259aa4a721952a91d712ceaa22c51020936a8faa75527d6b10456c06",
+      "text_bytes": 19249,
+      "text_sha256": "52e309116e9d886481565d25c13292d00547bd59f4e447634c8a9101966c4a6a",
+      "pdf_bytes": 24021,
+      "pdf_sha256": "7d41ec76d4f7c4cf1fccf8736d07b1c144bebf8d4c0f050b47d0a8e3cb16add5"
     }
   ]
 }

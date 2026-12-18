@@ -82,11 +82,26 @@ PM and SHT files already are comma-separated tables; no converter is needed.
 Open each as delimited text in Excel or LibreOffice Calc:
 
 1. Select comma as the separator and a decimal point for numeric values.
-2. Ignore lines beginning with `#`. They contain metadata, clock anchors,
-   chunk bounds or completion information; retain them in the original file.
-3. Use the first remaining row as column names. Preserve empty fields.
+2. Use the first row as column names. Current files have exactly one header
+   followed only by rectangular data rows: 21 columns for PM, 16 for SHT.
+   There are no comment lines, operational events or footer rows in these CSVs.
+3. Preserve empty fields. Failed or canceled SHT attempts keep their status and
+   timing columns with empty measurement fields; never substitute an older sample.
 4. Import timestamps/counters as text if your spreadsheet would round them.
    Convert only the columns needed for analysis in a separate copy.
+
+Keep `SESSION.LOG` beside the CSVs. It records schemas (`pm_schema=2`,
+`sht_schema=3`), configuration, the UTC anchor, each file's hourly bounds and
+closed byte count, and terminal sensor accounting. An empty file has its header
+only. A fault-ended file can contain valid rows but is not a complete recording;
+check the final log events and `complete_recording` before using it as one.
+CSV numeric fields contain decimal integers or explicit empty values, with comma
+separators and no quoted text fields. Sequences continue across hourly files.
+
+Historical files may contain `#` metadata, clock anchors, chunk bounds and
+completion comments. For those files only, ignore comment lines for table import
+and use the first remaining row as column names. Keep the original comments and
+files for historical validation; do not rewrite them to match the current format.
 
 PM columns include:
 
@@ -130,9 +145,12 @@ and drift are different quantities. A constant 20 ppm clock error would
 accumulate 1.728 seconds per day. Use the clock tool's reported initial
 offset and measured drift when aligning other equipment.
 
-Each sensor file retains a `# UTC_ANCHOR` row. It places a coherent RTC reading
+The `acquisition_anchor` event in `SESSION.LOG` places a coherent RTC reading
 between `pm_before_us` and `pm_after_us`; it does not timestamp every sensor
 conversion. SHT rows provide additional clock and command/read brackets.
+The event retains `utc_stamp`, `utc_subsecond_ticks` and the raw `rtc_ssr`;
+invalid wall time is stated explicitly. Historical files retain their original
+`# UTC_ANCHOR` rows instead.
 PM receive times include interrupt/service latency. Beep logs provide
 electrical timing bounds, while sound propagation adds further delay.
 
