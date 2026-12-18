@@ -3,19 +3,19 @@
   "manuals": [
     {
       "device": "CoughDetector",
-      "markdown_sha256": "c7934901cfe79deea45b32d4a79e297723deff8c02ce4ff5f54e9a033c9e748d",
-      "text_bytes": 15294,
-      "text_sha256": "4eaf79b7293bbe7f5a7263f0c0a461c8428fbcf5c909ab2d5dbc190ea8561076",
-      "pdf_bytes": 20378,
-      "pdf_sha256": "b3492f5823137862d0bf30dd5555a06d667f5117f37081467ba77fed01d5fcc9"
+      "markdown_sha256": "bb1f29538fd50012223b274f2d0fe24ab47108b3d235d40bf7d08360f98f71c6",
+      "text_bytes": 17695,
+      "text_sha256": "5c63ef3a75304a49f64671911b9c3797597561d34fa082d42b0514b927f72dd5",
+      "pdf_bytes": 22055,
+      "pdf_sha256": "927d0a72d2b7afa64a820e3309292eeba2b5182447176a17f3e29ac29e8e9095"
     },
     {
       "device": "DustMonitor",
-      "markdown_sha256": "39b92472d07ffb03513161950eb6cb558fce126dc0612b96539d28a76d35f045",
-      "text_bytes": 16323,
-      "text_sha256": "f2a0016c64ec1ebbe77fce5aaedc38fb42d0f4006a8dd9ef1b01508ec3c50636",
-      "pdf_bytes": 20989,
-      "pdf_sha256": "c2c5d65b14a43ebd5a38fdc50ae35e3a9ccae3f3f548dff7064cb0267e6c4e73"
+      "markdown_sha256": "3865e7e5f2cabe8e459215b637051e44f492ca2e6bbf8f7928caa8e7c4acaf5b",
+      "text_bytes": 18049,
+      "text_sha256": "d72962ebeae4291601fd188ffe789fc721c85f65d173d8968f2209266ad39b3a",
+      "pdf_bytes": 22331,
+      "pdf_sha256": "8a9da2e4fb09b6afebb69ac9b55c4d3d4de5a84958eaf102c0f021480c5a06cb"
     }
   ]
 }

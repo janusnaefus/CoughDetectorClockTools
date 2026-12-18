@@ -1,6 +1,6 @@
 # DustMonitor guide
 
-Revision 2026-12-08 / DustMonitor carrier v1.0
+Revision 2026-12-18 candidate / DustMonitor carrier v1.0
 
 ## Downloads
 
@@ -25,18 +25,23 @@ before removing the card. Back up wanted data before deletion.
 
 DustMonitor currently provides read-only file access over USB. To delete files,
 turn it off and use the card in a computer's reader. Return the FAT32 card
-before turning the device on. Deleting `events.log` clears its history; the
-next committed event recreates it.
+before turning the device on. Deleting the device's `_EVENTS.LOG` clears its
+history; the next committed event recreates it. Disconnecting USB closes access
+and turns the device off; hold ON normally to restart. USB connected during
+recording does not expose files or charge; removing it requests a clean stop and
+shutdown.
 
 ## Recordings
 
-Each recording has a folder named `YYYYMMDD_HHMMSS_20261207_nn`, using UTC
-session-setup time. `nn` distinguishes sessions created within the same
-second. An untrusted clock produces a `NO_RTC_20261207_nn` name.
+Each recording starts with the unit's ID, for example
+`D_001_YYYYMMDD_HHMMSS_20261207_nn`, using UTC session-setup time. The final `nn`
+distinguishes sessions created within the same second. An untrusted clock
+produces a `D_001_NO_RTC_20261207_nn` name. Unregistered MCUs use their full UID
+in place of `D_001`.
 
 - `P0000000.CSV` onward: particulate measurements from PMS7003.
 - `S0000000.CSV` onward: temperature/humidity measurements from SHT40.
-- `session.log`: lifecycle, battery, timing, hourly split and beep events.
+- `SESSION.LOG`: lifecycle, battery, timing, hourly split and beep events.
 
 Both sensor tables split at the same nominal one-hour PM-clock boundary.
 The final pair can be shorter. Sequences continue across splits; they do not
@@ -58,21 +63,18 @@ equipment; it is not an exact acoustic-arrival timestamp.
 
 ## Root files
 
-- `README.TXT`: this guide.
-- `events.log`: device events across boots.
-- `RECORD.STA`: the latest session's completion marker. Keep it on the card.
+These examples use `D_001`; substitute the unit's registered or full-UID prefix.
 
-After an interrupted recording, connect USB power. If the saved state is valid,
-DustMonitor keeps the old folder and automatically starts a new recording in a
-different folder. To stop the new recording, disconnect USB and use the normal
-two-click stop gesture.
+- `D_001_README.TXT`: this guide.
+- `D_001_EVENTS.LOG`: device events across boots.
+- `D_001_RECORD.STA`: the latest session's completion marker. Keep it on the card.
 
-The old folder receives `recover.bin`; the new session log names that folder.
-Keep these files together. Closed hourly chunks are retained, but data in the
-last unsynchronized chunk may be missing. Recovery does not reconstruct those
-samples or make the interrupted recording complete. If the saved state is
-damaged, or the interruption occurred during a requested stop, the device
-refuses automatic restart. Keep the card and its files for recovery.
+After an interrupted recording, DustMonitor preserves the old folder and starts
+idle. A new recording requires a new accepted button command and uses a new
+folder. The previous marker is diagnostic only. Closed hourly chunks remain,
+but data in the final unsynchronized chunk may be missing; no missing samples
+are reconstructed. Keep the old files and logs for analysis. Older firmware may
+also have produced `recover.bin`; retain that historical file with its folder.
 
 ## Exporting magnetic CSV
 
@@ -158,9 +160,10 @@ DustMonitor retains the common event names and adds sensor-specific fields:
 - `chunk`: the new `index` and nominal `boundary_us`.
 - `beep`: `scheduled_us`, command/read bounds, `cycles`, `frequency_hz`,
   `aborted`, `edge_seen` and `skipped`. Times use the named PM nominal clock.
-- `recovery`: the prior session name, `marker_id` and `action=new_session`.
-  `complete_prior_recording=0` distinguishes the interrupted recording from
-  the new acquisition. Retained file/byte counts describe the saved prefix.
+- `prior_marker`: the prior session and `marker_id`, with `diagnostic_only=1`,
+  `tail=preserved_unknown`, `clean_stop_unproven=1` and `auto_start=0`.
+  This describes retained history; it does not declare the previous tail complete.
+  Older images used `recovery` rows with `complete_prior_recording=0`.
 - `fault`: failure details or a count of events that could not be retained.
 
 `complete_recording=1` marks a cleanly closed acquisition. It does not make
