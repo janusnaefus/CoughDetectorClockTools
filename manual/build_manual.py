@@ -130,6 +130,8 @@ def firmware_header(text):
         '/* Generated from canonical CoughDetectorClockTools/manual/CoughDetector-guide.md. */\n'
         '#if defined(CARRIER_PRODUCT_SD005_LOWERCASE_ROOT)\n'
         'static const char product_readme_text[]="CoughDetector temporary SD005 maintenance image. Restore the qualified image.\\n";\n'
+        '#elif !defined(CARRIER_PRODUCT_DEVICE_IDENTITY)\n'
+        '#include "product_readme_legacy.h"\n'
         '#else\nstatic const char product_readme_text[]=\n')
     return prefix+'\n'.join(json.dumps(line)for line in text.splitlines(keepends=True))+';\n#endif\n#endif\n'
 
