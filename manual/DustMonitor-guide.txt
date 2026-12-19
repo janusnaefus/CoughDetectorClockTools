@@ -1,6 +1,6 @@
 DustMonitor guide
 
-Revision 2026-12-18 candidate / DustMonitor carrier v1.0
+Revision 2026-12-19 candidate / DustMonitor carrier v1.0
 
 This guide accompanies the identity-format candidate, which is awaiting final
 hands-on validation. Use the firmware package selected by the maintainer.
@@ -13,11 +13,12 @@ Downloads
 
 - Guide PDF
   (https://github.com/janusnaefus/CoughDetectorClockTools/raw/refs/heads/main/manual/DustMonitor-guide.pdf)
-- Clock setter for Windows and Linux
-  (https://github.com/janusnaefus/CoughDetectorClockTools/releases/download/v0.3.0/detector-clock-20261208.zip)
+- Windows/Linux tools and device firmware
+  (https://github.com/janusnaefus/CoughDetectorClockTools/releases/download/tools-v0.4.0/detector-tools-20261219.zip)
 
-Extract computer tools into a local folder before running them. Keep each package
-together; do not run a program from the detector's file-browser mount.
+Extract the whole tools ZIP into a local folder. Use clock/ for UTC setting and
+firmware/D_001/ for this registered DustMonitor's update. PM and SHT files already
+are CSV. Keep the package together and run tools from the local folder.
 
 LEDs
 
@@ -189,7 +190,7 @@ complete package from the link at the top, finish transfers and close the device
 file-browser window.
 
 1. Connect the device to USB.
-2. Start the tool:
+2. Open the package's clock/ folder and start the tool:
   - Windows: open detector-clock.exe. Windows may warn that it is unsigned.
   - Linux x86_64: run sh ./detector-clock.sh in the extracted local folder.
 3. If both devices are connected, select the intended device from the numbered list.
@@ -263,8 +264,27 @@ SHT columns include:
 
 Firmware updates
 
-Request a DustMonitor-specific firmware package from the maintainer. Do not use the
-CoughDetector H7 updater on DustMonitor.
+Open the matching device folder under firmware/: C_001/ for the registered
+CoughDetector, D_001/ for the registered DustMonitor. Check the product and full
+24-digit MCU UID in its README against your unit. Each updater is bound to that
+device and its adjacent image. Another unit needs its own matching package.
+
+For an approved matching package:
+
+1. Extract the whole package locally. Stop recording and close file transfers.
+2. Connect USB, then press and release BOOT once through its hole.
+3. In the matching device folder, open detector-update.exe on Windows or run sh
+   ./detector-update.sh on Linux x86_64.
+4. Check the displayed product/UID and follow the prompt. With multiple devices in
+   ROM update mode, use the explicit --serial command in that README.
+5. Keep USB connected until PASS, which confirms programming, flash readback and the
+   returning application's identity. Existing SD files are retained.
+
+Windows may need its exact-device WinUSB driver installed once; Linux may need
+administrator USB permissions. Follow the package's setup instructions. After an
+interrupted update, keep USB connected, press and release BOOT and run the same
+complete approved package again. Keep its update-evidence folder when requesting
+support.
 
 Logs
 

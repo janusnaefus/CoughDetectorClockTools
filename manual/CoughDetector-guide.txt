@@ -1,6 +1,6 @@
 CoughDetector guide
 
-Revision 2026-12-18 candidate / CoughDetector carrier v1.1
+Revision 2026-12-19 candidate / CoughDetector carrier v1.1
 
 This guide accompanies the identity-format candidate, which is awaiting final
 hands-on validation. Use the firmware package selected by the maintainer.
@@ -13,15 +13,12 @@ Downloads
 
 - Guide PDF
   (https://github.com/janusnaefus/CoughDetectorClockTools/raw/refs/heads/main/manual/CoughDetector-guide.pdf)
-- Clock setter for Windows and Linux
-  (https://github.com/janusnaefus/CoughDetectorClockTools/releases/download/v0.3.0/detector-clock-20261208.zip)
-- Magnetic CSV converter
-  (https://github.com/janusnaefus/CoughDetectorClockTools/releases/download/magnetic-csv-v0.1.1/detector-magnetic-csv-hourly-20261206.zip)
-- Older H7 fallback firmware and updater
-  (https://github.com/janusnaefus/CoughDetectorClockTools/releases/download/firmware-h7-20261204/CoughDetector-H7-20261204-updater.zip)
+- Windows/Linux tools and device firmware
+  (https://github.com/janusnaefus/CoughDetectorClockTools/releases/download/tools-v0.4.0/detector-tools-20261219.zip)
 
-Extract computer tools into a local folder before running them. Keep each package
-together; do not run a program from the detector's file-browser mount.
+Extract the whole tools ZIP into a local folder. Use clock/ for UTC setting,
+magnetic-csv/ for conversion, and the matching folder under firmware/ for an update.
+Keep the package together; run tools from the computer's local folder.
 
 LEDs
 
@@ -184,7 +181,7 @@ complete package from the link at the top, finish transfers and close the device
 file-browser window.
 
 1. Connect the device to USB.
-2. Start the tool:
+2. Open the package's clock/ folder and start the tool:
   - Windows: open detector-clock.exe. Windows may warn that it is unsigned.
   - Linux x86_64: run sh ./detector-clock.sh in the extracted local folder.
 3. If both devices are connected, select the intended device from the numbered list.
@@ -206,26 +203,29 @@ difference describes that exchange, not long-term drift.
 Exporting magnetic CSV
 
 Copy the complete recording folder to the computer first, including G*.BIN and
-GMETA00.JSN. The converter also accepts historical lowercase names. Download and
-extract the magnetic CSV converter from the link at the top. Follow its included
-guide; output is written to magnetic_csv. On first use, convert one copied recording
-and open the output in a spreadsheet to check that its columns and timing suit your
-analysis.
+GMETA00.JSN. The converter also accepts historical lowercase names. Open
+magnetic-csv/ in the tools package linked at the top. Follow its included guide;
+output is written to magnetic_csv beside the copied recording files. On first use,
+convert one copied recording and open the output in a spreadsheet to check that its
+columns and timing suit your analysis.
 
 Firmware updates
 
-Use only a firmware package selected for this device and recording format. The
-linked H7 CoughDetector package is an older fallback with eight-minute recording
-files. Installing it replaces the current hourly firmware. Use it only when the
-maintainer asks you to; do not install it on DustMonitor.
+Open the matching device folder under firmware/: C_001/ for the registered
+CoughDetector, D_001/ for the registered DustMonitor. Check the product and full
+24-digit MCU UID in its README against your unit. Each updater is bound to that
+device and its adjacent image. Another unit needs its own matching package.
 
 For an approved matching package:
 
 1. Extract the whole package locally. Stop recording and close file transfers.
 2. Connect USB, then press and release BOOT once through its hole.
-3. On Windows, open detector-update.exe. On Linux x86_64, run sh
-   ./detector-update.sh in the extracted folder.
-4. Follow the package prompt. Keep USB connected until the final PASS.
+3. In the matching device folder, open detector-update.exe on Windows or run sh
+   ./detector-update.sh on Linux x86_64.
+4. Check the displayed product/UID and follow the prompt. With multiple devices in
+   ROM update mode, use the explicit --serial command in that README.
+5. Keep USB connected until PASS, which confirms programming, flash readback and the
+   returning application's identity. Existing SD files are retained.
 
 Windows may need its exact-device WinUSB driver installed once; Linux may need
 administrator USB permissions. Follow the package's setup instructions. After an

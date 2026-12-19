@@ -1,0 +1,28 @@
+{
+  "version": "UI18-20261219-candidate",
+  "archive": "detector-tools-20261219.zip",
+  "status": "candidate",
+  "qualification": "Native Windows update/readback and returned identity passed on both devices. Remaining FULL-history UI checks and standalone endurance are not completed by this package.",
+  "devices": {
+    "C_001": {
+      "product": "CoughDetector",
+      "board": 11,
+      "uid": "0023001E4731500120353351",
+      "rom_serial": "2058336F4731",
+      "source_commit": "0abe0cb976ce7bebb6c71607bebde7de78c60b49",
+      "build_id": "bfe63d199ef4d5851d82a7d3664ea9c1ca5929a7",
+      "image_sha256": "caae2791dae251987bac811f76f9989f160126ebf963db5602d9af46d106172d",
+      "report": "https://github.com/janusnaefus/CoughDetectorFirmware_STM32U5A5/blob/441c165ce62c67e34cc107e2585e64003c4d61d8/reports/UI18_Cough_repaired_recording_20261219.md"
+    },
+    "D_001": {
+      "product": "DustMonitor",
+      "board": 10,
+      "uid": "002600054731500120353351",
+      "rom_serial": "205B33564731",
+      "source_commit": "e6f856b0bdb31ec6fa8c426b4ae27d7fef6dbb9a",
+      "build_id": "e6f856b0bdb31ec6fa8c426b4ae27d7fef6dbb9a",
+      "image_sha256": "e70bf3f86cd64d7c3e7bae1251cd45fe04be9c3b10adace596a9a5be157516e3",
+      "report": "https://github.com/janusnaefus/DustMonitor_STM32U5A5_Carrier_V1.0/blob/1b02a66/firmware/UI18_ROM_return_repair_20261219.md"
+    }
+  }
+}

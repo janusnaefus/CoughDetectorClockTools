@@ -1,14 +1,15 @@
 # DustMonitor guide
 
-Revision 2026-12-18 candidate / DustMonitor carrier v1.0
+Revision 2026-12-19 candidate / DustMonitor carrier v1.0
 
 ## Downloads
 
 - [Guide PDF](https://github.com/janusnaefus/CoughDetectorClockTools/raw/refs/heads/main/manual/DustMonitor-guide.pdf)
-- [Clock setter for Windows and Linux](https://github.com/janusnaefus/CoughDetectorClockTools/releases/download/v0.3.0/detector-clock-20261208.zip)
+- [Windows/Linux tools and device firmware](https://github.com/janusnaefus/CoughDetectorClockTools/releases/download/tools-v0.4.0/detector-tools-20261219.zip)
 
-Extract computer tools into a local folder before running them. Keep each
-package together; do not run a program from the detector's file-browser mount.
+Extract the whole tools ZIP into a local folder. Use `clock/` for UTC setting
+and `firmware/D_001/` for this registered DustMonitor's update. PM and SHT files
+already are CSV. Keep the package together and run tools from the local folder.
 
 ## Charging
 
@@ -131,8 +132,7 @@ SHT columns include:
 
 ## Firmware updates
 
-Request a DustMonitor-specific firmware package from the maintainer.
-Do not use the CoughDetector H7 updater on DustMonitor.
+{{shared}}
 
 ## Synchronisation
 

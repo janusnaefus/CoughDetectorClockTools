@@ -1,0 +1,53 @@
+# UI18 combined tools candidate
+
+The single ZIP is assembled and passes offline Windows/Linux checks. It is
+**not yet published**: the FULL-history UI check, final candidate selection,
+on-card guide refresh and actual public-download check remain. The future
+`tools-v0.4.0` link in the candidate manuals is reserved, not a tested asset URL.
+The current public `main` and existing releases are unchanged.
+
+Archive: `detector-tools-20261219.zip`, 23,652,961 bytes, 83 members, SHA256
+`e09f7c0621490adc2ec001809e8c800af0513d18b8badaa3dbd40cf9bed29101`.
+The retained candidate and receipts are on SD_004 under
+`CoughDetectorEvidence/live/Shared/UI18-combined-tools-r1-20261219`.
+
+The layout separates `clock/`, `magnetic-csv/`, `firmware/C_001/`,
+`firmware/D_001/` and `manuals/`. Every member is checksummed. Existing updater
+directories contain test readbacks, so assembly copies only a fixed reviewed
+allowlist. No updater evidence folder, recording, repository history or host
+configuration is included. The existing converter release was downloaded through
+its public asset link and matched its pinned archive and all member hashes.
+
+`selection.json` binds both products, full UIDs, ROM identities, source/build
+versions and images. Successful physical receipts must match each selected image
+and establish programming, 384 KiB readback, unchanged suffix and returned identity.
+Those actual Windows updates already passed on C_001 and D_001; the package
+contains the identical executables and firmware. This does not claim a physical
+Linux update or completed UI/endurance qualification.
+
+Verification on the freshly extracted ZIP:
+
+- Windows and Ubuntu/WSL: clock self-test, both updater `--check` runs and
+  converter command-line launch/error handling pass without USB access.
+- Existing converter regressions: Windows 10 passed plus one platform-specific
+  skip; Linux all 11 passed. Coverage includes full hourly chunks, older format,
+  uppercase/lowercase filenames, corrupt input, absent values and output retention.
+- The latest copied Cough magnetic file converts to identical 1,600-row,
+  17-column CSV on both systems. Header plus every raw record reconstructs the
+  original BIN exactly; metadata and input files remain byte-identical.
+- Assembly rejects a wrong UID, wrong image, missing physical readback and an
+  extra unreviewed audio member before creating output.
+- Generated PDF pages were visually inspected: Cough pages 1/4 and Dust pages
+  1/5. The shared Markdown master and Dust-only overrides remain canonical.
+
+`build_bundle.py` takes `--clock`, `--clock-record`, `--cough`, `--cough-receipt`,
+`--dust`, `--dust-receipt`, `--magnetic-zip` and a fresh `--out` directory. Input
+updater packages are produced by the firmware repository's
+`tools/build_current_detector_update.py`; the converter verification record is
+`magnetic-csv/hourly-package-verification.json`. Only candidate staging is enabled.
+
+Before final publication, refresh any changed image and its real updater proof,
+regenerate the card guides from the same masters, synchronize the README's main
+download link, publish the release, then download that user-facing ZIP and repeat
+extraction/hash/launch checks. Packaging must not interrupt an admitted endurance
+recording. This work accessed no board, fixture, switch or MSO.
