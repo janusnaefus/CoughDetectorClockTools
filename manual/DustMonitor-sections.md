@@ -1,6 +1,6 @@
 # DustMonitor guide
 
-Revision 2026-12-19 candidate / DustMonitor carrier v1.0
+Revision 2026-12-19 / DustMonitor carrier v1.0
 
 ## Downloads
 

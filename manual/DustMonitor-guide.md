@@ -1,9 +1,6 @@
 # DustMonitor guide
 
-Revision 2026-12-19 candidate / DustMonitor carrier v1.0
-
-This guide accompanies the identity-format candidate, which is awaiting final
-hands-on validation. Use the firmware package selected by the maintainer.
+Revision 2026-12-19 / DustMonitor carrier v1.0
 
 Use the main button to start and stop recording. Connect USB to copy complete
 recording folders or charge the batteries. Set the clock before a recording that
