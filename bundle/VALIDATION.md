@@ -64,5 +64,21 @@ its original guides; it is not the forthcoming replacement package.
 Guide-only images now build with exact embedded text: Cough `06fe6bf2` /
 `a4b540fa150e7cd3c9f9493cbefd7e5424a009e6e7cbd5bfb8ffeef15723fc19`,
 Dust `2e9f13e` / `71568c805e52c2a00b4128b532587b7f27274f30b85b8938c7ee1580f812a460`.
-Their physical updater and card-guide checks remain pending. The prepared root
-README now uses the combined bundle link, but public main/releases are unchanged.
+Both actual Windows updater/full 384 KiB readback/unchanged suffix/returned
+identity checks now pass. Both on-card guides match the packaged text exactly.
+Cough used one guide deletion and normal startup; Dust's read-only MTP required
+the bounded SD031 guide maintenance route and byte-exact image restoration.
+See the [physical result](https://github.com/janusnaefus/CoughDetectorFirmware_STM32U5A5/blob/worker/overnight/reports/UI18_combined_guide_images_20261219.md).
+
+The **replacement** candidate is 23,653,279 bytes, 83 members, SHA256
+`c2b17be8cfcd8382a349b600dfe0b45310de7336da6085be2c7fe3cac52a37e8`.
+It is retained on SD_004 in `live/Shared/UI18-combined-tools-r2-20261219`.
+Fresh extraction verifies every member, both exact embedded guides and eight
+Windows/Linux offline launches. Clock and converter members are byte-identical
+to the first candidate, so the previously recorded converter regression and
+actual 1,600-record round trip are reused. The selected firmware manifest states
+the remaining charge-only and standalone qualification limits.
+
+The prepared root README uses the combined bundle link, but public main/releases
+are unchanged. The user-facing download test remains pending publication of a
+qualified payload; neither this local ZIP nor a GitHub page is that test.
