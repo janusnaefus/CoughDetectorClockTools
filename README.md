@@ -1,30 +1,27 @@
 # CoughDetector and DustMonitor computer tools
 
-Use the shared clock setter and device guides below. The magnetic CSV converter
-is for CoughDetector recordings. Keep the installed hourly firmware unless the
-maintainer selects a matching update package for your device.
+Download the [Windows/Linux tools and device firmware ZIP](https://github.com/janusnaefus/CoughDetectorClockTools/releases/download/tools-v0.4.0/detector-tools-20261219.zip)
+and extract the whole package to a local folder. It includes the shared clock
+setter, magnetic CSV converter, device-specific updaters, guides and source.
 
-Choose the tool for your task. Tool packages include Windows and Linux executables and source.
-
-| Task | Download | Instructions |
+| Task | Package folder | Instructions |
 |---|---|---|
-| Set either device's UTC clock over USB | [Shared clock setter 0.3.0](https://github.com/janusnaefus/CoughDetectorClockTools/releases/download/v0.3.0/detector-clock-20261208.zip) | Steps below |
-| Export copied magnetic BIN files to spreadsheet CSV | [Magnetic CSV converter 0.1.1](https://github.com/janusnaefus/CoughDetectorClockTools/releases/download/magnetic-csv-v0.1.1/detector-magnetic-csv-hourly-20261206.zip) | [CSV guide](magnetic-csv/README.md) |
-| Use CoughDetector | [CoughDetector guide PDF](manual/CoughDetector-guide.pdf) | [Text guide](manual/CoughDetector-guide.txt) |
-| Use DustMonitor | [DustMonitor guide PDF](manual/DustMonitor-guide.pdf) | [Text guide](manual/DustMonitor-guide.txt) |
-| Restore older H7 firmware when requested | [H7 review firmware and updater](https://github.com/janusnaefus/CoughDetectorClockTools/releases/download/firmware-h7-20261204/CoughDetector-H7-20261204-updater.zip) | [Installation and recovery](firmware-updater/README.txt) |
+| Set either device's UTC clock | `clock/` | Steps below |
+| Convert copied Cough magnetic BIN files to CSV | `magnetic-csv/` | [CSV guide](magnetic-csv/README.md) |
+| Update C_001 or D_001 | Matching folder under `firmware/` | Read that folder's README and check the full MCU UID |
+| Use CoughDetector | `manuals/` | [PDF](manual/CoughDetector-guide.pdf), [text](manual/CoughDetector-guide.txt) |
+| Use DustMonitor | `manuals/` | [PDF](manual/DustMonitor-guide.pdf), [text](manual/DustMonitor-guide.txt) |
 
-Both guides describe the 8 December shared interface. The H7 updater is an older
-fallback for CoughDetector v1.1; it replaces the current hourly firmware and
-must not be used on DustMonitor. Follow a maintainer's specific recovery advice.
+Each firmware updater is bound to its stated product and full MCU UID. Another
+unit needs its own matching package. Dust PM and SHT recordings already are CSV.
 
 ## Set the detector's clock
 
-Connecting USB alone does not set the clock. Download and extract the clock package.
+Connecting USB alone does not set the clock. Use `clock/` in the extracted package.
 
 1. Extract the whole package to a folder on your computer.
 2. Finish recording and file transfers, close the detector's file-browser window, and connect USB.
-3. On Windows 10/11, open `detector-clock.exe`. On Linux x86_64, run `sh ./detector-clock.sh` in the extracted folder.
+3. In `clock/`, open `detector-clock.exe` on Windows 10/11 or run `sh ./detector-clock.sh` on Linux x86_64.
 4. If multiple devices are connected, select one and check the displayed name and serial number.
 5. Type `SET`, `set` or any mixed case, then check the final **PASS** and clock difference.
 6. Press one key at **Press any key to continue**. File access returns automatically.

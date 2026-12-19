@@ -1,7 +1,7 @@
 # UI18 combined tools candidate
 
 The single ZIP is assembled and passes offline Windows/Linux checks. It is
-**not yet published**: the FULL-history UI check, final candidate selection,
+**not yet published**: final candidate selection,
 on-card guide refresh and actual public-download check remain. The future
 `tools-v0.4.0` link in the candidate manuals is reserved, not a tested asset URL.
 The current public `main` and existing releases are unchanged.
@@ -51,3 +51,18 @@ regenerate the card guides from the same masters, synchronize the README's main
 download link, publish the release, then download that user-facing ZIP and repeat
 extraction/hash/launch checks. Packaging must not interrupt an admitted endurance
 recording. This work accessed no board, fixture, switch or MSO.
+
+## 19 December guide follow-up
+
+Current FULL histories and the extracted candidate's actual clock busy/ready/file
+return passed on both devices within the [reported limits](https://github.com/janusnaefus/CoughDetectorFirmware_STM32U5A5/blob/91f00d82/reports/UI18_FULL_history_and_clock_20261219.md).
+Manual source `94e4ff6` removes development-status wording from user instructions;
+qualification remains in the manifest and this record. Regenerated Cough pages
+1/4 and Dust pages 1/5 were visually checked. The archive described above retains
+its original guides; it is not the forthcoming replacement package.
+
+Guide-only images now build with exact embedded text: Cough `06fe6bf2` /
+`a4b540fa150e7cd3c9f9493cbefd7e5424a009e6e7cbd5bfb8ffeef15723fc19`,
+Dust `2e9f13e` / `71568c805e52c2a00b4128b532587b7f27274f30b85b8938c7ee1580f812a460`.
+Their physical updater and card-guide checks remain pending. The prepared root
+README now uses the combined bundle link, but public main/releases are unchanged.
