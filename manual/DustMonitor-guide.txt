@@ -1,6 +1,6 @@
 DustMonitor guide
 
-Revision 2026-12-08 / DustMonitor carrier v1.0
+Revision 2026-12-19 / DustMonitor carrier v1.0
 
 Use the main button to start and stop recording. Connect USB to copy complete
 recording folders or charge the batteries. Set the clock before a recording that
@@ -10,11 +10,12 @@ Downloads
 
 - Guide PDF
   (https://github.com/janusnaefus/CoughDetectorClockTools/raw/refs/heads/main/manual/DustMonitor-guide.pdf)
-- Clock setter for Windows and Linux
-  (https://github.com/janusnaefus/CoughDetectorClockTools/releases/download/v0.3.0/detector-clock-20261208.zip)
+- Windows/Linux tools and device firmware
+  (https://github.com/janusnaefus/CoughDetectorClockTools/releases/download/tools-v0.4.0/detector-tools-20261219.zip)
 
-Extract computer tools into a local folder before running them. Keep each package
-together; do not run a program from the detector's file-browser mount.
+Extract the whole tools ZIP into a local folder. Use clock/ for UTC setting and
+firmware/D_001/ for this registered DustMonitor's update. PM and SHT files already
+are CSV. Keep the package together and run tools from the local folder.
 
 LEDs
 
@@ -25,17 +26,20 @@ The status LED is the single LED to the left of the main button.
 - Yellow: busy booting, preparing or closing a recording, or accessing files.
 - Pink: recording.
 - Red while ON is held with USB connected: USB power disables the gesture.
-- Solid red after a fault: retain events.log, the affected recording folder and any
-  faults/ files for support. The fault indication remains visible until the fault is
-  cleared.
+- Solid red after a fault: retain the device's _EVENTS.LOG, the affected recording
+  folder and any diagnostic files for support. The fault indication remains visible
+  until the fault is cleared.
 - A brief red warning can indicate an unset clock. Recording is still possible; set
   UTC before relying on calendar timestamps.
 
-On battery power, a short press wakes both status and battery LEDs for the same 2.4
-seconds. A second press within that window starts or stops recording without
-extending the window. Actual busy work stays yellow until it finishes; an active
-fault stays visible. Recording continues when the ordinary displays go dark. USB
-power keeps both displays visible.
+On battery power, the normal status and battery display lasts five seconds. While a
+normal ready or recording display is already visible, one short press starts or
+stops recording. This also applies to the normal display after startup or after busy
+work finishes. From darkness, the first press only wakes the display; release it,
+then press again to act. Busy, USB and fault feedback do not arm a recording
+command. Busy work stays yellow until it finishes; an active fault stays visible.
+Recording continues when the normal displays go dark. USB power keeps both displays
+visible.
 
 The five battery LEDs are to the right of the main button.
 
@@ -52,8 +56,10 @@ The main ON button is between the status and battery LEDs.
 
 - Hold for 5-6 seconds, then release, to turn on.
 - Hold and release to turn off; an active recording closes first.
-- A short press shows status and battery level for 2.4 seconds. A second short press
-  within that window starts or stops recording.
+- From darkness, a short press shows status and battery level for five seconds.
+  Release, then press again within the window to start or stop recording.
+- If the normal ready or recording display is already visible, one short press acts
+  immediately; there is no extra wake press.
 - Normal ON gestures are disabled while USB power is connected. If you unplug USB
   while holding ON, release it before starting a new gesture.
 
@@ -95,10 +101,25 @@ to 1/12 pulse/s. A dim steady step means no displayable positive current or no f
 reading; it is not a measured rate. Small current can be normal near full charge or
 with limited input; zero can mean full or inhibited. Monitor/charger failures use
 red error indication and logs. If a low battery persistently fails to charge, check
-source/cable; retain events.log and the affected recording folder for support.
+source/cable; retain the device's _EVENTS.LOG and the affected recording folder for
+support.
 
 If a dock's charger-labelled port neither charges nor lists DustMonitor, use an
 ordinary USB data port or a compatible USB-C power adapter instead.
+
+Device identity
+
+Registered units use an ID such as C_001 for CoughDetector or D_001 for DustMonitor.
+New recording folders and root files start with that ID. An unregistered MCU uses C_
+or D_ followed by its complete 24-digit factory UID. Boot and session-start log rows
+retain both the readable ID and full UID, plus the firmware identity. Compare those
+fields when handling multiple units.
+
+The ID follows the MCU. Changing cards or setting the clock does not assign a new
+ID. Compatible firmware updates preserve the registry; replacing the MCU requires
+explicit registration. Do not rename older recordings or logs to make them look like
+a different unit's files. Older files may be unprefixed or use lowercase names and
+remain readable in their original form.
 
 Using the card
 
@@ -108,18 +129,22 @@ card. Back up wanted data before deletion.
 
 DustMonitor currently provides read-only file access over USB. To delete files, turn
 it off and use the card in a computer's reader. Return the FAT32 card before turning
-the device on. Deleting events.log clears its history; the next committed event
-recreates it.
+the device on. Deleting the device's _EVENTS.LOG clears its history; the next
+committed event recreates it. Disconnecting USB closes access and turns the device
+off; hold ON normally to restart. USB connected during recording does not expose
+files or charge; removing it requests a clean stop and shutdown.
 
 Recordings
 
-Each recording has a folder named YYYYMMDD_HHMMSS_20261207_nn, using UTC
-session-setup time. nn distinguishes sessions created within the same second. An
-untrusted clock produces a NO_RTC_20261207_nn name.
+Each recording starts with the unit's ID, for example
+D_001_YYYYMMDD_HHMMSS_20261207_nn, using UTC session-setup time. The final nn
+distinguishes sessions created within the same second. An untrusted clock produces a
+D_001_NO_RTC_20261207_nn name. Unregistered MCUs use their full UID in place of
+D_001.
 
 - P0000000.CSV onward: particulate measurements from PMS7003.
 - S0000000.CSV onward: temperature/humidity measurements from SHT40.
-- session.log: lifecycle, battery, timing, hourly split and beep events.
+- SESSION.LOG: lifecycle, battery, timing, hourly split and beep events.
 
 Both sensor tables split at the same nominal one-hour PM-clock boundary. The final
 pair can be shorter. Sequences continue across splits; they do not restart at zero
@@ -141,21 +166,18 @@ not an exact acoustic-arrival timestamp.
 
 Root files
 
-- README.TXT: this guide.
-- events.log: device events across boots.
-- RECORD.STA: the latest session's completion marker. Keep it on the card.
+These examples use D_001; substitute the unit's registered or full-UID prefix.
 
-After an interrupted recording, connect USB power. If the saved state is valid,
-DustMonitor keeps the old folder and automatically starts a new recording in a
-different folder. To stop the new recording, disconnect USB and use the normal
-two-click stop gesture.
+- D_001_README.TXT: this guide.
+- D_001_EVENTS.LOG: device events across boots.
+- D_001_RECORD.STA: the latest session's completion marker. Keep it on the card.
 
-The old folder receives recover.bin; the new session log names that folder. Keep
-these files together. Closed hourly chunks are retained, but data in the last
-unsynchronized chunk may be missing. Recovery does not reconstruct those samples or
-make the interrupted recording complete. If the saved state is damaged, or the
-interruption occurred during a requested stop, the device refuses automatic restart.
-Keep the card and its files for recovery.
+After an interrupted recording, DustMonitor preserves the old folder and starts
+idle. A new recording requires a new accepted button command and uses a new folder.
+The previous marker is diagnostic only. Closed hourly chunks remain, but data in the
+final unsynchronized chunk may be missing; no missing samples are reconstructed.
+Keep the old files and logs for analysis. Older firmware may also have produced
+recover.bin; retain that historical file with its folder.
 
 Setting the clock
 
@@ -165,7 +187,7 @@ complete package from the link at the top, finish transfers and close the device
 file-browser window.
 
 1. Connect the device to USB.
-2. Start the tool:
+2. Open the package's clock/ folder and start the tool:
   - Windows: open detector-clock.exe. Windows may warn that it is unsigned.
   - Linux x86_64: run sh ./detector-clock.sh in the extracted local folder.
 3. If both devices are connected, select the intended device from the numbered list.
@@ -190,11 +212,26 @@ PM and SHT files already are comma-separated tables; no converter is needed. Ope
 each as delimited text in Excel or LibreOffice Calc:
 
 1. Select comma as the separator and a decimal point for numeric values.
-2. Ignore lines beginning with #. They contain metadata, clock anchors, chunk bounds
-   or completion information; retain them in the original file.
-3. Use the first remaining row as column names. Preserve empty fields.
+2. Use the first row as column names. Current files have exactly one header followed
+   only by rectangular data rows: 21 columns for PM, 16 for SHT. There are no
+   comment lines, operational events or footer rows in these CSVs.
+3. Preserve empty fields. Failed or canceled SHT attempts keep their status and
+   timing columns with empty measurement fields; never substitute an older sample.
 4. Import timestamps/counters as text if your spreadsheet would round them. Convert
    only the columns needed for analysis in a separate copy.
+
+Keep SESSION.LOG beside the CSVs. It records schemas (pm_schema=2, sht_schema=3),
+configuration, the UTC anchor, each file's hourly bounds and closed byte count, and
+terminal sensor accounting. An empty file has its header only. A fault-ended file
+can contain valid rows but is not a complete recording; check the final log events
+and complete_recording before using it as one. CSV numeric fields contain decimal
+integers or explicit empty values, with comma separators and no quoted text fields.
+Sequences continue across hourly files.
+
+Historical files may contain # metadata, clock anchors, chunk bounds and completion
+comments. For those files only, ignore comment lines for table import and use the
+first remaining row as column names. Keep the original comments and files for
+historical validation; do not rewrite them to match the current format.
 
 PM columns include:
 
@@ -224,25 +261,46 @@ SHT columns include:
 
 Firmware updates
 
-Request a DustMonitor-specific firmware package from the maintainer. Do not use the
-CoughDetector H7 updater on DustMonitor.
+Open the matching device folder under firmware/: C_001/ for the registered
+CoughDetector, D_001/ for the registered DustMonitor. Check the product and full
+24-digit MCU UID in its README against your unit. Each updater is bound to that
+device and its adjacent image. Another unit needs its own matching package.
+
+For an approved matching package:
+
+1. Extract the whole package locally. Stop recording and close file transfers.
+2. Connect USB, then press and release BOOT once through its hole.
+3. In the matching device folder, open detector-update.exe on Windows or run sh
+   ./detector-update.sh on Linux x86_64.
+4. Check the displayed product/UID and follow the prompt. With multiple devices in
+   ROM update mode, use the explicit --serial command in that README.
+5. Keep USB connected until PASS, which confirms programming, flash readback and the
+   returning application's identity. Existing SD files are retained.
+
+Windows may need its exact-device WinUSB driver installed once; Linux may need
+administrator USB permissions. Follow the package's setup instructions. After an
+interrupted update, keep USB connected, press and release BOOT and run the same
+complete approved package again. Keep its update-evidence folder when requesting
+support.
 
 Logs
 
-Both devices use root events.log for device history and per-recording session.log
-for recording history. Rows start with utc=, elapsed_ms= and event=, followed by
-space-separated key=value fields.
+Both devices use root <ID>_EVENTS.LOG for device history and per-recording
+SESSION.LOG for recording history. Rows start with utc=, elapsed_ms= and event=,
+followed by space-separated key=value fields.
 
 - UTC uses YYYY-MM-DDTHH:MM:SS.sssZ. Z means UTC, not local time.
 - utc=invalid_rtc means the clock is untrusted. Use relative times instead.
-- In events.log, elapsed_ms is measured from boot. In session.log, it is measured
-  from session setup, before preparation and sampling.
+- In the root event log, elapsed_ms is measured from boot. In SESSION.LOG, it is
+  measured from session setup, before preparation and sampling.
 - seq identifies log emission within a boot; it is not a per-file row number. Events
   can appear in both logs or only one destination.
 - observed_ms is the saved observation time within the boot. Rows follow write
   order, which can differ from observation order.
 - format identifies the log grammar; schema identifies a record schema when present.
   Keep these fields when importing logs.
+- Boot and session-start rows include product, device_id, uid, firmware and
+  registered. Keep these provenance fields with copied recordings.
 
 Copy original logs before filtering or sorting. Keep a complete recording folder
 together so its sensor files and timing records remain associated.
@@ -258,11 +316,13 @@ are different quantities. A constant 20 ppm clock error would accumulate 1.728
 seconds per day. Use the clock tool's reported initial offset and measured drift
 when aligning other equipment.
 
-Each sensor file retains a # UTC_ANCHOR row. It places a coherent RTC reading
-between pm_before_us and pm_after_us; it does not timestamp every sensor conversion.
-SHT rows provide additional clock and command/read brackets. PM receive times
-include interrupt/service latency. Beep logs provide electrical timing bounds, while
-sound propagation adds further delay.
+The acquisition_anchor event in SESSION.LOG places a coherent RTC reading between
+pm_before_us and pm_after_us; it does not timestamp every sensor conversion. SHT
+rows provide additional clock and command/read brackets. The event retains
+utc_stamp, utc_subsecond_ticks and the raw rtc_ssr; invalid wall time is stated
+explicitly. Historical files retain their original # UTC_ANCHOR rows instead. PM
+receive times include interrupt/service latency. Beep logs provide electrical timing
+bounds, while sound propagation adds further delay.
 
 Use those observations to align the data. Do not assume PM, SHT, UTC and a camera
 have identical rates or physically simultaneous samples.
@@ -314,9 +374,10 @@ DustMonitor retains the common event names and adds sensor-specific fields:
 - chunk: the new index and nominal boundary_us.
 - beep: scheduled_us, command/read bounds, cycles, frequency_hz, aborted, edge_seen
   and skipped. Times use the named PM nominal clock.
-- recovery: the prior session name, marker_id and action=new_session.
-  complete_prior_recording=0 distinguishes the interrupted recording from the new
-  acquisition. Retained file/byte counts describe the saved prefix.
+- prior_marker: the prior session and marker_id, with diagnostic_only=1,
+  tail=preserved_unknown, clean_stop_unproven=1 and auto_start=0. This describes
+  retained history; it does not declare the previous tail complete. Older images
+  used recovery rows with complete_prior_recording=0.
 - fault: failure details or a count of events that could not be retained.
 
 complete_recording=1 marks a cleanly closed acquisition. It does not make

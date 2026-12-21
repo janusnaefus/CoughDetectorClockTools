@@ -1,0 +1,129 @@
+{
+  "bundle": {
+    "passed": true,
+    "hardware_actions": 0,
+    "published": false,
+    "payload_members": 83,
+    "archive": {
+      "name": "detector-tools-20261219.zip",
+      "bytes": 23653440,
+      "sha256": "5db9b8547f3557b4f9eb1d5d2fab022e494fcb798ad587e66096e07f3c03a44e"
+    },
+    "manifest_sha256": "21e4ad9ded67f75df10c62305bddd272e4b981ce4c61e2b432d1fcd30b2c7287",
+    "changed_members": [
+      "SHA256SUMS.txt",
+      "manifest.json",
+      "source/bundle/selection.json"
+    ],
+    "all_executable_firmware_manual_members_unchanged": true
+  },
+  "reused_offline_checks": {
+    "passed": true,
+    "hardware_actions": 0,
+    "published": false,
+    "archive": {
+      "name": "detector-tools-20261219.zip",
+      "bytes": 23653279,
+      "sha256": "c2b17be8cfcd8382a349b600dfe0b45310de7336da6085be2c7fe3cac52a37e8"
+    },
+    "checks": [
+      {
+        "name": "windows-clock",
+        "returncode": 0,
+        "expected": 0
+      },
+      {
+        "name": "windows-firmware-C_001",
+        "returncode": 0,
+        "expected": 0
+      },
+      {
+        "name": "windows-firmware-D_001",
+        "returncode": 0,
+        "expected": 0
+      },
+      {
+        "name": "windows-magnetic-csv",
+        "returncode": 1,
+        "expected": 1
+      },
+      {
+        "name": "linux-clock",
+        "returncode": 0,
+        "expected": 0
+      },
+      {
+        "name": "linux-firmware-C_001",
+        "returncode": 0,
+        "expected": 0
+      },
+      {
+        "name": "linux-firmware-D_001",
+        "returncode": 0,
+        "expected": 0
+      },
+      {
+        "name": "linux-magnetic-csv",
+        "returncode": 1,
+        "expected": 1
+      }
+    ],
+    "embedded_and_packaged_guides_exact": true,
+    "unchanged_clock_and_converter_members": true,
+    "reused_converter_regression_and_binary_round_trip": [
+      {
+        "platform": "windows",
+        "rows": 1600,
+        "columns": 17,
+        "complete_binary_round_trip": true,
+        "csv_sha256": "c79de6fe7eee2782529d37f29c3104cb3eb145714855bef93775e5938a8a3bb6"
+      },
+      {
+        "platform": "linux",
+        "rows": 1600,
+        "columns": 17,
+        "complete_binary_round_trip": true,
+        "csv_sha256": "c79de6fe7eee2782529d37f29c3104cb3eb145714855bef93775e5938a8a3bb6"
+      }
+    ],
+    "limits": [
+      "Candidate only; standalone and charge-only qualification remain",
+      "Published download check remains"
+    ]
+  },
+  "admission": {
+    "passed": true,
+    "hardware_actions": 0,
+    "cases": [
+      {
+        "case": "wrong-uid",
+        "refused": true,
+        "message": "C_001 physical receipt is for another image/target"
+      },
+      {
+        "case": "wrong-image",
+        "refused": true,
+        "message": "C_001 physical receipt is for another image/target"
+      },
+      {
+        "case": "missing-readback",
+        "refused": true,
+        "message": "C_001 physical receipt lacks full_readback"
+      },
+      {
+        "case": "unreviewed-member",
+        "refused": true,
+        "message": "Input manifest differs from reviewed allowlist: firmware/C_001"
+      }
+    ]
+  },
+  "pdf_visual_review": {
+    "passed": true,
+    "pages": [
+      "Cough 1/4",
+      "Dust 1/5"
+    ]
+  },
+  "qualification_report": "https://github.com/janusnaefus/CoughDetectorFirmware_STM32U5A5/blob/3d1c596f/reports/UI21_launch_admission_20261221.md",
+  "public_download_verification": "pending publication; local archive is not download evidence"
+}

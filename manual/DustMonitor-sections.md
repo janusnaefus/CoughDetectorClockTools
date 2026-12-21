@@ -1,14 +1,15 @@
 # DustMonitor guide
 
-Revision 2026-12-08 / DustMonitor carrier v1.0
+Revision 2026-12-19 / DustMonitor carrier v1.0
 
 ## Downloads
 
 - [Guide PDF](https://github.com/janusnaefus/CoughDetectorClockTools/raw/refs/heads/main/manual/DustMonitor-guide.pdf)
-- [Clock setter for Windows and Linux](https://github.com/janusnaefus/CoughDetectorClockTools/releases/download/v0.3.0/detector-clock-20261208.zip)
+- [Windows/Linux tools and device firmware](https://github.com/janusnaefus/CoughDetectorClockTools/releases/download/tools-v0.4.0/detector-tools-20261219.zip)
 
-Extract computer tools into a local folder before running them. Keep each
-package together; do not run a program from the detector's file-browser mount.
+Extract the whole tools ZIP into a local folder. Use `clock/` for UTC setting
+and `firmware/D_001/` for this registered DustMonitor's update. PM and SHT files
+already are CSV. Keep the package together and run tools from the local folder.
 
 ## Charging
 
@@ -25,18 +26,23 @@ before removing the card. Back up wanted data before deletion.
 
 DustMonitor currently provides read-only file access over USB. To delete files,
 turn it off and use the card in a computer's reader. Return the FAT32 card
-before turning the device on. Deleting `events.log` clears its history; the
-next committed event recreates it.
+before turning the device on. Deleting the device's `_EVENTS.LOG` clears its
+history; the next committed event recreates it. Disconnecting USB closes access
+and turns the device off; hold ON normally to restart. USB connected during
+recording does not expose files or charge; removing it requests a clean stop and
+shutdown.
 
 ## Recordings
 
-Each recording has a folder named `YYYYMMDD_HHMMSS_20261207_nn`, using UTC
-session-setup time. `nn` distinguishes sessions created within the same
-second. An untrusted clock produces a `NO_RTC_20261207_nn` name.
+Each recording starts with the unit's ID, for example
+`D_001_YYYYMMDD_HHMMSS_20261207_nn`, using UTC session-setup time. The final `nn`
+distinguishes sessions created within the same second. An untrusted clock
+produces a `D_001_NO_RTC_20261207_nn` name. Unregistered MCUs use their full UID
+in place of `D_001`.
 
 - `P0000000.CSV` onward: particulate measurements from PMS7003.
 - `S0000000.CSV` onward: temperature/humidity measurements from SHT40.
-- `session.log`: lifecycle, battery, timing, hourly split and beep events.
+- `SESSION.LOG`: lifecycle, battery, timing, hourly split and beep events.
 
 Both sensor tables split at the same nominal one-hour PM-clock boundary.
 The final pair can be shorter. Sequences continue across splits; they do not
@@ -58,21 +64,18 @@ equipment; it is not an exact acoustic-arrival timestamp.
 
 ## Root files
 
-- `README.TXT`: this guide.
-- `events.log`: device events across boots.
-- `RECORD.STA`: the latest session's completion marker. Keep it on the card.
+These examples use `D_001`; substitute the unit's registered or full-UID prefix.
 
-After an interrupted recording, connect USB power. If the saved state is valid,
-DustMonitor keeps the old folder and automatically starts a new recording in a
-different folder. To stop the new recording, disconnect USB and use the normal
-two-click stop gesture.
+- `D_001_README.TXT`: this guide.
+- `D_001_EVENTS.LOG`: device events across boots.
+- `D_001_RECORD.STA`: the latest session's completion marker. Keep it on the card.
 
-The old folder receives `recover.bin`; the new session log names that folder.
-Keep these files together. Closed hourly chunks are retained, but data in the
-last unsynchronized chunk may be missing. Recovery does not reconstruct those
-samples or make the interrupted recording complete. If the saved state is
-damaged, or the interruption occurred during a requested stop, the device
-refuses automatic restart. Keep the card and its files for recovery.
+After an interrupted recording, DustMonitor preserves the old folder and starts
+idle. A new recording requires a new accepted button command and uses a new
+folder. The previous marker is diagnostic only. Closed hourly chunks remain,
+but data in the final unsynchronized chunk may be missing; no missing samples
+are reconstructed. Keep the old files and logs for analysis. Older firmware may
+also have produced `recover.bin`; retain that historical file with its folder.
 
 ## Exporting magnetic CSV
 
@@ -80,11 +83,26 @@ PM and SHT files already are comma-separated tables; no converter is needed.
 Open each as delimited text in Excel or LibreOffice Calc:
 
 1. Select comma as the separator and a decimal point for numeric values.
-2. Ignore lines beginning with `#`. They contain metadata, clock anchors,
-   chunk bounds or completion information; retain them in the original file.
-3. Use the first remaining row as column names. Preserve empty fields.
+2. Use the first row as column names. Current files have exactly one header
+   followed only by rectangular data rows: 21 columns for PM, 16 for SHT.
+   There are no comment lines, operational events or footer rows in these CSVs.
+3. Preserve empty fields. Failed or canceled SHT attempts keep their status and
+   timing columns with empty measurement fields; never substitute an older sample.
 4. Import timestamps/counters as text if your spreadsheet would round them.
    Convert only the columns needed for analysis in a separate copy.
+
+Keep `SESSION.LOG` beside the CSVs. It records schemas (`pm_schema=2`,
+`sht_schema=3`), configuration, the UTC anchor, each file's hourly bounds and
+closed byte count, and terminal sensor accounting. An empty file has its header
+only. A fault-ended file can contain valid rows but is not a complete recording;
+check the final log events and `complete_recording` before using it as one.
+CSV numeric fields contain decimal integers or explicit empty values, with comma
+separators and no quoted text fields. Sequences continue across hourly files.
+
+Historical files may contain `#` metadata, clock anchors, chunk bounds and
+completion comments. For those files only, ignore comment lines for table import
+and use the first remaining row as column names. Keep the original comments and
+files for historical validation; do not rewrite them to match the current format.
 
 PM columns include:
 
@@ -114,8 +132,7 @@ SHT columns include:
 
 ## Firmware updates
 
-Request a DustMonitor-specific firmware package from the maintainer.
-Do not use the CoughDetector H7 updater on DustMonitor.
+{{shared}}
 
 ## Synchronisation
 
@@ -128,9 +145,12 @@ and drift are different quantities. A constant 20 ppm clock error would
 accumulate 1.728 seconds per day. Use the clock tool's reported initial
 offset and measured drift when aligning other equipment.
 
-Each sensor file retains a `# UTC_ANCHOR` row. It places a coherent RTC reading
+The `acquisition_anchor` event in `SESSION.LOG` places a coherent RTC reading
 between `pm_before_us` and `pm_after_us`; it does not timestamp every sensor
 conversion. SHT rows provide additional clock and command/read brackets.
+The event retains `utc_stamp`, `utc_subsecond_ticks` and the raw `rtc_ssr`;
+invalid wall time is stated explicitly. Historical files retain their original
+`# UTC_ANCHOR` rows instead.
 PM receive times include interrupt/service latency. Beep logs provide
 electrical timing bounds, while sound propagation adds further delay.
 
@@ -158,9 +178,10 @@ DustMonitor retains the common event names and adds sensor-specific fields:
 - `chunk`: the new `index` and nominal `boundary_us`.
 - `beep`: `scheduled_us`, command/read bounds, `cycles`, `frequency_hz`,
   `aborted`, `edge_seen` and `skipped`. Times use the named PM nominal clock.
-- `recovery`: the prior session name, `marker_id` and `action=new_session`.
-  `complete_prior_recording=0` distinguishes the interrupted recording from
-  the new acquisition. Retained file/byte counts describe the saved prefix.
+- `prior_marker`: the prior session and `marker_id`, with `diagnostic_only=1`,
+  `tail=preserved_unknown`, `clean_stop_unproven=1` and `auto_start=0`.
+  This describes retained history; it does not declare the previous tail complete.
+  Older images used `recovery` rows with `complete_prior_recording=0`.
 - `fault`: failure details or a count of events that could not be retained.
 
 `complete_recording=1` marks a cleanly closed acquisition. It does not make

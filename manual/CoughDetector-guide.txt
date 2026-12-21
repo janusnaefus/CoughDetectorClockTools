@@ -1,6 +1,6 @@
 CoughDetector guide
 
-Revision 2026-12-08 / CoughDetector carrier v1.1
+Revision 2026-12-19 / CoughDetector carrier v1.1
 
 Use the main button to start and stop recording. Connect USB to copy complete
 recording folders or charge the batteries. Set the clock before a recording that
@@ -10,15 +10,12 @@ Downloads
 
 - Guide PDF
   (https://github.com/janusnaefus/CoughDetectorClockTools/raw/refs/heads/main/manual/CoughDetector-guide.pdf)
-- Clock setter for Windows and Linux
-  (https://github.com/janusnaefus/CoughDetectorClockTools/releases/download/v0.3.0/detector-clock-20261208.zip)
-- Magnetic CSV converter
-  (https://github.com/janusnaefus/CoughDetectorClockTools/releases/download/magnetic-csv-v0.1.1/detector-magnetic-csv-hourly-20261206.zip)
-- Older H7 fallback firmware and updater
-  (https://github.com/janusnaefus/CoughDetectorClockTools/releases/download/firmware-h7-20261204/CoughDetector-H7-20261204-updater.zip)
+- Windows/Linux tools and device firmware
+  (https://github.com/janusnaefus/CoughDetectorClockTools/releases/download/tools-v0.4.0/detector-tools-20261219.zip)
 
-Extract computer tools into a local folder before running them. Keep each package
-together; do not run a program from the detector's file-browser mount.
+Extract the whole tools ZIP into a local folder. Use clock/ for UTC setting,
+magnetic-csv/ for conversion, and the matching folder under firmware/ for an update.
+Keep the package together; run tools from the computer's local folder.
 
 LEDs
 
@@ -29,17 +26,20 @@ The status LED is the single LED to the left of the main button.
 - Yellow: busy booting, preparing or closing a recording, or accessing files.
 - Pink: recording.
 - Red while ON is held with USB connected: USB power disables the gesture.
-- Solid red after a fault: retain events.log, the affected recording folder and any
-  faults/ files for support. The fault indication remains visible until the fault is
-  cleared.
+- Solid red after a fault: retain the device's _EVENTS.LOG, the affected recording
+  folder and any diagnostic files for support. The fault indication remains visible
+  until the fault is cleared.
 - A brief red warning can indicate an unset clock. Recording is still possible; set
   UTC before relying on calendar timestamps.
 
-On battery power, a short press wakes both status and battery LEDs for the same 2.4
-seconds. A second press within that window starts or stops recording without
-extending the window. Actual busy work stays yellow until it finishes; an active
-fault stays visible. Recording continues when the ordinary displays go dark. USB
-power keeps both displays visible.
+On battery power, the normal status and battery display lasts five seconds. While a
+normal ready or recording display is already visible, one short press starts or
+stops recording. This also applies to the normal display after startup or after busy
+work finishes. From darkness, the first press only wakes the display; release it,
+then press again to act. Busy, USB and fault feedback do not arm a recording
+command. Busy work stays yellow until it finishes; an active fault stays visible.
+Recording continues when the normal displays go dark. USB power keeps both displays
+visible.
 
 The five battery LEDs are to the right of the main button.
 
@@ -56,8 +56,10 @@ The main ON button is between the status and battery LEDs.
 
 - Hold for 5-6 seconds, then release, to turn on.
 - Hold and release to turn off; an active recording closes first.
-- A short press shows status and battery level for 2.4 seconds. A second short press
-  within that window starts or stops recording.
+- From darkness, a short press shows status and battery level for five seconds.
+  Release, then press again within the window to start or stop recording.
+- If the normal ready or recording display is already visible, one short press acts
+  immediately; there is no extra wake press.
 - Normal ON gestures are disabled while USB power is connected. If you unplug USB
   while holding ON, release it before starting a new gesture.
 
@@ -99,46 +101,74 @@ to 1/12 pulse/s. A dim steady step means no displayable positive current or no f
 reading; it is not a measured rate. Small current can be normal near full charge or
 with limited input; zero can mean full or inhibited. Monitor/charger failures use
 red error indication and logs. If a low battery persistently fails to charge, check
-source/cable; retain events.log and the affected recording folder for support.
+source/cable; retain the device's _EVENTS.LOG and the affected recording folder for
+support.
+
+Device identity
+
+Registered units use an ID such as C_001 for CoughDetector or D_001 for DustMonitor.
+New recording folders and root files start with that ID. An unregistered MCU uses C_
+or D_ followed by its complete 24-digit factory UID. Boot and session-start log rows
+retain both the readable ID and full UID, plus the firmware identity. Compare those
+fields when handling multiple units.
+
+The ID follows the MCU. Changing cards or setting the clock does not assign a new
+ID. Compatible firmware updates preserve the registry; replacing the MCU requires
+explicit registration. Do not rename older recordings or logs to make them look like
+a different unit's files. Older files may be unprefixed or use lowercase names and
+remain readable in their original form.
 
 Using the card
 
 Stop recording before computer access; recording inhibits USB access and charging.
 Copy whole folders; eject/unmount before unplugging. Turn off before removing the
-card. Back up wanted data before deletion. The device maintains recovery.bin.
-Deleting events.log clears its history. The next event recreates that file
-automatically; preserve wanted logs before deletion.
+card. Back up wanted data before deletion. The device maintains its _RECOVERY.BIN
+marker. Deleting its _EVENTS.LOG clears that file's history; the next event
+recreates it. Preserve wanted logs before deletion. Disconnecting USB closes access
+and turns the device off. Use the normal ON hold to restart on battery power. USB
+connected during a recording does not expose files or enable charging; removing it
+requests a clean recording stop and shutdown.
 
 Recordings
 
-Copy each complete recording folder. Its name uses UTC session-setup time and an
-identifier, or no_rtc if unset. Files start at index zero. Full microphone and
-motion files contain 3600 seconds at their nominal sample rates; the last can be
-shorter. Recording continues across splits.
+Copy each complete recording folder. Its name uses UTC session-setup time after the
+device ID, followed by a nonce and collision suffix. For example,
+C_001_20261218_213045_ABCDEF01_00; an unset clock uses C_001_NO_RTC_ABCDEF01_00.
+Files start at index zero. Full microphone and motion files contain 3600 seconds at
+their nominal sample rates; the last can be shorter. Recording continues across
+splits.
 
 Magnetic files split after 72,000 records, nominally one hour at 20 Hz. Their sensor
 clock is independent, so magnetic and audio/motion file boundaries do not
 necessarily occur together. Match observations using the saved timing and metadata,
 not file index alone. Use magnetic CSV converter v0.1.1 or later.
 
-- m*.wav: microphone audio, 16 kHz stereo signed 16-bit PCM, little-endian. Channel
-  order: left, right. First file: m0000000.wav.
-- i*.wav: motion, 3.2 kHz, six signed 16-bit channels, little-endian. Order: gx, gy,
-  gz, ax, ay, az. Ranges: +/-1000 degrees/s and +/-8 g. Counts x 0.035 give
-  degrees/s; x 0.000244 gives g. Compare physical units.
-- g*.bin: compact raw magnetometer samples, nominally 20 Hz.
-- gmeta00.jsn: JSON with magnetic format, units, configuration and timing. JSON
-  stores configuration once; BIN retains values, status and timing. session.log is
+- M*.WAV: microphone audio, 16 kHz stereo signed 16-bit PCM, little-endian. Channel
+  order: left, right. First file: M0000000.WAV.
+- I*.WAV: motion, 3.2 kHz, six signed 16-bit channels, little-endian. Order: gx, gy,
+  gz, ax, ay, az. Current ranges: +/-2000 degrees/s and +/-8 g. Counts x 0.070 give
+  degrees/s; x 0.000244 gives g. For older recordings, use their logged range and
+  scale instead. Compare physical units.
+- G*.BIN: compact raw magnetometer samples, nominally 20 Hz.
+- GMETA00.JSN: JSON with magnetic format, units, configuration and timing. JSON
+  stores configuration once; BIN retains values, status and timing. SESSION.LOG is
   the human-readable summary.
-- session.log: settings, sample timing, counts and stop reason.
+- SESSION.LOG: settings, sample timing, counts and stop reason.
 
 Root files
 
-- readme.txt: this guide.
-- events.log: device events across boots.
-- recovery.bin: state needed to recover interrupted recordings.
-- faults/: diagnostic .bin/.flt files when a fault occurs.
-- recover.bin in a recording folder: recovery information after interruption.
+These examples use C_001; substitute the unit's registered or full-UID prefix.
+
+- C_001_README.TXT: this guide.
+- C_001_EVENTS.LOG: device events across boots.
+- C_001_RECOVERY.BIN: latest recording's diagnostic completion marker.
+- C_001_FAULTS/: diagnostic .BIN/.FLT files when a fault occurs.
+
+After an interruption, the device preserves the old files and starts idle. Recording
+resumes only after a new accepted button command, in a new folder. An old marker is
+diagnostic information, not proof that the last chunk closed cleanly. Keep
+interrupted files and logs for analysis; missing samples are not reconstructed.
+Older firmware may also have left recover.bin inside a folder.
 
 Setting the clock
 
@@ -148,7 +178,7 @@ complete package from the link at the top, finish transfers and close the device
 file-browser window.
 
 1. Connect the device to USB.
-2. Start the tool:
+2. Open the package's clock/ folder and start the tool:
   - Windows: open detector-clock.exe. Windows may warn that it is unsigned.
   - Linux x86_64: run sh ./detector-clock.sh in the extracted local folder.
 3. If both devices are connected, select the intended device from the numbered list.
@@ -169,26 +199,30 @@ difference describes that exchange, not long-term drift.
 
 Exporting magnetic CSV
 
-Copy the complete recording folder to the computer first, including g*.bin and
-gmeta00.jsn. Download and extract the magnetic CSV converter from the link at the
-top. Follow its included guide; output is written to magnetic_csv. On first use,
+Copy the complete recording folder to the computer first, including G*.BIN and
+GMETA00.JSN. The converter also accepts historical lowercase names. Open
+magnetic-csv/ in the tools package linked at the top. Follow its included guide;
+output is written to magnetic_csv beside the copied recording files. On first use,
 convert one copied recording and open the output in a spreadsheet to check that its
 columns and timing suit your analysis.
 
 Firmware updates
 
-Use only a firmware package selected for this device and recording format. The
-linked H7 CoughDetector package is an older fallback with eight-minute recording
-files. Installing it replaces the current hourly firmware. Use it only when the
-maintainer asks you to; do not install it on DustMonitor.
+Open the matching device folder under firmware/: C_001/ for the registered
+CoughDetector, D_001/ for the registered DustMonitor. Check the product and full
+24-digit MCU UID in its README against your unit. Each updater is bound to that
+device and its adjacent image. Another unit needs its own matching package.
 
 For an approved matching package:
 
 1. Extract the whole package locally. Stop recording and close file transfers.
 2. Connect USB, then press and release BOOT once through its hole.
-3. On Windows, open detector-update.exe. On Linux x86_64, run sh
-   ./detector-update.sh in the extracted folder.
-4. Follow the package prompt. Keep USB connected until the final PASS.
+3. In the matching device folder, open detector-update.exe on Windows or run sh
+   ./detector-update.sh on Linux x86_64.
+4. Check the displayed product/UID and follow the prompt. With multiple devices in
+   ROM update mode, use the explicit --serial command in that README.
+5. Keep USB connected until PASS, which confirms programming, flash readback and the
+   returning application's identity. Existing SD files are retained.
 
 Windows may need its exact-device WinUSB driver installed once; Linux may need
 administrator USB permissions. Follow the package's setup instructions. After an
@@ -198,20 +232,22 @@ support.
 
 Logs
 
-Both devices use root events.log for device history and per-recording session.log
-for recording history. Rows start with utc=, elapsed_ms= and event=, followed by
-space-separated key=value fields.
+Both devices use root <ID>_EVENTS.LOG for device history and per-recording
+SESSION.LOG for recording history. Rows start with utc=, elapsed_ms= and event=,
+followed by space-separated key=value fields.
 
 - UTC uses YYYY-MM-DDTHH:MM:SS.sssZ. Z means UTC, not local time.
 - utc=invalid_rtc means the clock is untrusted. Use relative times instead.
-- In events.log, elapsed_ms is measured from boot. In session.log, it is measured
-  from session setup, before preparation and sampling.
+- In the root event log, elapsed_ms is measured from boot. In SESSION.LOG, it is
+  measured from session setup, before preparation and sampling.
 - seq identifies log emission within a boot; it is not a per-file row number. Events
   can appear in both logs or only one destination.
 - observed_ms is the saved observation time within the boot. Rows follow write
   order, which can differ from observation order.
 - format identifies the log grammar; schema identifies a record schema when present.
   Keep these fields when importing logs.
+- Boot and session-start rows include product, device_id, uid, firmware and
+  registered. Keep these provenance fields with copied recordings.
 
 Copy original logs before filtering or sorting. Keep a complete recording folder
 together so its sensor files and timing records remain associated.
@@ -230,7 +266,7 @@ drift are separate. Crystal tolerance is 20 ppm at reference conditions: a const
 temperature, aging and calibration, is unmeasured. Account for the clock tool's
 initial offset when aligning other equipment.
 
-session.log acquisition_anchor rows give first_lower/first_upper and
+SESSION.LOG acquisition_anchor rows give first_lower/first_upper and
 last_lower/last_upper bounds. Subtract interval_expand_ms from lower UTC; add it to
 upper UTC. Example: [11:56:48.614,11:56:48.661]Z expanded by 2 ms becomes
 [11:56:48.612,11:56:48.663]Z, a 51 ms interval. These bracket acquisition
