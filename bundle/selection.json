@@ -2,7 +2,7 @@
   "version": "UI18-20261219-candidate",
   "archive": "detector-tools-20261219.zip",
   "status": "candidate",
-  "qualification": "Native Windows update/full readback/returned identity and bounded UI, clock and recording checks pass within the linked reports. This candidate does not establish completed standalone endurance or remaining charge-only source qualification.",
+  "qualification": "Native Windows programming/full readback/returned identity, bounded UI/recording, Windows/Linux clock setting, exact on-card guides, and supported 3 A charge-only startup/FULL checks pass within their recorded scope. Complete standalone battery cycles and remaining product release qualification are pending. No active recorder was interrupted for this package.",
   "devices": {
     "C_001": {
       "product": "CoughDetector",

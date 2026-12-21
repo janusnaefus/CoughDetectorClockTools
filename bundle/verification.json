@@ -6,21 +6,26 @@
     "payload_members": 83,
     "archive": {
       "name": "detector-tools-20261219.zip",
-      "bytes": 23652961,
-      "sha256": "e09f7c0621490adc2ec001809e8c800af0513d18b8badaa3dbd40cf9bed29101"
+      "bytes": 23653440,
+      "sha256": "5db9b8547f3557b4f9eb1d5d2fab022e494fcb798ad587e66096e07f3c03a44e"
     },
-    "manifest_sha256": "c387f0d7c56d902cd69226593c590d3f23a10b74a1047d93b5ab5096cafeab45"
+    "manifest_sha256": "21e4ad9ded67f75df10c62305bddd272e4b981ce4c61e2b432d1fcd30b2c7287",
+    "changed_members": [
+      "SHA256SUMS.txt",
+      "manifest.json",
+      "source/bundle/selection.json"
+    ],
+    "all_executable_firmware_manual_members_unchanged": true
   },
-  "checks": {
+  "reused_offline_checks": {
     "passed": true,
     "hardware_actions": 0,
     "published": false,
     "archive": {
       "name": "detector-tools-20261219.zip",
-      "bytes": 23652961,
-      "sha256": "e09f7c0621490adc2ec001809e8c800af0513d18b8badaa3dbd40cf9bed29101"
+      "bytes": 23653279,
+      "sha256": "c2b17be8cfcd8382a349b600dfe0b45310de7336da6085be2c7fe3cac52a37e8"
     },
-    "manifest_members": 81,
     "checks": [
       {
         "name": "windows-clock",
@@ -61,29 +66,11 @@
         "name": "linux-magnetic-csv",
         "returncode": 1,
         "expected": 1
-      },
-      {
-        "name": "windows-converter-regression",
-        "returncode": 0,
-        "expected": 0
-      },
-      {
-        "name": "linux-converter-regression",
-        "returncode": 0,
-        "expected": 0
-      },
-      {
-        "name": "windows-actual-magnetic",
-        "returncode": 0,
-        "expected": 0
-      },
-      {
-        "name": "linux-actual-magnetic",
-        "returncode": 0,
-        "expected": 0
       }
     ],
-    "actual_magnetic": [
+    "embedded_and_packaged_guides_exact": true,
+    "unchanged_clock_and_converter_members": true,
+    "reused_converter_regression_and_binary_round_trip": [
       {
         "platform": "windows",
         "rows": 1600,
@@ -99,27 +86,9 @@
         "csv_sha256": "c79de6fe7eee2782529d37f29c3104cb3eb145714855bef93775e5938a8a3bb6"
       }
     ],
-    "pdfs": [
-      {
-        "product": "CoughDetector",
-        "pages": 6,
-        "inspected_pages": [
-          1,
-          4
-        ]
-      },
-      {
-        "product": "DustMonitor",
-        "pages": 7,
-        "inspected_pages": [
-          1,
-          5
-        ]
-      }
-    ],
     "limits": [
-      "Candidate only; FULL-history UI check remains",
-      "Publication/download and on-card guide refresh remain"
+      "Candidate only; standalone and charge-only qualification remain",
+      "Published download check remains"
     ]
   },
   "admission": {
@@ -155,5 +124,6 @@
       "Dust 1/5"
     ]
   },
-  "retained_copy_verified": true
+  "qualification_report": "https://github.com/janusnaefus/CoughDetectorFirmware_STM32U5A5/blob/3d1c596f/reports/UI21_launch_admission_20261221.md",
+  "public_download_verification": "pending publication; local archive is not download evidence"
 }
